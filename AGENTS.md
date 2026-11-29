@@ -1,6 +1,6 @@
 # AGENTS.md: Multi-Agent Orchestration & Governance System (Agentic AI)
 
-> **Universal Agentic Entry File**: File ini dibaca secara otomatis pada setiap prompt baru dan awal sesi percakapan (*session start*) di lingkungan Antigravity, Claude Code, Codex, dan Cursor untuk memastikan seluruh agen mematuhi tata kelola arsitektur, 4-tier hirarki peran, 68 katalog skill, serta basis pengetahuan 3D WebGL Configurator & Prosthesis Simulator.
+> **Universal Agentic Entry File**: File ini dibaca secara otomatis pada setiap prompt baru dan awal sesi percakapan (*session start*) di lingkungan Antigravity, Claude Code, Codex, dan Cursor untuk memastikan seluruh agen mematuhi tata kelola arsitektur, 4-tier hirarki peran, 70 katalog skill, serta basis pengetahuan 3D WebGL Configurator & Prosthesis Simulator.
 
 ---
 
@@ -80,9 +80,9 @@ Sistem ini diperkaya secara bawaan dengan pengetahuan rekayasa 3D WebGL tingkat 
 
 ---
 
-## 4. Katalog 68 Skill Terdaftar (Workspace & Global Config)
+## 4. Katalog 70 Skill Terdaftar (Workspace & Global Config)
 
-Seluruh agen dapat memanfaatkan 68 skill terdaftar di `skills/` dan `~/.gemini/config/skills/` secara *on-demand (progressive disclosure)*:
+Seluruh agen dapat memanfaatkan 70 skill terdaftar di `skills/` dan `~/.gemini/config/skills/` secara *on-demand (progressive disclosure)*:
 
 1. **Creative UI, Motion & Video Production Suite**:
    - `21st-dev`: Registry komponen Design Engineers (spotlight cards, magnetic buttons, dock bar via `npx shadcn add "https://21st.dev/r/..."`).
@@ -105,6 +105,8 @@ Seluruh agen dapat memanfaatkan 68 skill terdaftar di `skills/` dan `~/.gemini/c
    - `code-animation-prompts`: Pustaka 341 prompt gaya animasi kode lintas 10 seri (partikel/tinta/cuaca A-G, gerak M, kartun K, gaya Tiongkok Z, tipografi majalah H, Lemo-Opuscar L, motion V, code-video X, siber/komik R, dan 98 referensi sinematografi Oscar O) dengan skrip pencarian hemat konteks (`styles.py`), template deterministik `window.renderAt(t)` + `render_video.py`, serta arsip visual lengkap (196 stills `.jpg`, picker HTML offline, 3 contoh MP4) di `~/code-animation-prompts`.
    - `mocha`: Penggantian karakter video AI end-to-end tanpa structural guidance per-frame (CVPR 2026, Wan2.1-T2V-14B, `Orange-3DV-Team/MoCha`): cukup 1 binary mask frame-0 + 1-2 foto referensi karakter via Cloud GPU CLI (`inference_mocha.py`) atau ComfyUI `WanVideoWrapper`, dilengkapi helper persiapan & validasi lokal CPU-safe (`scripts/prepare_mocha_job.py`).
    - `video-shotcraft`: Produksi video promo produk sinematik berbasis Remotion (React/TSX) dari tangkapan layar web/aplikasi nyata (`Vincentwei1021/video-shotcraft`, Apache-2.0, lisensi Remotion terpisah untuk perusahaan): 124 kartu resep / 150 shot dalam 10 kategori, template Ink Press, beat-sync BGM & Freesound SFX (`sfx-source.py`), editor visual Motion Workbench (`:5198`), ekspor opsional JianYing & Upload-Post, serta runtime penuh (`demos/`, `template/`, `workbench/`, BGM) di `~/video-shotcraft`.
+   - `shot-director`: Bahasa kamera & penyutradaraan film tool-agnostic (`AustinZ21/cinematic-skills`, MIT): 22 gerakan kamera beserta contoh prompt, 9 pasangan look-alike (pan vs truck, zoom vs dolly, POV vs FPV), spesifikasi shot 6 lapis, cheat sheet per emosi/adegan, penyutradaraan waktu & ruang ala Nolan, serta format ulasan cut (kompatibel dengan Sora, Veo, Kling, Runway, HyperFrames, Remotion, Blender, & `still-to-film`).
+   - `still-to-film`: Pipeline konversi gambar diam menjadi film dengan gerakan kamera nyata (`AustinZ21/cinematic-skills`, MIT, berpasangan dengan `shot-director` & `hyperframes`): 4x upscale + monocular depth (`prep_plate.py`), kamera WebGL2 depth-parallax (`assets/depthshot.js`), gerak dalam frame (mask air/energi, sprite, starfield), sisipan CG Blender / `footage-as-light`, serta skrip finishing & QA (`finish.py`, `flash_check.py`, `contact_sheet.py`).
 2. **Interactive 3D / WebGL Graphics & Game Studio Suite**:
    - `pixelfx`: Pustaka 244 efek VFX & animasi pixel-art prosedural tanpa gambar (`patch-gg/pixelfx` v0.3.1, MIT, library zero-dependency di `~/pixelfx`): dual buffer `color` + `light` aditif, acting kerangka 3D 12fps dengan hitstop/shake/push (`createAct`), ekspor sprite sheet PNG + JSON format Aseprite (`tools/render.mjs --sheet`) untuk Phaser/PixiJS/Three.js/Godot/Unity, serta loop draft-render-look-refine (`tools/new.mjs`, `tools/check.mjs`).
    - `diorama`: Playbook & code kit Three.js diorama miniatur interaktif (`@sloemo/diorama` v5.7.0, MIT): 3 preset visual (`pixel` 64-warna dither + ink contour, `stroked-toon`, `pixel-stroke`), 3 mode sourcing aset berlisensi komersial (`SOURCES.md` + `CREDITS.md`), mode narasi & edukasi dengan inspeksi part reversibel, animasi murni `f(t)`, serta 8 skrip QA Playwright (`shoot.mjs`, `audit.mjs`, `frames.mjs`, `strip.mjs`, `sweep.mjs`, `portrait.mjs`, `probe.py`, `tile.py`).
