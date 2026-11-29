@@ -66,7 +66,8 @@ Setiap temuan bug produksi, akar masalah, dan perbaikan teruji dicatat secara pe
 ---
 
 ## 5. Keahlian Khusus (*On-Demand Skills*)
-Framework ini diperkuat oleh 67 skill terdaftar di `skills/` dan `.agents/skills/`:
+Framework ini diperkuat oleh 68 skill terdaftar di `skills/` dan `.agents/skills/`:
+* **[skills/video-shotcraft/SKILL.md](./skills/video-shotcraft/SKILL.md)**: Produksi video promo produk sinematik berbasis Remotion (React/TSX) dari screenshot halaman nyata (`Vincentwei1021/video-shotcraft`, Apache-2.0): 124 kartu resep / 150 shot, template Ink Press, Freesound SFX (`sfx-source.py`), beat-sync BGM, Motion Workbench (`:5198`), ekspor JianYing/Upload-Post, & runtime penuh di `~/video-shotcraft`.
 * **[skills/comfyui/SKILL.md](./skills/comfyui/SKILL.md)**: Engine graf node modular AI media (`Comfy-Org/ComfyUI` v0.46.0, core GPL-3.0): generasi gambar/video/audio/3D/vision, HTTP/WebSocket API (`:8188`), `extra_model_paths.yaml`, mode `--offline`, troubleshooting DynamicVRAM, serta helper CLI lokal `comfyui_helper.py` (probe server, validasi API vs UI workflow JSON, ekstraksi workflow PNG).
 * **[skills/defensive-security-review/SKILL.md](./skills/defensive-security-review/SKILL.md)**: Audit keamanan kode defensif & triage internal untuk kode milik sendiri (pendamping `security-engineer` & `rules/40-security-rbac.md`): *trust-boundary review*, 7-Point Defensive Triage Gate, remediasi aman multi-stack, serta redaktor secret/PII `scripts/redact_audit_log.py`.
 * **[skills/edge0/SKILL.md](./skills/edge0/SKILL.md)**: Framework inferensi streaming MoE lokal (`Edge0-AI/Edge0` v0.3.2): `edge0-infer` + `edge0-strata` untuk `Edge0-145B`/`120B`/`35B`, SSD expert offload (`--mmap-experts`, `--resident-budget-gib`), server OpenAI/Anthropic-compatible (`localhost:8000/v1`), LAN `--api-key-file`, serta helper CLI lokal `edge0_client_check.py`.
