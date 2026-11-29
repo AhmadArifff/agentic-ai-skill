@@ -164,7 +164,7 @@ async function run() {
     'video-ai': {
       techStack: 'Multimedia & Video Automation (Canvas, WebCodecs, FFmpeg, Audio Waveform API), TypeScript, Next.js',
       primaryBuilder: 'multimedia-video-engineer & frontend-engineer',
-      adoptedSkills: ['ffmpeg-skill', 'shot-director', 'still-to-film', 'video-shotcraft', 'motlab', 'motlab-assets', 'herk-edit-kit', 'hyperframes', 'motionmaxxing', 'code-animation-prompts', 'comfyui', 'mocha', 'antislop', 'qa', 'tech-critic', 'goal-tracker'],
+      adoptedSkills: ['audio8-tts', 'ffmpeg-skill', 'shot-director', 'still-to-film', 'video-shotcraft', 'motlab', 'motlab-assets', 'herk-edit-kit', 'hyperframes', 'motionmaxxing', 'code-animation-prompts', 'comfyui', 'mocha', 'antislop', 'qa', 'tech-critic', 'goal-tracker'],
       constraints: [
         {
           id: 'C-01',
@@ -187,9 +187,9 @@ async function run() {
       ]
     },
     'video-studio': {
-      techStack: 'Multi-Engine Video Production (Verified FFmpeg Editing, Shot Directing, Depth-Parallax Still-to-Film, Code-as-Video Canvas, Remotion Shotcraft, 2D Artistic Animation, Offline TTS, SVML, Motion.md)',
+      techStack: 'Multi-Engine Video Production (Verified FFmpeg Editing, Zero-Shot Audio8 TTS, Shot Directing, Depth-Parallax Still-to-Film, Code-as-Video Canvas, Remotion Shotcraft, 2D Artistic Animation, Offline TTS, SVML, Motion.md)',
       primaryBuilder: 'multimedia-video-engineer & ui-ux-designer',
-      adoptedSkills: ['ffmpeg-skill', 'shot-director', 'still-to-film', 'video-shotcraft', 'code-animation-prompts', 'reelmimic', 'openmotion', 'showtime', 'hypit', 'motlab', 'motlab-assets', 'herk-edit-kit', 'hyperframes', 'motionmaxxing', 'posewear', 'logo-design', 'pixelfx', 'comfyui', 'mocha', 'antislop', 'qa', 'goal-tracker'],
+      adoptedSkills: ['audio8-tts', 'ffmpeg-skill', 'shot-director', 'still-to-film', 'video-shotcraft', 'code-animation-prompts', 'reelmimic', 'openmotion', 'showtime', 'hypit', 'motlab', 'motlab-assets', 'herk-edit-kit', 'hyperframes', 'motionmaxxing', 'posewear', 'logo-design', 'pixelfx', 'comfyui', 'mocha', 'antislop', 'qa', 'goal-tracker'],
       constraints: [
         {
           id: 'C-01',
@@ -238,9 +238,9 @@ async function run() {
       ]
     },
     'ai-agent-ops': {
-      techStack: 'Multi-Agent Governance, Authenticated Browser Automation, Local Streaming MoE Serving, Architecture Visualization & Local Observability',
+      techStack: 'Multi-Agent Governance, Authenticated Browser Automation, Local Streaming MoE & TTS Serving, Architecture Visualization & Local Observability',
       primaryBuilder: 'ai-engineer & backend-engineer',
-      adoptedSkills: ['agentic-ai', 'goal-tracker', 'tech-critic', 'defensive-security-review', 'clipy', 'edge0', 'habblaud', 'webbrain', 'archify', 'stack-diagram', 'graphify', 'qa'],
+      adoptedSkills: ['agentic-ai', 'goal-tracker', 'tech-critic', 'defensive-security-review', 'clipy', 'edge0', 'audio8-tts', 'habblaud', 'webbrain', 'archify', 'stack-diagram', 'graphify', 'qa'],
       constraints: [
         {
           id: 'C-01',

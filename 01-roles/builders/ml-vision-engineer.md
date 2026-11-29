@@ -8,6 +8,7 @@
   - [`skills/ml-vision/SKILL.md`](../../skills/ml-vision/SKILL.md) (Clustering, classification, PyTorch, YOLOv8/v11, ONNX INT8 quantization, FastAPI & WebGPU)
   - [`skills/comfyui/SKILL.md`](../../skills/comfyui/SKILL.md) (Engine graf node modular AI media `Comfy-Org/ComfyUI` v0.46.0: HTTP/WebSocket API `:8188`, `extra_model_paths.yaml`, validasi API vs UI JSON, ekstraksi PNG workflow via `comfyui_helper.py`, serta pasangan `mocha` & `posewear`)
   - [`skills/edge0/SKILL.md`](../../skills/edge0/SKILL.md) (Framework inferensi streaming MoE `edge0-infer` + `edge0-strata` untuk `Edge0-145B`/`120B`/`35B`, SSD expert offload, VRAM/RAM residency budgeting, dan helper CLI `edge0_client_check.py`)
+  - [`skills/audio8-tts/SKILL.md`](../../skills/audio8-tts/SKILL.md) (TTS & zero-shot voice cloning `Edge0-AI/Audio8_TTS`: 0.6B Realistic Air 23 bahasa incl. Indonesia/Melayu via CUDA/SGLang Omni/llama.cpp GGUF & 0.1B CPU ONNX INT8, plus helper CLI `audio8_helper.py`)
   - [`skills/mocha/SKILL.md`](../../skills/mocha/SKILL.md) (Wan2.1-T2V-14B video character replacement: pembuatan mask frame-0, validasi dataset CSV `prepare_mocha_job.py`, dan deployment Cloud GPU / ComfyUI `WanVideoWrapper`)
 
 ---
