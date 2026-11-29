@@ -240,7 +240,7 @@ async function run() {
     'ai-agent-ops': {
       techStack: 'Multi-Agent Governance, Authenticated Browser Automation, Local Streaming MoE Serving, Architecture Visualization & Local Observability',
       primaryBuilder: 'ai-engineer & backend-engineer',
-      adoptedSkills: ['agentic-ai', 'goal-tracker', 'tech-critic', 'defensive-security-review', 'edge0', 'habblaud', 'webbrain', 'archify', 'stack-diagram', 'graphify', 'qa'],
+      adoptedSkills: ['agentic-ai', 'goal-tracker', 'tech-critic', 'defensive-security-review', 'clipy', 'edge0', 'habblaud', 'webbrain', 'archify', 'stack-diagram', 'graphify', 'qa'],
       constraints: [
         {
           id: 'C-01',
@@ -272,7 +272,7 @@ async function run() {
     'general': {
       techStack: 'Fullstack Modern Web Application',
       primaryBuilder: 'backend-engineer & frontend-engineer',
-      adoptedSkills: ['backend', 'frontend', 'unslop', 'logo-design', 'defensive-security-review', 'antislop', 'antislop-ui', 'antislop-code', 'qa', 'tech-critic', 'goal-tracker'],
+      adoptedSkills: ['backend', 'frontend', 'unslop', 'logo-design', 'defensive-security-review', 'clipy', 'antislop', 'antislop-ui', 'antislop-code', 'qa', 'tech-critic', 'goal-tracker'],
       constraints: [
         {
           id: 'C-01',

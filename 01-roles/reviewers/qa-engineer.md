@@ -7,6 +7,7 @@
 - **Pertanyaan Asam (*Acid Test*)**: *"Pengujian investigatif apa yang belum terpikirkan oleh developer yang hanya menguji apa yang mereka buat sendiri (*happy path*)?"*
 - **Skill Pendukung**:
   - [`skills/qa/SKILL.md`](../../skills/qa/SKILL.md) (testing guide, security checklist, dan 7 panduan referensi)
+  - [`skills/clipy/SKILL.md`](../../skills/clipy/SKILL.md) (perekam layar AI-native & pembaca bug-repro video YouTube/Loom/lokal ke format Markdown AREC v1.4 dengan transkrip, timestamp & screenshot momen kunci via `@clipy/cli` + `arec_inspect.py`)
   - [`skills/playwright/SKILL.md`](../../skills/playwright/SKILL.md) (otomatisasi browser interaktif berbasis Playwright MCP)
   - [`skills/playwright-skill/SKILL.md`](../../skills/playwright-skill/SKILL.md) (penulisan kode otomatisasi Playwright mandiri, dev-server detector, dan executor `run.js`)
   - [`skills/playwright-skill/DEVICE_BOOTSTRAP.md`](../../skills/playwright-skill/DEVICE_BOOTSTRAP.md) (panduan instalasi mandiri & self-healing lintas-perangkat: Windows/Linux/macOS)
