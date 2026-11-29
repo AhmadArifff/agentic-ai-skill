@@ -1,6 +1,6 @@
 # AGENTS.md: Multi-Agent Orchestration & Governance System (Agentic AI)
 
-> **Universal Agentic Entry File**: File ini dibaca secara otomatis pada setiap prompt baru dan awal sesi percakapan (*session start*) di lingkungan Antigravity, Claude Code, Codex, dan Cursor untuk memastikan seluruh agen mematuhi tata kelola arsitektur, 4-tier hirarki peran, 64 katalog skill, serta basis pengetahuan 3D WebGL Configurator & Prosthesis Simulator.
+> **Universal Agentic Entry File**: File ini dibaca secara otomatis pada setiap prompt baru dan awal sesi percakapan (*session start*) di lingkungan Antigravity, Claude Code, Codex, dan Cursor untuk memastikan seluruh agen mematuhi tata kelola arsitektur, 4-tier hirarki peran, 65 katalog skill, serta basis pengetahuan 3D WebGL Configurator & Prosthesis Simulator.
 
 ---
 
@@ -80,9 +80,9 @@ Sistem ini diperkaya secara bawaan dengan pengetahuan rekayasa 3D WebGL tingkat 
 
 ---
 
-## 4. Katalog 64 Skill Terdaftar (Workspace & Global Config)
+## 4. Katalog 65 Skill Terdaftar (Workspace & Global Config)
 
-Seluruh agen dapat memanfaatkan 64 skill terdaftar di `skills/` dan `~/.gemini/config/skills/` secara *on-demand (progressive disclosure)*:
+Seluruh agen dapat memanfaatkan 65 skill terdaftar di `skills/` dan `~/.gemini/config/skills/` secara *on-demand (progressive disclosure)*:
 
 1. **Creative UI, Motion & Video Production Suite**:
    - `21st-dev`: Registry komponen Design Engineers (spotlight cards, magnetic buttons, dock bar via `npx shadcn add "https://21st.dev/r/..."`).
@@ -113,6 +113,7 @@ Seluruh agen dapat memanfaatkan 64 skill terdaftar di `skills/` dan `~/.gemini/c
    - `threejs-fundamentals`, `threejs-geometry`, `threejs-materials`, `threejs-lighting`, `threejs-textures`, `threejs-animation`, `threejs-loaders`, `threejs-shaders`, `threejs-postprocessing`, `threejs-interaction`: 10 modul modular rekayasa WebGL Three.js.
 3. **Machine Learning, Vision & Data**:
    - `ml-vision`: Clustering (K-Means, DBSCAN), Classification (LightGBM, XGBoost), PyTorch, YOLOv8/v11, ONNX INT8 quantization, FastAPI backend, dan in-browser WebGPU.
+   - `edge0`: Framework inferensi streaming MoE lokal open-source (`Edge0-AI/Edge0` v0.3.2, kode Apache-2.0 + `edge0-strata` MIT, lisensi model Edge0/Qwen Community terpisah) untuk `Edge0-145B`/`120B`/`35B` via `edge0-infer`, SSD expert offload (`--mmap-experts`, `--resident-budget-gib`), dual-GPU `--peer-device`, OpenAI/Anthropic local server (`localhost:8000/v1`), serta helper CLI zero-dependency `scripts/edge0_client_check.py`.
 4. **Art Direction & Design Intelligence**:
    - `logo-design`: Desain identitas merek & logo SVG profesional (`kaankiziltug/logo-design-skill`, Lite MIT + galeri penuh 1.432 SVG di `~/logo-design-skill`): brief & word mapping, 8 tipe mark, konstruksi SVG geometris & koreksi optis, checkpoint konsep greyscale, serta 9 skrip Python zero-dependency (`svg_audit.py`, `concept_sheet.py`, `preview_sheet.py`, `presentation_board.py`, `render_png.py`, `export_variants.py`, `search_library.py`).
    - `posewear`: Galeri referensi visual 12 koleksi & komposer brief gambar (`v1.3.2`, kode MIT): pose + depth-pose berpasangan, pakaian, kostum anime/sejarah, potret, ekspresi, gaya rambut, latar, pencahayaan, properti, dan furnitur via MCP server `posewear_*` (`C:\Users\ASUS\posewear\mcp\server.mjs`) serta local workbench ComfyUI/`stable-diffusion.cpp` (`http://127.0.0.1:8787/`).

@@ -5,6 +5,7 @@
 - **Klasifikasi**: Specific Tier — Builder (Eksekutor)
 - **Tujuan**: Merancang instruksi sistem (*system prompts*), arsitektur alur kerja LLM (*agentic pipelines*), skema pemanggilan fungsi (*function/tool calling*), parameter inferensi, dan strategi pemotongan token guna menghasilkan perilaku AI yang deterministik, andal, dan hemat biaya.
 - **Skill Pendukung**:
+  - [`skills/edge0/SKILL.md`](../../skills/edge0/SKILL.md) (Framework inferensi streaming MoE lokal `Edge0-145B`/`120B`/`35B` via `edge0-infer` + `edge0-strata`, OpenAI/Anthropic local HTTP server, SSD expert offload, dan helper CLI `edge0_client_check.py`)
   - [`skills/habblaud/SKILL.md`](../../skills/habblaud/SKILL.md) (Kantor virtual pixel-art lokal untuk pemantauan sesi Claude Code & Codex secara real-time, subagen, kuota 5h/mingguan, Day Timelapse, My Day analytics, dan plugin izin/pesan lokal)
 
 ---

@@ -238,9 +238,9 @@ async function run() {
       ]
     },
     'ai-agent-ops': {
-      techStack: 'Multi-Agent Governance, Authenticated Browser Automation, Architecture Visualization & Local Observability',
+      techStack: 'Multi-Agent Governance, Authenticated Browser Automation, Local Streaming MoE Serving, Architecture Visualization & Local Observability',
       primaryBuilder: 'ai-engineer & backend-engineer',
-      adoptedSkills: ['agentic-ai', 'goal-tracker', 'tech-critic', 'habblaud', 'webbrain', 'archify', 'stack-diagram', 'graphify', 'qa'],
+      adoptedSkills: ['agentic-ai', 'goal-tracker', 'tech-critic', 'edge0', 'habblaud', 'webbrain', 'archify', 'stack-diagram', 'graphify', 'qa'],
       constraints: [
         {
           id: 'C-01',

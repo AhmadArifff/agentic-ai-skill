@@ -66,7 +66,8 @@ Setiap temuan bug produksi, akar masalah, dan perbaikan teruji dicatat secara pe
 ---
 
 ## 5. Keahlian Khusus (*On-Demand Skills*)
-Framework ini diperkuat oleh 64 skill terdaftar di `skills/` dan `.agents/skills/`:
+Framework ini diperkuat oleh 65 skill terdaftar di `skills/` dan `.agents/skills/`:
+* **[skills/edge0/SKILL.md](./skills/edge0/SKILL.md)**: Framework inferensi streaming MoE lokal (`Edge0-AI/Edge0` v0.3.2): `edge0-infer` + `edge0-strata` untuk `Edge0-145B`/`120B`/`35B`, SSD expert offload (`--mmap-experts`, `--resident-budget-gib`), server OpenAI/Anthropic-compatible (`localhost:8000/v1`), LAN `--api-key-file`, serta helper CLI lokal `edge0_client_check.py`.
 * **[skills/posewear/SKILL.md](./skills/posewear/SKILL.md)**: Galeri referensi visual 12 koleksi (pose, depth-pose berpasangan, kostum, potret, ekspresi, gaya rambut, latar, pencahayaan, properti, furnitur) & komposer brief gambar via MCP `posewear_*` + local workbench ComfyUI/`sd-cpp` di `~/posewear`.
 * **[skills/mocha/SKILL.md](./skills/mocha/SKILL.md)**: Penggantian karakter video AI end-to-end tanpa pose/depth per-frame (CVPR 2026, Wan2.1-T2V-14B): 1 mask frame-0 + 1-2 foto referensi via ComfyUI `WanVideoWrapper` / Cloud GPU CLI + helper persiapan lokal `prepare_mocha_job.py`.
 * **[skills/unslop/SKILL.md](./skills/unslop/SKILL.md)**: Redline UI makeover 9-pass (`@heydamir`, CC BY 4.0) untuk mengubah antarmuka AI/vibecoded menjadi desain berkarakter produk, dilengkapi aturan RTL, `snapshot.mjs` untuk snapshot URL live, dan `story.mjs` untuk video morphing redline (melengkapi filter `antislop`).
