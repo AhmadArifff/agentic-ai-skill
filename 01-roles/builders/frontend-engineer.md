@@ -11,6 +11,7 @@
   - [`skills/magic-ui/SKILL.md`](../../skills/magic-ui/SKILL.md) (50+ komponen animasi kelas dunia: Bento Grid, Marquee, Particles, Border Beam)
   - [`skills/cast/SKILL.md`](../../skills/cast/SKILL.md) (Genjutsu creative coding: motion, micro-interactions, dan wow-factor)
   - [`skills/paint/SKILL.md`](../../skills/paint/SKILL.md) (Genjutsu visual universe, design system, dan anti-AI-slop design pipeline)
+  - [`skills/unslop/SKILL.md`](../../skills/unslop/SKILL.md) (Redline UI makeover 9-pass, live URL `snapshot.mjs`, aturan RTL, dan video morphing redline `story.mjs` untuk membersihkan layar AI/vibecoded)
   - [`skills/_jutsu/`](../../skills/_jutsu) (15 sub-keahlian kreatif: canvas-generative, compose-motion, swiftui-motion, threejs-r3f, gsap, css-native)
   - [`skills/design-dna/SKILL.md`](../../skills/design-dna/SKILL.md) (penerapan 3D dimensi visual: design system tokens, style qualitative, visual effects)
   - [`skills/motion-design-skill/SKILL.md`](../../skills/motion-design-skill/SKILL.md) (prinsip animasi gerak, timing, easing tables, dan adaptasi konteks emosional)

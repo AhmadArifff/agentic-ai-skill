@@ -1,6 +1,6 @@
 # AGENTS.md: Multi-Agent Orchestration & Governance System (Agentic AI)
 
-> **Universal Agentic Entry File**: File ini dibaca secara otomatis pada setiap prompt baru dan awal sesi percakapan (*session start*) di lingkungan Antigravity, Claude Code, Codex, dan Cursor untuk memastikan seluruh agen mematuhi tata kelola arsitektur, 4-tier hirarki peran, 61 katalog skill, serta basis pengetahuan 3D WebGL Configurator & Prosthesis Simulator.
+> **Universal Agentic Entry File**: File ini dibaca secara otomatis pada setiap prompt baru dan awal sesi percakapan (*session start*) di lingkungan Antigravity, Claude Code, Codex, dan Cursor untuk memastikan seluruh agen mematuhi tata kelola arsitektur, 4-tier hirarki peran, 62 katalog skill, serta basis pengetahuan 3D WebGL Configurator & Prosthesis Simulator.
 
 ---
 
@@ -80,9 +80,9 @@ Sistem ini diperkaya secara bawaan dengan pengetahuan rekayasa 3D WebGL tingkat 
 
 ---
 
-## 4. Katalog 61 Skill Terdaftar (Workspace & Global Config)
+## 4. Katalog 62 Skill Terdaftar (Workspace & Global Config)
 
-Seluruh agen dapat memanfaatkan 61 skill terdaftar di `skills/` dan `~/.gemini/config/skills/` secara *on-demand (progressive disclosure)*:
+Seluruh agen dapat memanfaatkan 62 skill terdaftar di `skills/` dan `~/.gemini/config/skills/` secara *on-demand (progressive disclosure)*:
 
 1. **Creative UI, Motion & Video Production Suite**:
    - `21st-dev`: Registry komponen Design Engineers (spotlight cards, magnetic buttons, dock bar via `npx shadcn add "https://21st.dev/r/..."`).
@@ -120,6 +120,7 @@ Seluruh agen dapat memanfaatkan 61 skill terdaftar di `skills/` dan `~/.gemini/c
    - `motion-design-skill`: Prinsip animasi gerak UI, timing curves, dan koreografi.
    - `_jutsu`: 15 sub-keahlian kreatif modular (canvas-generative, compose-motion, swiftui-motion, threejs-r3f, gsap, css-native).
 5. **Anti-Slop Filter & Delivery Gate Suite**:
+   - `unslop`: Redline UI makeover 9-pass karya Damir Sokolovsky (`@heydamir`, CC BY 4.0) untuk memoles layar AI/vibecoded menjadi antarmuka berkarakter produk (audit Heavy/Light/No Slop, arah 5-baris, urutan Spacing -> Color -> Icons -> Copy -> Type -> Layout -> Details -> Visuals -> Motion, aturan RTL Arab/Ibrani, `scripts/snapshot.mjs` untuk snapshot situs live via URL, serta `scripts/story.mjs` untuk merender video morphing redline <10 detik; melengkapi filter `antislop`).
    - `antislop`: Core filter dengan 38 aturan mutlak (R-01..R-38), Liveliness Toolkit (dials ENERGY/RHYTHM/MOTION), dan Mandatory Delivery Gate.
    - `antislop-ui`: Filter visual, Purpose-Gate R-01..R-22, dose caps glow/glassmorphism, eliminasi bento grid seragam.
    - `antislop-copywriting`: Filter copywriting, eliminasi buzzwords AI, larangan mutlak em dash `—` (R-02), CTA spesifik.

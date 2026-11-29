@@ -12,6 +12,7 @@
   - [`skills/motion-design-skill/SKILL.md`](../../skills/motion-design-skill/SKILL.md) (prinsip animasi gerak UI, kurva easing, timing, dan choreografi emosional)
   - [`skills/cast/SKILL.md`](../../skills/cast) (The Illusionist: creative coding untuk motion, micro-interactions, dan wow-factor)
   - [`skills/paint/SKILL.md`](../../skills/paint) (The Master Painter: art direction brainstorm, design system, dan anti-AI-slop audit)
+  - [`skills/unslop/SKILL.md`](../../skills/unslop/SKILL.md) (Redline UI makeover 9-pass oleh Damir Sokolovsky `@heydamir`, CC BY 4.0: audit slop, arah produk 5-baris, aturan RTL, snapshot URL live `snapshot.mjs`, & video morphing redline `story.mjs`)
   - [`skills/_jutsu/`](../../skills/_jutsu) (15 sub-keahlian kreatif: canvas, compose, swiftui, threejs-r3f, gsap, design-audit)
   - [`skills/shadcn-ui/SKILL.md`](../../skills/shadcn-ui/SKILL.md) (tokenisasi tema HSL, radius kontrol, tata letak dialog modal, dan sistem form)
   - [`skills/motion/SKILL.md`](../../skills/motion/SKILL.md) (spesifikasi mikro-interaksi, kurva easing pegas, dan transisi layout)
