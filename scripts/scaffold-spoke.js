@@ -189,7 +189,7 @@ async function run() {
     'video-studio': {
       techStack: 'Multi-Engine Video Production (Code-as-Video Canvas, 2D Artistic Animation, Offline TTS, SVML, Motion.md)',
       primaryBuilder: 'multimedia-video-engineer & ui-ux-designer',
-      adoptedSkills: ['code-animation-prompts', 'reelmimic', 'openmotion', 'showtime', 'hypit', 'motlab', 'motlab-assets', 'herk-edit-kit', 'hyperframes', 'motionmaxxing', 'posewear', 'logo-design', 'mocha', 'antislop', 'qa', 'goal-tracker'],
+      adoptedSkills: ['code-animation-prompts', 'reelmimic', 'openmotion', 'showtime', 'hypit', 'motlab', 'motlab-assets', 'herk-edit-kit', 'hyperframes', 'motionmaxxing', 'posewear', 'logo-design', 'pixelfx', 'mocha', 'antislop', 'qa', 'goal-tracker'],
       constraints: [
         {
           id: 'C-01',
@@ -227,7 +227,7 @@ async function run() {
     'game-studio': {
       techStack: 'Interactive Web / Engine Game (Phaser / Three.js / Godot / Unity) + OhMyGame Studio MCP & Visual References',
       primaryBuilder: 'frontend-engineer & ui-ux-designer',
-      adoptedSkills: ['ohmygame-studio', 'diorama', 'posewear', 'threejs-fundamentals', 'threejs-animation', 'qa', 'tech-critic', 'goal-tracker'],
+      adoptedSkills: ['ohmygame-studio', 'pixelfx', 'diorama', 'posewear', 'threejs-fundamentals', 'threejs-animation', 'qa', 'tech-critic', 'goal-tracker'],
       constraints: [
         {
           id: 'C-01',
