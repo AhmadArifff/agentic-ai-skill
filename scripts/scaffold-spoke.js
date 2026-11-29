@@ -145,7 +145,7 @@ async function run() {
     'nextjs': {
       techStack: 'Next.js App Router (React 19), TypeScript, Tailwind CSS, Server Actions',
       primaryBuilder: 'frontend-engineer & backend-engineer',
-      adoptedSkills: ['frontend', 'backend', 'shadcn-ui', 'untitled-ui', 'motion', 'unslop', 'antislop', 'antislop-ui', 'antislop-human', 'qa', 'playwright-skill', 'tech-critic', 'goal-tracker'],
+      adoptedSkills: ['frontend', 'backend', 'shadcn-ui', 'untitled-ui', 'motion', 'unslop', 'logo-design', 'antislop', 'antislop-ui', 'antislop-human', 'qa', 'playwright-skill', 'tech-critic', 'goal-tracker'],
       constraints: [
         {
           id: 'C-01',
@@ -189,7 +189,7 @@ async function run() {
     'video-studio': {
       techStack: 'Multi-Engine Video Production (Code-as-Video Canvas, 2D Artistic Animation, Offline TTS, SVML, Motion.md)',
       primaryBuilder: 'multimedia-video-engineer & ui-ux-designer',
-      adoptedSkills: ['code-animation-prompts', 'reelmimic', 'openmotion', 'showtime', 'hypit', 'motlab', 'motlab-assets', 'herk-edit-kit', 'hyperframes', 'motionmaxxing', 'posewear', 'mocha', 'antislop', 'qa', 'goal-tracker'],
+      adoptedSkills: ['code-animation-prompts', 'reelmimic', 'openmotion', 'showtime', 'hypit', 'motlab', 'motlab-assets', 'herk-edit-kit', 'hyperframes', 'motionmaxxing', 'posewear', 'logo-design', 'mocha', 'antislop', 'qa', 'goal-tracker'],
       constraints: [
         {
           id: 'C-01',
@@ -272,7 +272,7 @@ async function run() {
     'general': {
       techStack: 'Fullstack Modern Web Application',
       primaryBuilder: 'backend-engineer & frontend-engineer',
-      adoptedSkills: ['backend', 'frontend', 'unslop', 'antislop', 'antislop-ui', 'antislop-code', 'qa', 'tech-critic', 'goal-tracker'],
+      adoptedSkills: ['backend', 'frontend', 'unslop', 'logo-design', 'antislop', 'antislop-ui', 'antislop-code', 'qa', 'tech-critic', 'goal-tracker'],
       constraints: [
         {
           id: 'C-01',
