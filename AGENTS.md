@@ -1,6 +1,6 @@
 # AGENTS.md: Multi-Agent Orchestration & Governance System (Agentic AI)
 
-> **Universal Agentic Entry File**: File ini dibaca secara otomatis pada setiap prompt baru dan awal sesi percakapan (*session start*) di lingkungan Antigravity, Claude Code, Codex, dan Cursor untuk memastikan seluruh agen mematuhi tata kelola arsitektur, 4-tier hirarki peran, 65 katalog skill, serta basis pengetahuan 3D WebGL Configurator & Prosthesis Simulator.
+> **Universal Agentic Entry File**: File ini dibaca secara otomatis pada setiap prompt baru dan awal sesi percakapan (*session start*) di lingkungan Antigravity, Claude Code, Codex, dan Cursor untuk memastikan seluruh agen mematuhi tata kelola arsitektur, 4-tier hirarki peran, 66 katalog skill, serta basis pengetahuan 3D WebGL Configurator & Prosthesis Simulator.
 
 ---
 
@@ -80,9 +80,9 @@ Sistem ini diperkaya secara bawaan dengan pengetahuan rekayasa 3D WebGL tingkat 
 
 ---
 
-## 4. Katalog 65 Skill Terdaftar (Workspace & Global Config)
+## 4. Katalog 66 Skill Terdaftar (Workspace & Global Config)
 
-Seluruh agen dapat memanfaatkan 65 skill terdaftar di `skills/` dan `~/.gemini/config/skills/` secara *on-demand (progressive disclosure)*:
+Seluruh agen dapat memanfaatkan 66 skill terdaftar di `skills/` dan `~/.gemini/config/skills/` secara *on-demand (progressive disclosure)*:
 
 1. **Creative UI, Motion & Video Production Suite**:
    - `21st-dev`: Registry komponen Design Engineers (spotlight cards, magnetic buttons, dock bar via `npx shadcn add "https://21st.dev/r/..."`).
@@ -132,6 +132,7 @@ Seluruh agen dapat memanfaatkan 65 skill terdaftar di `skills/` dan `~/.gemini/c
    - `antislop-code`: Higienitas komentar kode, penghapusan komentar AI redundan.
 6. **Core Software Engineering, Architecture, Reporting & Verification**:
    - `backend`, `frontend`, `pm`, `qa`, `playwright`, `playwright-skill`, `graphify`, `goal-tracker`, `tech-critic`, `agentic-ai`.
+   - `defensive-security-review`: Metodologi audit keamanan kode defensif & manajemen kerentanan internal (pendamping role `security-engineer` & `rules/40-security-rbac.md`): penelusuran *trust boundary* berbasis hipotesis, 7-Point Defensive Triage Gate anti-false-positive, pola remediasi aman multi-stack, serta helper Python zero-dependency `scripts/redact_audit_log.py` untuk mendeteksi dan menyensor secret/PII pada laporan audit.
    - `habblaud`: Kantor virtual pixel-art lokal (`http://localhost:4747`, Node 22.12+ zero runtime deps / Docker) untuk memantau sesi Claude Code & Codex secara real-time via SSE (ruangan per proyek, subagen, timer shell latar belakang, kuota 5 jam/mingguan, event PR/CI GitHub, Day Timelapse, My Day analytics, live terminal & plugin izin/pesan lokal; aplikasi standalone di `~/habblaud`).
    - `webbrain`: Delegasi tugas ke sesi browser Chrome/Edge nyata yang sudah login (cookies, SSO, MFA aktif) via ekstensi WebBrain & `@webbrain/mcp-server` (`webbrain_run`, `webbrain_extract` JSON Schema, HMAC pairing port `17374`, `/watch`, `/workflow`, `/teach`, Vision mode; melengkapi `playwright` yang khusus E2E test terisolasi).
    - `stack-diagram`: Diagram arsitektur cloud, monorepo, dan service topology engineering-drawing dengan logo resmi (AWS, GCP, Azure, K8s, svgl, devicon), orthogonal routing bebas tabrakan label, serta output multi-format (self-contained HTML offline, PNG light/dark, dan TSX React).

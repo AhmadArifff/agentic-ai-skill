@@ -4,6 +4,8 @@
 - **Nama Peran**: `security-engineer`
 - **Klasifikasi**: Specific Tier — Reviewer (Audit Keamanan & Kepatuhan Risiko)
 - **Tujuan**: Mengidentifikasi kerentanan keamanan, potensi kebocoran data, celah otentikasi/otorisasi, pelanggaran regulasi privasi, dan serangan siber (OWASP Top 10, CWE) pada setiap output teknis Builder.
+- **Skill Pendukung**:
+  - [`skills/defensive-security-review/SKILL.md`](../../skills/defensive-security-review/SKILL.md) (Metodologi audit kode defensif berbasis hipotesis *trust boundary*, 7-Point Defensive Triage Gate anti-false-positive, pola remediasi aman multi-stack, serta penyensoran secret/PII laporan audit via `scripts/redact_audit_log.py`)
 
 ---
 

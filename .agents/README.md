@@ -66,7 +66,8 @@ Setiap temuan bug produksi, akar masalah, dan perbaikan teruji dicatat secara pe
 ---
 
 ## 5. Keahlian Khusus (*On-Demand Skills*)
-Framework ini diperkuat oleh 65 skill terdaftar di `skills/` dan `.agents/skills/`:
+Framework ini diperkuat oleh 66 skill terdaftar di `skills/` dan `.agents/skills/`:
+* **[skills/defensive-security-review/SKILL.md](./skills/defensive-security-review/SKILL.md)**: Audit keamanan kode defensif & triage internal untuk kode milik sendiri (pendamping `security-engineer` & `rules/40-security-rbac.md`): *trust-boundary review*, 7-Point Defensive Triage Gate, remediasi aman multi-stack, serta redaktor secret/PII `scripts/redact_audit_log.py`.
 * **[skills/edge0/SKILL.md](./skills/edge0/SKILL.md)**: Framework inferensi streaming MoE lokal (`Edge0-AI/Edge0` v0.3.2): `edge0-infer` + `edge0-strata` untuk `Edge0-145B`/`120B`/`35B`, SSD expert offload (`--mmap-experts`, `--resident-budget-gib`), server OpenAI/Anthropic-compatible (`localhost:8000/v1`), LAN `--api-key-file`, serta helper CLI lokal `edge0_client_check.py`.
 * **[skills/posewear/SKILL.md](./skills/posewear/SKILL.md)**: Galeri referensi visual 12 koleksi (pose, depth-pose berpasangan, kostum, potret, ekspresi, gaya rambut, latar, pencahayaan, properti, furnitur) & komposer brief gambar via MCP `posewear_*` + local workbench ComfyUI/`sd-cpp` di `~/posewear`.
 * **[skills/mocha/SKILL.md](./skills/mocha/SKILL.md)**: Penggantian karakter video AI end-to-end tanpa pose/depth per-frame (CVPR 2026, Wan2.1-T2V-14B): 1 mask frame-0 + 1-2 foto referensi via ComfyUI `WanVideoWrapper` / Cloud GPU CLI + helper persiapan lokal `prepare_mocha_job.py`.

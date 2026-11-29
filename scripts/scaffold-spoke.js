@@ -101,7 +101,7 @@ async function run() {
     'web3-solana': {
       techStack: 'Solana Blockchain (Web3.js, Anchor Framework), Next.js App Router, TypeScript, Tailwind CSS',
       primaryBuilder: 'web3-blockchain-architect & frontend-engineer',
-      adoptedSkills: ['frontend', 'shadcn-ui', 'antislop', 'antislop-ui', 'qa', 'tech-critic', 'goal-tracker'],
+      adoptedSkills: ['frontend', 'shadcn-ui', 'defensive-security-review', 'antislop', 'antislop-ui', 'qa', 'tech-critic', 'goal-tracker'],
       constraints: [
         {
           id: 'C-01',
@@ -126,7 +126,7 @@ async function run() {
     'laravel': {
       techStack: 'Laravel 11 (4-Layer: Controller -> Service -> Repository -> Model), MySQL/PostgreSQL, Tailwind CSS',
       primaryBuilder: 'backend-engineer & frontend-engineer',
-      adoptedSkills: ['backend', 'frontend', 'excel-export', 'antislop', 'antislop-ui', 'qa', 'playwright', 'tech-critic', 'goal-tracker'],
+      adoptedSkills: ['backend', 'frontend', 'excel-export', 'defensive-security-review', 'antislop', 'antislop-ui', 'qa', 'playwright', 'tech-critic', 'goal-tracker'],
       constraints: [
         {
           id: 'C-01',
@@ -145,7 +145,7 @@ async function run() {
     'nextjs': {
       techStack: 'Next.js App Router (React 19), TypeScript, Tailwind CSS, Server Actions',
       primaryBuilder: 'frontend-engineer & backend-engineer',
-      adoptedSkills: ['frontend', 'backend', 'shadcn-ui', 'untitled-ui', 'motion', 'unslop', 'logo-design', 'antislop', 'antislop-ui', 'antislop-human', 'qa', 'playwright-skill', 'tech-critic', 'goal-tracker'],
+      adoptedSkills: ['frontend', 'backend', 'shadcn-ui', 'untitled-ui', 'motion', 'unslop', 'logo-design', 'defensive-security-review', 'antislop', 'antislop-ui', 'antislop-human', 'qa', 'playwright-skill', 'tech-critic', 'goal-tracker'],
       constraints: [
         {
           id: 'C-01',
@@ -240,7 +240,7 @@ async function run() {
     'ai-agent-ops': {
       techStack: 'Multi-Agent Governance, Authenticated Browser Automation, Local Streaming MoE Serving, Architecture Visualization & Local Observability',
       primaryBuilder: 'ai-engineer & backend-engineer',
-      adoptedSkills: ['agentic-ai', 'goal-tracker', 'tech-critic', 'edge0', 'habblaud', 'webbrain', 'archify', 'stack-diagram', 'graphify', 'qa'],
+      adoptedSkills: ['agentic-ai', 'goal-tracker', 'tech-critic', 'defensive-security-review', 'edge0', 'habblaud', 'webbrain', 'archify', 'stack-diagram', 'graphify', 'qa'],
       constraints: [
         {
           id: 'C-01',
@@ -253,7 +253,7 @@ async function run() {
     'service-pos': {
       techStack: 'Point of Sale & Multi-Stage Service Fulfillment (Next.js/Laravel, PostgreSQL, Thermal Printing)',
       primaryBuilder: 'backend-engineer & ui-ux-designer',
-      adoptedSkills: ['backend', 'frontend', 'untitled-ui', 'excel-export', 'antislop', 'antislop-ui', 'qa', 'tech-critic', 'goal-tracker'],
+      adoptedSkills: ['backend', 'frontend', 'untitled-ui', 'excel-export', 'defensive-security-review', 'antislop', 'antislop-ui', 'qa', 'tech-critic', 'goal-tracker'],
       constraints: [
         {
           id: 'C-01',
@@ -272,7 +272,7 @@ async function run() {
     'general': {
       techStack: 'Fullstack Modern Web Application',
       primaryBuilder: 'backend-engineer & frontend-engineer',
-      adoptedSkills: ['backend', 'frontend', 'unslop', 'logo-design', 'antislop', 'antislop-ui', 'antislop-code', 'qa', 'tech-critic', 'goal-tracker'],
+      adoptedSkills: ['backend', 'frontend', 'unslop', 'logo-design', 'defensive-security-review', 'antislop', 'antislop-ui', 'antislop-code', 'qa', 'tech-critic', 'goal-tracker'],
       constraints: [
         {
           id: 'C-01',
