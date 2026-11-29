@@ -1,6 +1,6 @@
 # AGENTS.md: Multi-Agent Orchestration & Governance System (Agentic AI)
 
-> **Universal Agentic Entry File**: File ini dibaca secara otomatis pada setiap prompt baru dan awal sesi percakapan (*session start*) di lingkungan Antigravity, Claude Code, Codex, dan Cursor untuk memastikan seluruh agen mematuhi tata kelola arsitektur, 4-tier hirarki peran, 72 katalog skill, serta basis pengetahuan 3D WebGL Configurator & Prosthesis Simulator.
+> **Universal Agentic Entry File**: File ini dibaca secara otomatis pada setiap prompt baru dan awal sesi percakapan (*session start*) di lingkungan Antigravity, Claude Code, Codex, dan Cursor untuk memastikan seluruh agen mematuhi tata kelola arsitektur, 4-tier hirarki peran, 74 katalog skill, serta basis pengetahuan 3D WebGL Configurator & Prosthesis Simulator.
 
 ---
 
@@ -80,9 +80,9 @@ Sistem ini diperkaya secara bawaan dengan pengetahuan rekayasa 3D WebGL tingkat 
 
 ---
 
-## 4. Katalog 72 Skill Terdaftar (Workspace & Global Config)
+## 4. Katalog 74 Skill Terdaftar (Workspace & Global Config)
 
-Seluruh agen dapat memanfaatkan 72 skill terdaftar di `skills/` dan `~/.gemini/config/skills/` secara *on-demand (progressive disclosure)*:
+Seluruh agen dapat memanfaatkan 74 skill terdaftar di `skills/` dan `~/.gemini/config/skills/` secara *on-demand (progressive disclosure)*:
 
 1. **Creative UI, Motion & Video Production Suite**:
    - `21st-dev`: Registry komponen Design Engineers (spotlight cards, magnetic buttons, dock bar via `npx shadcn add "https://21st.dev/r/..."`).
@@ -108,6 +108,7 @@ Seluruh agen dapat memanfaatkan 72 skill terdaftar di `skills/` dan `~/.gemini/c
    - `shot-director`: Bahasa kamera & penyutradaraan film tool-agnostic (`AustinZ21/cinematic-skills`, MIT): 22 gerakan kamera beserta contoh prompt, 9 pasangan look-alike (pan vs truck, zoom vs dolly, POV vs FPV), spesifikasi shot 6 lapis, cheat sheet per emosi/adegan, penyutradaraan waktu & ruang ala Nolan, serta format ulasan cut (kompatibel dengan Sora, Veo, Kling, Runway, HyperFrames, Remotion, Blender, & `still-to-film`).
    - `still-to-film`: Pipeline konversi gambar diam menjadi film dengan gerakan kamera nyata (`AustinZ21/cinematic-skills`, MIT, berpasangan dengan `shot-director` & `hyperframes`): 4x upscale + monocular depth (`prep_plate.py`), kamera WebGL2 depth-parallax (`assets/depthshot.js`), gerak dalam frame (mask air/energi, sprite, starfield), sisipan CG Blender / `footage-as-light`, serta skrip finishing & QA (`finish.py`, `flash_check.py`, `contact_sheet.py`).
    - `ffmpeg-skill`: Engine editing video & audio lokal deterministik berbasis 41 skrip Python stdlib (`kajisho5/ffmpeg-skill` v4.34.0, MIT, zero dependency, FFmpeg 6.1+): probe -> edit lossless (`cut.py`, `join.py`, `silence.py`, `fit.py`, `caption.py` karaoke/phrase-wrap, `overlay.py`, `graphics.py`, `color.py` HDR->SDR, `audio.py`, `sync.py`, `multicam.py`, `loudness.py`) -> 10 template delivery (`render.py`, `export.py`) -> verifikasi (`check.py`, `look.py`, `_review.py`) serta contract-derived MCP server (`mcp/server.py`, `FFMPEG_SKILL_ROOTS`).
+   - `motion-video-production`: Pipeline produksi video motion graphics, promo & karakter 15-90 detik ber-gate 7 tahap (`unclejobs-ai/motion-video-skill`, MIT; Remotion terpisah 4+ orang; HyperFrames Apache-2.0): gate exit-code `harness/gate.py` (`ref`/`story`/`character`/`keyframes`/`clips`/`audio`/`edit`/`final`), analisis referensi OpenCV (`ref-analyze.py`), pre-render `carry` probe & template `wordcut` Remotion, dual engine (`engines/remotion/` & `engines/hyperframes/`), editor timeline browser `edit.json` (`timeline/serve.mjs`), 29 gotchas, & tabel `qa/VERIFY.md` (`verify.sh`).
 2. **Interactive 3D / WebGL Graphics & Game Studio Suite**:
    - `pixelfx`: Pustaka 244 efek VFX & animasi pixel-art prosedural tanpa gambar (`patch-gg/pixelfx` v0.3.1, MIT, library zero-dependency di `~/pixelfx`): dual buffer `color` + `light` aditif, acting kerangka 3D 12fps dengan hitstop/shake/push (`createAct`), ekspor sprite sheet PNG + JSON format Aseprite (`tools/render.mjs --sheet`) untuk Phaser/PixiJS/Three.js/Godot/Unity, serta loop draft-render-look-refine (`tools/new.mjs`, `tools/check.mjs`).
    - `diorama`: Playbook & code kit Three.js diorama miniatur interaktif (`@sloemo/diorama` v5.7.0, MIT): 3 preset visual (`pixel` 64-warna dither + ink contour, `stroked-toon`, `pixel-stroke`), 3 mode sourcing aset berlisensi komersial (`SOURCES.md` + `CREDITS.md`), mode narasi & edukasi dengan inspeksi part reversibel, animasi murni `f(t)`, serta 8 skrip QA Playwright (`shoot.mjs`, `audit.mjs`, `frames.mjs`, `strip.mjs`, `sweep.mjs`, `portrait.mjs`, `probe.py`, `tile.py`).
