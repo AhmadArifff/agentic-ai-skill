@@ -164,7 +164,7 @@ async function run() {
     'video-ai': {
       techStack: 'Multimedia & Video Automation (Canvas, WebCodecs, FFmpeg, Audio Waveform API), TypeScript, Next.js',
       primaryBuilder: 'multimedia-video-engineer & frontend-engineer',
-      adoptedSkills: ['shot-director', 'still-to-film', 'video-shotcraft', 'motlab', 'motlab-assets', 'herk-edit-kit', 'hyperframes', 'motionmaxxing', 'code-animation-prompts', 'comfyui', 'mocha', 'antislop', 'qa', 'tech-critic', 'goal-tracker'],
+      adoptedSkills: ['ffmpeg-skill', 'shot-director', 'still-to-film', 'video-shotcraft', 'motlab', 'motlab-assets', 'herk-edit-kit', 'hyperframes', 'motionmaxxing', 'code-animation-prompts', 'comfyui', 'mocha', 'antislop', 'qa', 'tech-critic', 'goal-tracker'],
       constraints: [
         {
           id: 'C-01',
@@ -187,9 +187,9 @@ async function run() {
       ]
     },
     'video-studio': {
-      techStack: 'Multi-Engine Video Production (Shot Directing, Depth-Parallax Still-to-Film, Code-as-Video Canvas, Remotion Shotcraft, 2D Artistic Animation, Offline TTS, SVML, Motion.md)',
+      techStack: 'Multi-Engine Video Production (Verified FFmpeg Editing, Shot Directing, Depth-Parallax Still-to-Film, Code-as-Video Canvas, Remotion Shotcraft, 2D Artistic Animation, Offline TTS, SVML, Motion.md)',
       primaryBuilder: 'multimedia-video-engineer & ui-ux-designer',
-      adoptedSkills: ['shot-director', 'still-to-film', 'video-shotcraft', 'code-animation-prompts', 'reelmimic', 'openmotion', 'showtime', 'hypit', 'motlab', 'motlab-assets', 'herk-edit-kit', 'hyperframes', 'motionmaxxing', 'posewear', 'logo-design', 'pixelfx', 'comfyui', 'mocha', 'antislop', 'qa', 'goal-tracker'],
+      adoptedSkills: ['ffmpeg-skill', 'shot-director', 'still-to-film', 'video-shotcraft', 'code-animation-prompts', 'reelmimic', 'openmotion', 'showtime', 'hypit', 'motlab', 'motlab-assets', 'herk-edit-kit', 'hyperframes', 'motionmaxxing', 'posewear', 'logo-design', 'pixelfx', 'comfyui', 'mocha', 'antislop', 'qa', 'goal-tracker'],
       constraints: [
         {
           id: 'C-01',
