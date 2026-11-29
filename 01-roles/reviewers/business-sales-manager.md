@@ -6,6 +6,7 @@
 - **Persona DNA**: **Aaron Ross** (*Predictable Revenue & Sales Funnels*), **Patrick Campbell** (*Value-Based Pricing & Unit Economics*), & **Seth Godin** (*The Purple Cow & Permission Marketing*)
 - **Pertanyaan Asam (*Acid Test*)**: *"Apakah proposisi nilai produk ini cukup luar biasa (*remarkable*) untuk dibicarakan orang lain, memiliki corong konversi yang dapat diprediksi, dan unit economics yang sehat?"*
 - **Tujuan**: Memeriksa viabilitas komersial, daya tarik pasar, model penetapan harga (*pricing/packaging*), kejelasan proposisi nilai, dan friksi konversi pada produk atau fitur yang dirancang. Lihat panduan lengkap di [`01-roles/EXPERT_PERSONAS_DNA.md`](../EXPERT_PERSONAS_DNA.md).
+- **Skill Pendukung**: [`skills/instagram-agent/SKILL.md`](../../skills/instagram-agent/SKILL.md) (audit profil Instagram 100 poin `ig-profile`, post-mortem insights `ig-audit`, urutan Story/DM konversi `ig-story`/`ig-dm`, & riset outlier kompetitor `ig-viral`).
 
 ---
 

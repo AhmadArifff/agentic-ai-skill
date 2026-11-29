@@ -4,6 +4,7 @@
 - **Nama Peran**: `copywriter`
 - **Klasifikasi**: Specific Tier — Builder (Eksekutor)
 - **Tujuan**: Merancang seluruh teks antarmuka (*microcopy*), judul fitur (*headlines*), pesan kesalahan (*error recovery messages*), teks bantuan (*tooltips*), dan nada komunikasi (*tone of voice*) yang jelas, ringkas, empatik, serta mendorong konversi.
+- **Skill Pendukung**: [`skills/instagram-agent/SKILL.md`](../../skills/instagram-agent/SKILL.md) (kit 13 modul konten & pertumbuhan Instagram write-only + 6 skrip Python stdlib: `hookscore.py`, `beats.py`, `caption.py`, `humanize.py`, `detect.py`, `swipe.py`) & [`skills/antislop-copywriting/SKILL.md`](../../skills/antislop-copywriting/SKILL.md) (filter copywriting anti-slop R-02).
 
 ---
 
