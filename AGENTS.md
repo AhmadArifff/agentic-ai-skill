@@ -1,6 +1,6 @@
 # AGENTS.md: Multi-Agent Orchestration & Governance System (Agentic AI)
 
-> **Universal Agentic Entry File**: File ini dibaca secara otomatis pada setiap prompt baru dan awal sesi percakapan (*session start*) di lingkungan Antigravity, Claude Code, Codex, dan Cursor untuk memastikan seluruh agen mematuhi tata kelola arsitektur, 4-tier hirarki peran, 79 katalog skill, serta basis pengetahuan 3D WebGL Configurator & Prosthesis Simulator.
+> **Universal Agentic Entry File**: File ini dibaca secara otomatis pada setiap prompt baru dan awal sesi percakapan (*session start*) di lingkungan Antigravity, Claude Code, Codex, dan Cursor untuk memastikan seluruh agen mematuhi tata kelola arsitektur, 4-tier hirarki peran, 80 katalog skill, serta basis pengetahuan 3D WebGL Configurator & Prosthesis Simulator.
 
 ---
 
@@ -80,9 +80,9 @@ Sistem ini diperkaya secara bawaan dengan pengetahuan rekayasa 3D WebGL tingkat 
 
 ---
 
-## 4. Katalog 79 Skill Terdaftar (Workspace & Global Config)
+## 4. Katalog 80 Skill Terdaftar (Workspace & Global Config)
 
-Seluruh agen dapat memanfaatkan 79 skill terdaftar di `skills/` dan `~/.gemini/config/skills/` secara *on-demand (progressive disclosure)*:
+Seluruh agen dapat memanfaatkan 80 skill terdaftar di `skills/` dan `~/.gemini/config/skills/` secara *on-demand (progressive disclosure)*:
 
 1. **Creative UI, Motion & Video Production Suite**:
    - `21st-dev`: Registry komponen Design Engineers (spotlight cards, magnetic buttons, dock bar via `npx shadcn add "https://21st.dev/r/..."`).
@@ -126,6 +126,7 @@ Seluruh agen dapat memanfaatkan 79 skill terdaftar di `skills/` dan `~/.gemini/c
    - `comfyui`: Engine graf node modular AI media (`Comfy-Org/ComfyUI` v0.46.0, lisensi core GPL-3.0 terpisah) untuk generasi & edit gambar/video/audio/3D/vision (Flux, Qwen Image, Wan 2.1/2.2, LTX-Video, HunyuanVideo, ACE-Step, Hunyuan3D, SAM 3), otomasi HTTP/WebSocket API (`:8188`), `extra_model_paths.yaml`, mode `--offline`/`--disable-partner-nodes`, serta helper CLI zero-dependency `scripts/comfyui_helper.py` (probe server, validasi API vs UI JSON, ekstraksi workflow PNG).
    - `edge0`: Framework inferensi streaming MoE lokal open-source (`Edge0-AI/Edge0` v0.3.2, kode Apache-2.0 + `edge0-strata` MIT, lisensi model Edge0/Qwen Community terpisah) untuk `Edge0-145B`/`120B`/`35B` via `edge0-infer`, SSD expert offload (`--mmap-experts`, `--resident-budget-gib`), dual-GPU `--peer-device`, OpenAI/Anthropic local server (`localhost:8000/v1`), serta helper CLI zero-dependency `scripts/edge0_client_check.py`.
    - `audio8-tts`: Model TTS & zero-shot voice cloning ringkas dari `Edge0-AI/Audio8_TTS` (`0.6B Realistic Air` 23 bahasa incl. Indonesia & Melayu berlisensi Apache-2.0 via CUDA/SGLang Omni `:8010`/native `llama.cpp` GGUF `:8080`, serta `0.1B` CPU ONNX INT8 `:8024` Windows/Linux berlisensi Audio8 Community License v1.0 < US\$2M/tahun), lengkap dengan helper CLI `scripts/audio8_helper.py` (chunk <=150 karakter ke JSONL, cek WAV referensi, pemilih runtime/lisensi, probe server).
+   - `voxcpm`: Model TTS multibahasa bebas-tokenizer **VoxCPM2** (`OpenBMB/VoxCPM`, 2B parameter, 48kHz audio studio, 30 bahasa incl. Indonesia/Melayu + 9 dialek Tiongkok, bobot & kode 100% Apache-2.0): **Voice Design** dari deskripsi teks tanpa audio referensi, **Controllable Cloning** (`--reference-audio` + `--control`), **Ultimate Cloning** (`--prompt-audio` + transkrip), word/char timestamps (`voxcpm[timestamps]`), LoRA/SFT fine-tuning (5-10 menit audio), serving `vLLM-Omni` (`/v1/audio/speech`), `Nano-vLLM`, & on-device GGUF `llama.cpp-omni`, dilengkapi helper CLI zero-dependency `scripts/voxcpm_helper.py`.
 4. **Art Direction & Design Intelligence**:
    - `logo-design`: Desain identitas merek & logo SVG profesional (`kaankiziltug/logo-design-skill`, Lite MIT + galeri penuh 1.432 SVG di `~/logo-design-skill`): brief & word mapping, 8 tipe mark, konstruksi SVG geometris & koreksi optis, checkpoint konsep greyscale, serta 9 skrip Python zero-dependency (`svg_audit.py`, `concept_sheet.py`, `preview_sheet.py`, `presentation_board.py`, `render_png.py`, `export_variants.py`, `search_library.py`).
    - `posewear`: Galeri referensi visual 12 koleksi & komposer brief gambar (`v1.3.2`, kode MIT): pose + depth-pose berpasangan, pakaian, kostum anime/sejarah, potret, ekspresi, gaya rambut, latar, pencahayaan, properti, dan furnitur via MCP server `posewear_*` (`C:\Users\ASUS\posewear\mcp\server.mjs`) serta local workbench ComfyUI/`stable-diffusion.cpp` (`http://127.0.0.1:8787/`).

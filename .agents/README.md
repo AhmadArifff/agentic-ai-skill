@@ -66,7 +66,8 @@ Setiap temuan bug produksi, akar masalah, dan perbaikan teruji dicatat secara pe
 ---
 
 ## 5. Keahlian Khusus (*On-Demand Skills*)
-Framework ini diperkuat oleh 79 skill terdaftar di `skills/` dan `.agents/skills/`:
+Framework ini diperkuat oleh 80 skill terdaftar di `skills/` dan `.agents/skills/`:
+* **[skills/voxcpm/SKILL.md](./skills/voxcpm/SKILL.md)**: TTS multibahasa bebas-tokenizer **VoxCPM2** (`OpenBMB/VoxCPM`, 2B, 48kHz studio, 30 bahasa incl. Indonesia/Melayu, 100% Apache-2.0): Voice Design dari deskripsi teks, Controllable & Ultimate Cloning, timestamps, LoRA/SFT fine-tuning, `vLLM-Omni` (`/v1/audio/speech`), `Nano-vLLM`, `llama.cpp-omni` GGUF, & CLI `voxcpm_helper.py`.
 * **[skills/rea-video/SKILL.md](./skills/rea-video/SKILL.md)**: Forensik reverse-engineering video shot-per-shot (`JuneYaooo/rea-video`, Apache-2.0): klasifikasi live/AI/avatar/3D/code/screen recording/mixed, lighting & daftar alat, stem vokal/musik/SFX, caption SRT/ASS, bedah trik sulap/momen kunci (`moments`), paket berlapis `VIDEO.md` + `report.html`/PDF, rencana remake per model, & CLI `videomd_helper.py`.
 * **[skills/make-an-anime/SKILL.md](./skills/make-an-anime/SKILL.md)**: Studio produksi anime AI multi-shot hingga episode penuh via Fal.ai (`makevoid/claude-make-an-anime`, MIT, wajib `plan:approve` & env `FAL_AI_API_KEY`): GPT Image 2.6 sheets/keyframes, MiniMax H3 Max / Seedance 2.5 US dengan receipt caching, ElevenLabs Eleven v4 voices/Music v2.5/SFX v3, p5 overlays, Ruby CLI `mv.rb` + MCP `mcp.rb`, 15 referensi, 4 contoh produksi, & `preflight_check.py`.
 * **[skills/remocn/SKILL.md](./skills/remocn/SKILL.md)**: Katalog & workflow produksi video Remotion berbasis 900+ komponen modular MIT (`Remocn/remocn`, `npx shadcn@latest add @remocn/<name>`): 4 workflow (`video`, `changelog`, `add`, `setup`), 2 agen (`video-director` & `scene-reviewer`), 10 arketipe, aturan Craft anti-slop, MCP hosted `https://remocn.dev/mcp`, & helper CLI lokal `remocn_catalog.py`.
