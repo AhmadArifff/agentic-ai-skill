@@ -116,6 +116,7 @@ python -B skills/database-architect/scripts/sql_audit.py prisma/migrations --dia
 | Need | Primary Hub Skill / Rule | Boundary |
 | :--- | :--- | :--- |
 | Schema design, relational `GET` tuning, Views/MVs/SPs/Triggers, indexing, `EXPLAIN`, multi-DB optimization, & SQL audit | **`database-architect`** | Dedicated database specialist; pairs with `backend` and `backend-engineer` role |
+| Supabase Storage Buckets (documents/images/TUS/Signed URLs/Image Transformations), Supabase Auth/`@supabase/ssr`, Edge Functions, Realtime, CLI/MCP, & Supabase-specific RLS/API traps | [`supabase`](../supabase/SKILL.md) | Dedicated Supabase platform & storage specialist; pair with `database-architect` for heavy Postgres query tuning on Supabase |
 | REST API contracts, Express/Laravel controllers, Better Auth/JWT, Redis locks, Docker/CI | [`backend`](../backend/SKILL.md) | Application & API layer outside deep DB internals |
 | Shuttle project-specific governance (`transport_system` vs `sunjaya_dev`, Zero-Direct-CRUD phpMyAdmin) | [`rules/20-database.md`](../../rules/20-database.md) & [`rules/21-database-reasoning.md`](../../rules/21-database-reasoning.md) | Local project rules take 100% precedence when active |
 | Security audit across auth/RBAC/IDOR/PII redaction | [`defensive-security-review`](../defensive-security-review/SKILL.md) | Broad app security beyond DB RLS/SP hygiene |

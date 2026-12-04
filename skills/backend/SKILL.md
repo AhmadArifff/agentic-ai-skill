@@ -44,7 +44,7 @@ Setiap pengembangan Backend WAJIB mengacu pada stack standar berikut:
 - ⚙️ **Server Framework**: Express JS (TypeScript / Node.js)
 - 🗄️ **Database**: Supabase PostgreSQL
 - ⚡ **Cache & Distributed Locking**: Redis / Upstash Redis
-- 📦 **File & Media Storage**: Supabase Bucket Storage
+- 📦 **File & Media Storage**: Supabase Bucket Storage (lihat [`../supabase/SKILL.md`](../supabase/SKILL.md) untuk Private vs Public Buckets, `storage.objects` RLS, aturan upsert `INSERT+SELECT+UPDATE`, TUS resumable uploads, Signed URLs, & Image Transformations)
 - 🛠️ **ORM**: Prisma ORM (`prisma/schema.prisma` migrations & client)
 - 🔐 **Authentication & Authorization**: Better Auth + JWT Token (Rotation & RBAC)
 - 🌐 **Client Interoperability**:
@@ -135,7 +135,7 @@ See `references/api-design-guide.md`.
 - **Migrations & ORM**: Prisma ORM, safe migrations, connection pooling
 - **Atomic Locking**: Redis distributed locking (NX/EX), Lua scripts
 
-See `references/database-patterns.md`. For deep relational `GET` optimization, engine-native features (PostgreSQL 17/18 + Supabase, MySQL 8.4 LTS / MariaDB, SQLite WAL, Views, Materialized Views, Stored Procedures, Triggers, Covering/Partial Indexes, UUIDv7, Keyset pagination), live Internet Research-First verification, and static SQL auditing (`sql_audit.py`), load [`../database-architect/SKILL.md`](../database-architect/SKILL.md).
+See `references/database-patterns.md`. For deep relational `GET` optimization, engine-native features (PostgreSQL 17/18 + Supabase, MySQL 8.4 LTS / MariaDB, SQLite WAL, Views, Materialized Views, Stored Procedures, Triggers, Covering/Partial Indexes, UUIDv7, Keyset pagination), live Internet Research-First verification, and static SQL auditing (`sql_audit.py`), load [`../database-architect/SKILL.md`](../database-architect/SKILL.md). For Supabase Storage Buckets (documents/images/TUS/Signed URLs/Image Transformations), Supabase Auth/`@supabase/ssr` (`getClaims`/`getUser`), Edge Functions, Realtime, `pg_cron`/`pgmq`, CLI/MCP, and `supabase_audit.py`, load [`../supabase/SKILL.md`](../supabase/SKILL.md).
 
 ### 3. Authentication & Authorization
 - **JWT & OAuth 2.0**: Access/refresh tokens, token rotation, RBAC/ABAC

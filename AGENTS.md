@@ -1,6 +1,6 @@
 # AGENTS.md: Multi-Agent Orchestration & Governance System (Agentic AI)
 
-> **Universal Agentic Entry File**: File ini dibaca secara otomatis pada setiap prompt baru dan awal sesi percakapan (*session start*) di lingkungan Antigravity, Claude Code, Codex, dan Cursor untuk memastikan seluruh agen mematuhi tata kelola arsitektur, 4-tier hirarki peran, 81 katalog skill, serta basis pengetahuan 3D WebGL Configurator & Prosthesis Simulator.
+> **Universal Agentic Entry File**: File ini dibaca secara otomatis pada setiap prompt baru dan awal sesi percakapan (*session start*) di lingkungan Antigravity, Claude Code, Codex, dan Cursor untuk memastikan seluruh agen mematuhi tata kelola arsitektur, 4-tier hirarki peran, 82 katalog skill, serta basis pengetahuan 3D WebGL Configurator & Prosthesis Simulator.
 
 ---
 
@@ -80,9 +80,9 @@ Sistem ini diperkaya secara bawaan dengan pengetahuan rekayasa 3D WebGL tingkat 
 
 ---
 
-## 4. Katalog 81 Skill Terdaftar (Workspace & Global Config)
+## 4. Katalog 82 Skill Terdaftar (Workspace & Global Config)
 
-Seluruh agen dapat memanfaatkan 81 skill terdaftar di `skills/` dan `~/.gemini/config/skills/` secara *on-demand (progressive disclosure)*:
+Seluruh agen dapat memanfaatkan 82 skill terdaftar di `skills/` dan `~/.gemini/config/skills/` secara *on-demand (progressive disclosure)*:
 
 1. **Creative UI, Motion & Video Production Suite**:
    - `21st-dev`: Registry komponen Design Engineers (spotlight cards, magnetic buttons, dock bar via `npx shadcn add "https://21st.dev/r/..."`).
@@ -146,6 +146,7 @@ Seluruh agen dapat memanfaatkan 81 skill terdaftar di `skills/` dan `~/.gemini/c
 6. **Core Software Engineering, Architecture, Reporting & Verification**:
    - `backend`, `frontend`, `pm`, `qa`, `playwright`, `playwright-skill`, `graphify`, `goal-tracker`, `tech-critic`, `agentic-ai`.
    - `database-architect`: Arsitektur database modern, akurasi data ACID, & optimasi `GET` relasional lintas engine (PostgreSQL 17/18 + Supabase, MySQL 8.4 LTS / MariaDB, SQLite WAL, & ORM Eloquent/Prisma/Drizzle/SQLAlchemy; distilasi netral `supabase/agent-skills` + `planetscale/database-skills` MIT + standar hub): anti-N+1 & anti-Cartesian, `LATERAL JOIN`, Keyset pagination, Covering/Partial/Functional Indexes, UUIDv7, Views, Materialized Views, Stored Procedures, Triggers, RLS initPlan, **Internet Research-First Protocol**, & auditor SQL lokal `scripts/sql_audit.py`.
+   - `supabase`: Ekosistem platform & **Storage Buckets Supabase** (`supabase/agent-skills` MIT v0.1.2 + ekstensi hub): isolasi Private vs Public Bucket untuk dokumen & gambar, Signed URLs & Signed Upload URLs, kebijakan RLS `storage.objects` & folder scoping (`storage.foldername`), aturan upsert `INSERT+SELECT+UPDATE`, TUS resumable upload (>6 MB), protokol S3, on-the-fly Image Transformations, orphan cleanup, Auth/`@supabase/ssr` (`getClaims` Asymmetric JWT vs `getUser`), Edge Functions, Realtime, `pg_cron`/`pgmq`, IPv4 pooler `6543`, Keep-Alive CronJob, CLI/MCP, live `changelog.md`, & auditor lokal `scripts/supabase_audit.py`.
    - `defensive-security-review`: Metodologi audit keamanan kode defensif & manajemen kerentanan internal (pendamping role `security-engineer` & `rules/40-security-rbac.md`): penelusuran *trust boundary* berbasis hipotesis, 7-Point Defensive Triage Gate anti-false-positive, pola remediasi aman multi-stack, serta helper Python zero-dependency `scripts/redact_audit_log.py` untuk mendeteksi dan menyensor secret/PII pada laporan audit.
    - `habblaud`: Kantor virtual pixel-art lokal (`http://localhost:4747`, Node 22.12+ zero runtime deps / Docker) untuk memantau sesi Claude Code & Codex secara real-time via SSE (ruangan per proyek, subagen, timer shell latar belakang, kuota 5 jam/mingguan, event PR/CI GitHub, Day Timelapse, My Day analytics, live terminal & plugin izin/pesan lokal; aplikasi standalone di `~/habblaud`).
    - `clipy`: Perekam layar AI-native & pembaca konteks video ke Markdown **AREC v1.4** (`clipy-recorder/clipy`, Apache-2.0, `@clipy/cli`): menonton YouTube/Loom/video lokal (`clipy context import`), merekam layar/mikrofon atau halaman headless (`clipy record --local`, `clipy session start/stop`) lengkap dengan transkrip on-device, momen kunci & screenshot FFmpeg, plus helper CLI `scripts/arec_inspect.py`.

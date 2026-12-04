@@ -2,8 +2,8 @@
   "$schema": "./schema.yaml",
   "session_id": "sess-agentic-ai-master-dev",
   "project_name": "agentic-ai-skill",
-  "exported_at": "2026-12-04T06:12:00Z",
-  "primary_goal": "Pengembangan Ekosistem Multi-Agent Orchestration (81 Skills, 24 Roles, 35 Verified Cases) & Modernisasi Skill Berprotokol Internet Research-First (Wave 1 Database selesai; Wave 2-5 dalam tracking)",
+  "exported_at": "2026-12-04T06:48:00Z",
+  "primary_goal": "Pengembangan Ekosistem Multi-Agent Orchestration (82 Skills, 24 Roles, 35 Verified Cases) & Modernisasi Skill Berprotokol Internet Research-First (Wave 1 Database + Supabase selesai; Wave 2-5 dalam tracking)",
   "current_stage": "building",
   "locked_constraints": [
     "Wajib menggunakan relative path di seluruh dokumentasi dan skill links",
@@ -64,7 +64,7 @@
     },
     {
       "id": "task-008",
-      "title": "Wave 1 Skill Modernization: Database Architect (#81) Multi-DB Relational Optimization + Internet Research-First + sql_audit.py",
+      "title": "Wave 1 Skill Modernization: Database Architect (#81) + Supabase Platform & Storage Buckets (#82) + Internet Research-First + sql_audit.py & supabase_audit.py",
       "owner_role": "backend-engineer",
       "status": "done",
       "rework_iteration_count": 0
