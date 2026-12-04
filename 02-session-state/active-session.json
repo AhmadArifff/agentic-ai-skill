@@ -2,8 +2,8 @@
   "$schema": "./schema.yaml",
   "session_id": "sess-agentic-ai-master-dev",
   "project_name": "agentic-ai-skill",
-  "exported_at": "2026-10-16T21:55:00Z",
-  "primary_goal": "Pengembangan Ekosistem Multi-Agent Orchestration, Case-Bank Governance (31 Kasus), 24 Spesialis Roles, dan Spoke Scaffolding",
+  "exported_at": "2026-12-04T06:12:00Z",
+  "primary_goal": "Pengembangan Ekosistem Multi-Agent Orchestration (81 Skills, 24 Roles, 35 Verified Cases) & Modernisasi Skill Berprotokol Internet Research-First (Wave 1 Database selesai; Wave 2-5 dalam tracking)",
   "current_stage": "building",
   "locked_constraints": [
     "Wajib menggunakan relative path di seluruh dokumentasi dan skill links",
@@ -60,6 +60,41 @@
       "title": "Adopsi 4 Knowledge Blueprints & 4 Verified Production Cases Baru ke Case-Bank (Total 31 Kasus)",
       "owner_role": "tech-critic",
       "status": "done",
+      "rework_iteration_count": 0
+    },
+    {
+      "id": "task-008",
+      "title": "Wave 1 Skill Modernization: Database Architect (#81) Multi-DB Relational Optimization + Internet Research-First + sql_audit.py",
+      "owner_role": "backend-engineer",
+      "status": "done",
+      "rework_iteration_count": 0
+    },
+    {
+      "id": "task-009",
+      "title": "Wave 2 Skill Modernization (Backlog): Backend API, Auth & Security Internet-Adaptive Refresh",
+      "owner_role": "backend-engineer",
+      "status": "pending",
+      "rework_iteration_count": 0
+    },
+    {
+      "id": "task-010",
+      "title": "Wave 3 Skill Modernization (Backlog): Frontend, UI Systems & Tailwind v4/Next/Nuxt Internet-Adaptive Refresh",
+      "owner_role": "frontend-engineer",
+      "status": "pending",
+      "rework_iteration_count": 0
+    },
+    {
+      "id": "task-011",
+      "title": "Wave 4 Skill Modernization (Backlog): QA, Playwright & Browser Automation Internet-Adaptive Refresh",
+      "owner_role": "qa-engineer",
+      "status": "pending",
+      "rework_iteration_count": 0
+    },
+    {
+      "id": "task-012",
+      "title": "Wave 5 Skill Modernization (Backlog): AI, Video, Audio/TTS & 3D Toolchains Internet-Adaptive Refresh",
+      "owner_role": "multimedia-video-engineer",
+      "status": "pending",
       "rework_iteration_count": 0
     }
   ],

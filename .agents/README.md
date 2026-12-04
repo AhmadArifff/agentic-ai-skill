@@ -61,12 +61,14 @@ Setiap temuan bug produksi, akar masalah, dan perbaikan teruji dicatat secara pe
 * **[knowledge/payment-logistics-integrations.md](./knowledge/payment-logistics-integrations.md)**: Blueprint integrasi payment gateway Midtrans/QRIS dan agregator logistik Biteship.
 * **[knowledge/video-retention-engineering.md](./knowledge/video-retention-engineering.md)**: Blueprint video shorts viral (The 3-Second Hook & timeline snapping milidetik).
 * **[knowledge/web3-client-architecture.md](./knowledge/web3-client-architecture.md)**: Blueprint Pure Client-Side Web3 Terminal & anti SSR hydration mismatch.
+* **[knowledge/skill-modernization-tracker.md](./knowledge/skill-modernization-tracker.md)**: Backlog lintas gelombang modernisasi skill berprotokol Internet Research-First (Wave 1 Database selesai; Wave 2-5 Backend/Frontend/QA/AI-Video dijadwalkan bertahap).
 * **[04-case-bank/](../04-case-bank/)**: Long-term organizational memory (35 kasus produksi terverifikasi).
 
 ---
 
 ## 5. Keahlian Khusus (*On-Demand Skills*)
-Framework ini diperkuat oleh 80 skill terdaftar di `skills/` dan `.agents/skills/`:
+Framework ini diperkuat oleh 81 skill terdaftar di `skills/` dan `.agents/skills/`:
+* **[skills/database-architect/SKILL.md](./skills/database-architect/SKILL.md)**: Arsitektur database modern, akurasi ACID, & optimasi `GET` relasional lintas engine (PostgreSQL 17/18 + Supabase, MySQL 8.4 LTS / MariaDB, SQLite WAL, & ORM Eloquent/Prisma/Drizzle/SQLAlchemy): anti-N+1/anti-Cartesian, `LATERAL JOIN`, Keyset pagination, Covering/Partial/Functional Indexes, UUIDv7, Views/MVs/SPs/Triggers, RLS initPlan, protokol **Internet Research-First**, & auditor lokal `sql_audit.py`.
 * **[skills/voxcpm/SKILL.md](./skills/voxcpm/SKILL.md)**: TTS multibahasa bebas-tokenizer **VoxCPM2** (`OpenBMB/VoxCPM`, 2B, 48kHz studio, 30 bahasa incl. Indonesia/Melayu, 100% Apache-2.0): Voice Design dari deskripsi teks, Controllable & Ultimate Cloning, timestamps, LoRA/SFT fine-tuning, `vLLM-Omni` (`/v1/audio/speech`), `Nano-vLLM`, `llama.cpp-omni` GGUF, & CLI `voxcpm_helper.py`.
 * **[skills/rea-video/SKILL.md](./skills/rea-video/SKILL.md)**: Forensik reverse-engineering video shot-per-shot (`JuneYaooo/rea-video`, Apache-2.0): klasifikasi live/AI/avatar/3D/code/screen recording/mixed, lighting & daftar alat, stem vokal/musik/SFX, caption SRT/ASS, bedah trik sulap/momen kunci (`moments`), paket berlapis `VIDEO.md` + `report.html`/PDF, rencana remake per model, & CLI `videomd_helper.py`.
 * **[skills/make-an-anime/SKILL.md](./skills/make-an-anime/SKILL.md)**: Studio produksi anime AI multi-shot hingga episode penuh via Fal.ai (`makevoid/claude-make-an-anime`, MIT, wajib `plan:approve` & env `FAL_AI_API_KEY`): GPT Image 2.6 sheets/keyframes, MiniMax H3 Max / Seedance 2.5 US dengan receipt caching, ElevenLabs Eleven v4 voices/Music v2.5/SFX v3, p5 overlays, Ruby CLI `mv.rb` + MCP `mcp.rb`, 15 referensi, 4 contoh produksi, & `preflight_check.py`.

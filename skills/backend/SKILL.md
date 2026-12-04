@@ -135,7 +135,7 @@ See `references/api-design-guide.md`.
 - **Migrations & ORM**: Prisma ORM, safe migrations, connection pooling
 - **Atomic Locking**: Redis distributed locking (NX/EX), Lua scripts
 
-See `references/database-patterns.md`.
+See `references/database-patterns.md`. For deep relational `GET` optimization, engine-native features (PostgreSQL 17/18 + Supabase, MySQL 8.4 LTS / MariaDB, SQLite WAL, Views, Materialized Views, Stored Procedures, Triggers, Covering/Partial Indexes, UUIDv7, Keyset pagination), live Internet Research-First verification, and static SQL auditing (`sql_audit.py`), load [`../database-architect/SKILL.md`](../database-architect/SKILL.md).
 
 ### 3. Authentication & Authorization
 - **JWT & OAuth 2.0**: Access/refresh tokens, token rotation, RBAC/ABAC

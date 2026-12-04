@@ -126,7 +126,7 @@ async function run() {
     'laravel': {
       techStack: 'Laravel 11 (4-Layer: Controller -> Service -> Repository -> Model), MySQL/PostgreSQL, Tailwind CSS',
       primaryBuilder: 'backend-engineer & frontend-engineer',
-      adoptedSkills: ['backend', 'frontend', 'excel-export', 'defensive-security-review', 'antislop', 'antislop-ui', 'qa', 'playwright', 'tech-critic', 'goal-tracker'],
+      adoptedSkills: ['backend', 'database-architect', 'frontend', 'excel-export', 'defensive-security-review', 'antislop', 'antislop-ui', 'qa', 'playwright', 'tech-critic', 'goal-tracker'],
       constraints: [
         {
           id: 'C-01',
@@ -145,7 +145,7 @@ async function run() {
     'nextjs': {
       techStack: 'Next.js App Router (React 19), TypeScript, Tailwind CSS, Server Actions',
       primaryBuilder: 'frontend-engineer & backend-engineer',
-      adoptedSkills: ['frontend', 'backend', 'shadcn-ui', 'untitled-ui', 'motion', 'unslop', 'logo-design', 'defensive-security-review', 'antislop', 'antislop-ui', 'antislop-human', 'qa', 'playwright-skill', 'tech-critic', 'goal-tracker'],
+      adoptedSkills: ['frontend', 'backend', 'database-architect', 'shadcn-ui', 'untitled-ui', 'motion', 'unslop', 'logo-design', 'defensive-security-review', 'antislop', 'antislop-ui', 'antislop-human', 'qa', 'playwright-skill', 'tech-critic', 'goal-tracker'],
       constraints: [
         {
           id: 'C-01',
@@ -253,7 +253,7 @@ async function run() {
     'service-pos': {
       techStack: 'Point of Sale & Multi-Stage Service Fulfillment (Next.js/Laravel, PostgreSQL, Thermal Printing)',
       primaryBuilder: 'backend-engineer & ui-ux-designer',
-      adoptedSkills: ['backend', 'frontend', 'untitled-ui', 'excel-export', 'defensive-security-review', 'antislop', 'antislop-ui', 'qa', 'tech-critic', 'goal-tracker'],
+      adoptedSkills: ['backend', 'database-architect', 'frontend', 'untitled-ui', 'excel-export', 'defensive-security-review', 'antislop', 'antislop-ui', 'qa', 'tech-critic', 'goal-tracker'],
       constraints: [
         {
           id: 'C-01',
@@ -272,7 +272,7 @@ async function run() {
     'general': {
       techStack: 'Fullstack Modern Web Application',
       primaryBuilder: 'backend-engineer & frontend-engineer',
-      adoptedSkills: ['backend', 'frontend', 'unslop', 'logo-design', 'defensive-security-review', 'clipy', 'antislop', 'antislop-ui', 'antislop-code', 'qa', 'tech-critic', 'goal-tracker'],
+      adoptedSkills: ['backend', 'database-architect', 'frontend', 'unslop', 'logo-design', 'defensive-security-review', 'clipy', 'antislop', 'antislop-ui', 'antislop-code', 'qa', 'tech-critic', 'goal-tracker'],
       constraints: [
         {
           id: 'C-01',
