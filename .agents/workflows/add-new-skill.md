@@ -36,6 +36,7 @@ Prosedur wajib setiap kali pengguna meminta menambahkan skill atau tools baru da
    - `01-roles/<tier>/<role>.md`: tautkan skill pada peran spesialis paling relevan (`frontend-engineer`, `multimedia-video-engineer`, `ui-ux-designer`, `ai-engineer`, `backend-engineer`, dll).
    - `scripts/scaffold-spoke.js`: masukkan nama skill ke array `adoptedSkills` pada preset proyek yang relevan di `PRESETS` (atau tambahkan preset baru jika membuka domain baru) agar otomatis ikut teradopsi saat `npm run spoke:scaffold`.
    - `scripts/sync-global-and-spoke.js`: tambahkan ringkasan singkat di item `Katalog Skill Global` jika merupakan skill pilar utama.
+   - `knowledge/upstream-repos-registry.md`: catat 1 baris URL GitHub resmi, lisensi, mode penyimpanan (`~/` vs `skills/` vs on-demand), dan perintah clone penuh agar sumber upstream tidak pernah hilang.
    - *(Angka total skill di `AGENTS.md`, `.agents/README.md`, `05-spoke-template/AGENTS.md`, `knowledge/spoke-adoption-guide.md`, `knowledge/hub-and-spoke-sync.md`, dan `~/.gemini/config/rules/agentic-ai-orchestration.md` otomatis disinkronkan oleh skrip pada Tahap 3.)*
 
 ---

@@ -205,6 +205,9 @@ Seluruh agen wajib mengintegrasikan standar enterprise yang terakumulasi di `rul
    - `spoke-adoption-guide.md`: Protokol adopsi, 3 peran penyelaras (`domain-retriever`, `policy-schema-enforcer`, `goal-tracker`), 2 pertanyaan kustomisasi onboarding (Git auto-push & database/storage), serta 4 alur operasional wajib untuk proyek anak.
    - `stored-procedures-and-views.md`: Blueprint arsitektur Stored Procedures & Database Views untuk MySQL (`adminShuttleV3`) dan PostgreSQL/Supabase (RPC & Views), mitigasi SQL injection, konteks DEFINER vs INVOKER, dan protokol konsultasi optimasi.
    - `payment-logistics-integrations.md`: Blueprint integrasi payment gateway Midtrans/QRIS dan agregator logistik Biteship.
+   - `upstream-repos-registry.md`: Daftar induk permanen seluruh 40 repo GitHub/open-source upstream (URL resmi, lisensi, lokasi clone `~/` vs `skills/`, dan perintah clone/install penuh on-demand).
+   - `saas-agentic-office-blueprint.md`: Master Blueprint SaaS *Agentic Office OS* (kantor virtual 3D 4 zona + 24 karakter manusia halus Swappable Skin Style 1 VRoid/.vrm <-> Style 2 Semi-Realistis/.glb + Mixamo MoCap Rp 0, Mission Control OODA, Asset Forge, skema DB/Storage Supabase, & roadmap MVP).
+   - `skill-modernization-tracker.md`: Backlog lintas gelombang modernisasi skill berprotokol Internet Research-First (Wave 1 Database + Supabase selesai; Wave 2-5 terjadwal bertahap).
 5. **Scaffolding Stubs & Autonomous Spoke Scaffolder (`.agents/stubs/`, `05-spoke-template/` & `scripts/`)**:
    - `stubs/`: Template boilerplate arsitektur 4-layer (`controller.stub`, `service.stub`, `repository.stub`) untuk standarisasi pembuatan modul baru.
    - `05-spoke-template/` & `scripts/scaffold-spoke.js`: Mesin scaffolding otomatis starter pack `.agents` anak (`npm run spoke:scaffold`).

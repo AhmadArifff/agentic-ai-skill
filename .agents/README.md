@@ -61,7 +61,9 @@ Setiap temuan bug produksi, akar masalah, dan perbaikan teruji dicatat secara pe
 * **[knowledge/payment-logistics-integrations.md](./knowledge/payment-logistics-integrations.md)**: Blueprint integrasi payment gateway Midtrans/QRIS dan agregator logistik Biteship.
 * **[knowledge/video-retention-engineering.md](./knowledge/video-retention-engineering.md)**: Blueprint video shorts viral (The 3-Second Hook & timeline snapping milidetik).
 * **[knowledge/web3-client-architecture.md](./knowledge/web3-client-architecture.md)**: Blueprint Pure Client-Side Web3 Terminal & anti SSR hydration mismatch.
-* **[knowledge/skill-modernization-tracker.md](./knowledge/skill-modernization-tracker.md)**: Backlog lintas gelombang modernisasi skill berprotokol Internet Research-First (Wave 1 Database selesai; Wave 2-5 Backend/Frontend/QA/AI-Video dijadwalkan bertahap).
+* **[knowledge/skill-modernization-tracker.md](./knowledge/skill-modernization-tracker.md)**: Backlog lintas gelombang modernisasi skill berprotokol Internet Research-First (Wave 1 Database + Supabase selesai; Wave 2-5 Backend/Frontend/QA/AI-Video dijadwalkan bertahap).
+* **[knowledge/upstream-repos-registry.md](./knowledge/upstream-repos-registry.md)**: Daftar induk permanen seluruh 40 repo GitHub/open-source upstream (URL resmi, lisensi, lokasi clone `~/` vs `skills/`, dan perintah `git clone`/install penuh).
+* **[knowledge/saas-agentic-office-blueprint.md](./knowledge/saas-agentic-office-blueprint.md)**: Master Blueprint SaaS *Agentic Office OS* (24 karakter manusia halus di 4 zona kantor 3D, arsitektur Swappable Skin Style 1 VRoid <-> Style 2 Semi-Realistis + Mixamo Rp 0, Mission Control OODA, Asset Forge, skema Supabase, & roadmap MVP).
 * **[04-case-bank/](../04-case-bank/)**: Long-term organizational memory (35 kasus produksi terverifikasi).
 
 ---
