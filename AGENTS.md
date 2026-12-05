@@ -1,6 +1,6 @@
 # AGENTS.md: Multi-Agent Orchestration & Governance System (Agentic AI)
 
-> **Universal Agentic Entry File**: File ini dibaca secara otomatis pada setiap prompt baru dan awal sesi percakapan (*session start*) di lingkungan Antigravity, Claude Code, Codex, dan Cursor untuk memastikan seluruh agen mematuhi tata kelola arsitektur, 4-tier hirarki peran, 82 katalog skill, serta basis pengetahuan 3D WebGL Configurator & Prosthesis Simulator.
+> **Universal Agentic Entry File**: File ini dibaca secara otomatis pada setiap prompt baru dan awal sesi percakapan (*session start*) di lingkungan Antigravity, Claude Code, Codex, dan Cursor untuk memastikan seluruh agen mematuhi tata kelola arsitektur, 4-tier hirarki peran, 83 katalog skill, serta basis pengetahuan 3D WebGL Configurator & Prosthesis Simulator.
 
 ---
 
@@ -80,9 +80,9 @@ Sistem ini diperkaya secara bawaan dengan pengetahuan rekayasa 3D WebGL tingkat 
 
 ---
 
-## 4. Katalog 82 Skill Terdaftar (Workspace & Global Config)
+## 4. Katalog 83 Skill Terdaftar (Workspace & Global Config)
 
-Seluruh agen dapat memanfaatkan 82 skill terdaftar di `skills/` dan `~/.gemini/config/skills/` secara *on-demand (progressive disclosure)*:
+Seluruh agen dapat memanfaatkan 83 skill terdaftar di `skills/` dan `~/.gemini/config/skills/` secara *on-demand (progressive disclosure)*:
 
 1. **Creative UI, Motion & Video Production Suite**:
    - `21st-dev`: Registry komponen Design Engineers (spotlight cards, magnetic buttons, dock bar via `npx shadcn add "https://21st.dev/r/..."`).
@@ -114,6 +114,7 @@ Seluruh agen dapat memanfaatkan 82 skill terdaftar di `skills/` dan `~/.gemini/c
    - `remocn`: Katalog & workflow produksi video Remotion berbasis 900+ komponen modular MIT yang dipasang sebagai source code via `npx shadcn@latest add @remocn/<name>` (`Remocn/remocn`, MIT; lisensi Remotion terpisah untuk perusahaan 4+ orang): 4 workflow (`video`, `changelog`, `add`, `setup`), 2 agen pendamping (`video-director` & `scene-reviewer` visual QA via `npx remotion still`), 10 arketipe video (`product-demo`, `changelog`, `cli-tool-demo`, `pricing-reveal`, dll), aturan Craft anti-slop, MCP hosted read-only (`https://remocn.dev/mcp`), serta helper CLI Python zero-dependency `scripts/remocn_catalog.py` (`probe`, `search`, `info`, `check-project`, `budget` 30fps->60fps).
    - `make-an-anime`: Studio produksi anime AI multi-shot hingga episode penuh berbasis Fal.ai (`makevoid/claude-make-an-anime`, MIT, wajib `plan:approve` sebelum panggilan berbayar & rahasia `FAL_AI_API_KEY` via env/MCP `scripts/mcp.rb`): sheet karakter/lokasi & keyframe GPT Image 2.6 Sunburst, animasi kamera MiniMax H3 Max (768P default) atau Seedance 2.5 US (480p opt-in) dengan receipt caching $0 retake tanpa ubah prompt, suara karakter ElevenLabs Eleven v4 + Music v2.5 + SFX v3, overlay p5, VFX Swift Core Image opsional (macOS 14+), 4 proyek contoh lengkap, Ruby CLI `scripts/mv.rb`, & preflight zero-dependency `scripts/preflight_check.py`.
    - `rea-video`: Forensik reverse-engineering video shot-per-shot & rencana remake berbasis format terbuka `VIDEO.md` (`JuneYaooo/rea-video`, Apache-2.0): mendeteksi 11 kelas produksi (live footage + 12 setup lighting & daftar alat, AI + tag AIGC/C2PA + reverse prompt, avatar, 3D, code/Remotion, screen recording, mixed), ekstraksi caption SRT/ASS, pemisahan stem vokal/musik/SFX (UVR MDX-Net & BandIt v2), bedah trik sulap/momen kunci (`moments`), laporan `report.html`/PDF + paket berlapis `VIDEO.md`, 8 panduan Inggris `docs-en/`, 13 referensi upstream, serta helper CLI zero-dependency `scripts/videomd_helper.py` (`preflight`, `probe`, `inspect-videomd`).
+   - `lemo-opuscar`: Studio film pendek 100% berbasis kode resmi **Lemo-Opuscar v2.0** (`lemomo-ai/lemo-opuscar`, kode MIT / docs CC BY-NC 4.0 + izin produksi film komersial & klien, bukan untuk bundling SaaS tanpa lisensi komersial): **99 gaya film lintas 15 kategori** (Edit & Documentary, Painting, Sketch, Traditional Crafts, Printmaking, Graphic/Type, Line Diagrams, Cartoons, Games, Film/Tape, Screens/HUD, Light/Lines, 3D/Miniature, Instruments/LiDAR/Satellite, Data/Maps), panduan `DIRECTOR.md`/`TECHNIQUE.md`, alur kustomisasi gaya pribadi `MY-STYLES.md` (`~/lemo-my-styles/`), library sparse di `~/lemo-opuscar`, `scripts/setup.sh`, & CLI `scripts/lemo_helper.py`.
 2. **Interactive 3D / WebGL Graphics & Game Studio Suite**:
    - `pixelfx`: Pustaka 244 efek VFX & animasi pixel-art prosedural tanpa gambar (`patch-gg/pixelfx` v0.3.1, MIT, library zero-dependency di `~/pixelfx`): dual buffer `color` + `light` aditif, acting kerangka 3D 12fps dengan hitstop/shake/push (`createAct`), ekspor sprite sheet PNG + JSON format Aseprite (`tools/render.mjs --sheet`) untuk Phaser/PixiJS/Three.js/Godot/Unity, serta loop draft-render-look-refine (`tools/new.mjs`, `tools/check.mjs`).
    - `diorama`: Playbook & code kit Three.js diorama miniatur interaktif (`@sloemo/diorama` v5.7.0, MIT): 3 preset visual (`pixel` 64-warna dither + ink contour, `stroked-toon`, `pixel-stroke`), 3 mode sourcing aset berlisensi komersial (`SOURCES.md` + `CREDITS.md`), mode narasi & edukasi dengan inspeksi part reversibel, animasi murni `f(t)`, serta 8 skrip QA Playwright (`shoot.mjs`, `audit.mjs`, `frames.mjs`, `strip.mjs`, `sweep.mjs`, `portrait.mjs`, `probe.py`, `tile.py`).
@@ -205,7 +206,7 @@ Seluruh agen wajib mengintegrasikan standar enterprise yang terakumulasi di `rul
    - `spoke-adoption-guide.md`: Protokol adopsi, 3 peran penyelaras (`domain-retriever`, `policy-schema-enforcer`, `goal-tracker`), 2 pertanyaan kustomisasi onboarding (Git auto-push & database/storage), serta 4 alur operasional wajib untuk proyek anak.
    - `stored-procedures-and-views.md`: Blueprint arsitektur Stored Procedures & Database Views untuk MySQL (`adminShuttleV3`) dan PostgreSQL/Supabase (RPC & Views), mitigasi SQL injection, konteks DEFINER vs INVOKER, dan protokol konsultasi optimasi.
    - `payment-logistics-integrations.md`: Blueprint integrasi payment gateway Midtrans/QRIS dan agregator logistik Biteship.
-   - `upstream-repos-registry.md`: Daftar induk permanen seluruh 40 repo GitHub/open-source upstream (URL resmi, lisensi, lokasi clone `~/` vs `skills/`, dan perintah clone/install penuh on-demand).
+   - `upstream-repos-registry.md`: Daftar induk permanen seluruh 41 repo GitHub/open-source upstream (URL resmi, lisensi, lokasi clone `~/` vs `skills/`, dan perintah clone/install penuh on-demand).
    - `saas-agentic-office-blueprint.md`: Master Blueprint SaaS *Agentic Office OS* (kantor virtual 3D 4 zona + 24 karakter manusia halus Swappable Skin Style 1 VRoid/.vrm <-> Style 2 Semi-Realistis/.glb + Mixamo MoCap Rp 0, Mission Control OODA, Asset Forge, skema DB/Storage Supabase, & roadmap MVP).
    - `skill-modernization-tracker.md`: Backlog lintas gelombang modernisasi skill berprotokol Internet Research-First (Wave 1 Database + Supabase selesai; Wave 2-5 terjadwal bertahap).
 5. **Scaffolding Stubs & Autonomous Spoke Scaffolder (`.agents/stubs/`, `05-spoke-template/` & `scripts/`)**:

@@ -164,7 +164,7 @@ async function run() {
     'video-ai': {
       techStack: 'Multimedia & Video Automation (Canvas, WebCodecs, FFmpeg, Audio Waveform API), TypeScript, Next.js',
       primaryBuilder: 'multimedia-video-engineer & frontend-engineer',
-      adoptedSkills: ['voxcpm', 'rea-video', 'make-an-anime', 'remocn', 'brief2mp4', 'instagram-agent', 'motion-video-production', 'audio8-tts', 'ffmpeg-skill', 'shot-director', 'still-to-film', 'video-shotcraft', 'motlab', 'motlab-assets', 'herk-edit-kit', 'hyperframes', 'motionmaxxing', 'code-animation-prompts', 'comfyui', 'mocha', 'antislop', 'qa', 'tech-critic', 'goal-tracker'],
+      adoptedSkills: ['lemo-opuscar', 'voxcpm', 'rea-video', 'make-an-anime', 'remocn', 'brief2mp4', 'instagram-agent', 'motion-video-production', 'audio8-tts', 'ffmpeg-skill', 'shot-director', 'still-to-film', 'video-shotcraft', 'motlab', 'motlab-assets', 'herk-edit-kit', 'hyperframes', 'motionmaxxing', 'code-animation-prompts', 'comfyui', 'mocha', 'antislop', 'qa', 'tech-critic', 'goal-tracker'],
       constraints: [
         {
           id: 'C-01',
@@ -189,7 +189,7 @@ async function run() {
     'video-studio': {
       techStack: 'Multi-Engine Video Production (Forensic VIDEO.md Breakdown, AI Anime Episode Studio Fal.ai, Remocn 900+ Remotion Components, Brief-Contract MP4 & 82 Art Forms, Gated 7-Stage Motion Production, Verified FFmpeg Editing, Zero-Shot Audio8 TTS, Shot Directing, Depth-Parallax Still-to-Film, Code-as-Video Canvas, Remotion Shotcraft, 2D Artistic Animation, Offline TTS, SVML, Motion.md)',
       primaryBuilder: 'multimedia-video-engineer & ui-ux-designer',
-      adoptedSkills: ['voxcpm', 'rea-video', 'make-an-anime', 'remocn', 'brief2mp4', 'instagram-agent', 'motion-video-production', 'audio8-tts', 'ffmpeg-skill', 'shot-director', 'still-to-film', 'video-shotcraft', 'code-animation-prompts', 'reelmimic', 'openmotion', 'showtime', 'hypit', 'motlab', 'motlab-assets', 'herk-edit-kit', 'hyperframes', 'motionmaxxing', 'posewear', 'logo-design', 'pixelfx', 'comfyui', 'mocha', 'antislop', 'qa', 'goal-tracker'],
+      adoptedSkills: ['lemo-opuscar', 'voxcpm', 'rea-video', 'make-an-anime', 'remocn', 'brief2mp4', 'instagram-agent', 'motion-video-production', 'audio8-tts', 'ffmpeg-skill', 'shot-director', 'still-to-film', 'video-shotcraft', 'code-animation-prompts', 'reelmimic', 'openmotion', 'showtime', 'hypit', 'motlab', 'motlab-assets', 'herk-edit-kit', 'hyperframes', 'motionmaxxing', 'posewear', 'logo-design', 'pixelfx', 'comfyui', 'mocha', 'antislop', 'qa', 'goal-tracker'],
       constraints: [
         {
           id: 'C-01',
