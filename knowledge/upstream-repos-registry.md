@@ -1,10 +1,10 @@
 # Upstream GitHub & Open-Source Skills Registry
 
-Dokumen ini adalah **daftar induk permanen** seluruh **41 skill eksternal (dari 83 total skill)** di Master Hub `agentic AI`. Tujuannya agar alamat repositori GitHub resmi, lisensi, mode penyimpanan lokal, dan perintah `git clone` / instalasi penuhnya **tidak pernah hilang** meskipun folder clone sementara di `scratch/` dibersihkan demi menjaga repositori hub tetap ramping.
+Dokumen ini adalah **daftar induk permanen** seluruh **42 skill eksternal (dari 84 total skill)** di Master Hub `agentic AI`. Tujuannya agar alamat repositori GitHub resmi, lisensi, mode penyimpanan lokal, dan perintah `git clone` / instalasi penuhnya **tidak pernah hilang** meskipun folder clone sementara di `scratch/` dibersihkan demi menjaga repositori hub tetap ramping.
 
-> **Ringkasan Komposisi 83 Skill Hub**:
+> **Ringkasan Komposisi 84 Skill Hub**:
 > - **8 skill Hybrid (`~/`)**: Clone git aktif (penuh atau sparse) sudah tersimpan di `C:\Users\ASUS\` (`~/`) + paket ringan di `skills/<nama>/`.
-> - **25 skill Full Embedded (`skills/`)**: Skrip, modul, dan template inti sudah disalin utuh ke `skills/<nama>/` (tetap bisa di-clone penuh dari GitHub jika butuh contoh/runtime tambahan di proyek tertentu).
+> - **26 skill Full Embedded (`skills/`)**: Skrip, modul, dan template inti sudah disalin utuh ke `skills/<nama>/` (tetap bisa di-clone penuh dari GitHub jika butuh contoh/runtime tambahan di proyek tertentu).
 > - **8 skill On-Demand (`skills/` ringan)**: Hanya menyimpan `SKILL.md`, referensi, dan helper CLI di `skills/<nama>/`; clone/install engine penuh dilakukan langsung pada proyek target yang membutuhkannya.
 > - **42 skill Bawaan & Katalog Library Hub**: Bukan repo `git clone` terpisah (10 `threejs-*`, 9 UI/motion library guides, 6 `antislop*`, 4 `_jutsu`/`paint`/`cast`/`design-dna`, 13 core engineering/governance/QA/ML/3D).
 
@@ -27,7 +27,7 @@ Folder di bawah sudah memiliki `.git` aktif di `C:\Users\ASUS\` (`~/`). Untuk me
 
 ---
 
-## 2. Full Embedded Skills di `skills/<nama>/` (25 Skill)
+## 2. Full Embedded Skills di `skills/<nama>/` (26 Skill)
 
 Skrip dan modul intinya sudah tersedia lengkap di dalam `skills/<nama>/`. Gunakan perintah clone di kolom kanan jika ingin mengambil seluruh riwayat commit, contoh demo, atau aplikasi sumber lengkap dari upstream:
 
@@ -36,6 +36,7 @@ Skrip dan modul intinya sudah tersedia lengkap di dalam `skills/<nama>/`. Gunaka
 | 9 | `archify` | `https://github.com/tt-a1i/archify` | Apache-2.0 | `skills/archify/` | `git clone https://github.com/tt-a1i/archify.git` |
 | 10 | `brief2mp4` | `https://github.com/qualixar/brief2mp4` | MIT | `skills/brief2mp4/` | `git clone https://github.com/qualixar/brief2mp4.git` |
 | 11 | `diorama` | `https://github.com/sloemo01/diorama` | MIT | `skills/diorama/` | `git clone https://github.com/sloemo01/diorama.git` / `npx @sloemo/diorama` |
+| 12 | `earshot` | `https://github.com/Leonxlnx/earshot` | MIT (code) + CC0 Public Domain sounds (100% commercial/SaaS safe) | `skills/earshot/` | `uv tool install --python 3.12 "earshot[mcp] @ git+https://github.com/Leonxlnx/earshot"` (NEVER bare PyPI `pip install earshot`) |
 | 12 | `ffmpeg-skill` | `https://github.com/kajisho5/ffmpeg-skill` | MIT | `skills/ffmpeg-skill/` | `git clone https://github.com/kajisho5/ffmpeg-skill.git` |
 | 13 | `graphify` | `https://github.com/Graphify-Labs/graphify` | Apache-2.0 | `skills/graphify/` | `git clone https://github.com/Graphify-Labs/graphify.git` / `pip install graphifyy` |
 | 14 | `herk-edit-kit` | `https://github.com/nateherkai/herk-edit-kit` | See Upstream Repo | `skills/herk-edit-kit/` | `git clone https://github.com/nateherkai/herk-edit-kit.git` |
