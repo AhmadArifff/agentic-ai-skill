@@ -39,7 +39,7 @@ Skrip dan modul intinya sudah tersedia lengkap di dalam `skills/<nama>/`. Gunaka
 | 12 | `ffmpeg-skill` | `https://github.com/kajisho5/ffmpeg-skill` | MIT | `skills/ffmpeg-skill/` | `git clone https://github.com/kajisho5/ffmpeg-skill.git` |
 | 13 | `graphify` | `https://github.com/Graphify-Labs/graphify` | Apache-2.0 | `skills/graphify/` | `git clone https://github.com/Graphify-Labs/graphify.git` / `pip install graphifyy` |
 | 14 | `herk-edit-kit` | `https://github.com/nateherkai/herk-edit-kit` | See Upstream Repo | `skills/herk-edit-kit/` | `git clone https://github.com/nateherkai/herk-edit-kit.git` |
-| 15 | `hyperframes` | `https://github.com/heygen-com/hyperframes` | Apache-2.0 | `skills/hyperframes/` | `git clone https://github.com/heygen-com/hyperframes.git` / `npx hyperframes` |
+| 15 | `hyperframes` | `https://github.com/heygen-com/hyperframes` | Apache-2.0 (v0.10.15+, 9 modul + 19 SFX) | `skills/hyperframes/` | `GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/heygen-com/hyperframes.git` / `npx hyperframes` |
 | 16 | `hypit` | `https://github.com/hypit-ai/hypit` | Modified Apache-2.0 | `skills/hypit/` | `git clone https://github.com/hypit-ai/hypit.git` / `npx @hypit/hypit` |
 | 17 | `instagram-agent` | `https://github.com/Jakeschincariol/instagram-agent-skill` | MIT | `skills/instagram-agent/` | `git clone https://github.com/Jakeschincariol/instagram-agent-skill.git` |
 | 18 | `make-an-anime` | `https://github.com/makevoid/claude-make-an-anime` | MIT | `skills/make-an-anime/` | `git clone https://github.com/makevoid/claude-make-an-anime.git` |
