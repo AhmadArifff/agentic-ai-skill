@@ -1,425 +1,244 @@
-# Multi-Agent Orchestration & Governance System
+# Agentic AI: Multi-Agent Orchestration & Governance Master Hub
 
-Sistem arsitektur multi-agent terdistribusi berbasis siklus **OODA (Observe, Orient, Decide, Act)** dengan pemisahan tugas tegas (*Separation of Duty*) antara pelaksana (**Builder**) dan penguji (**Reviewer**), dilengkapi dengan mekanisme pelacakan tujuan berkelanjutan (**Session State & Goal Tracker**), tata kelola kritis (**Governance**), dan memori jangka panjang tervalidasi (**Case-Bank**).
+Sistem arsitektur multi-agen terdistribusi berbasis siklus **OODA (Observe -> Orient -> Decide -> Act)** dengan pemisahan peran tegas (*Separation of Duty*) antara pelaksana (**Builder**) dan penguji (**Reviewer**), dilengkapi 4 lapisan aturan always-on, katalog modular **86 Skills**, **24 Roles**, **16 Expert Personas**, memori jangka panjang terverifikasi (**35 Verified Cases**), dan mesin sinkronisasi **Hub-and-Spoke** lintas proyek (Antigravity, Claude Code, Codex, dan Cursor).
 
 ---
 
-## ⚡ Quick Start di Perangkat Baru (One-Command Autonomous Setup)
+## Ringkasan Ekosistem Saat Ini (Live Verified)
 
-Saat melakukan clone repositori ini ke komputer baru, server, container, atau CI/CD (Windows, macOS, Linux):
+| Komponen | Jumlah | Keterangan & Single Source of Truth |
+| :--- | :---: | :--- |
+| **Skill Terdaftar** | **86 Skills** | 42 repo GitHub/open-source ([upstream-repos-registry.md](./knowledge/upstream-repos-registry.md)) + 44 bawaan hub; terpecah dalam **7 klaster modular** ([knowledge/catalog/](./knowledge/catalog/)) |
+| **Hirarki Peran** | **24 Roles** | 4 tier (`5 Orchestration`, `9 Builders`, `7 Reviewers`, `3 Governance`) didukung **16 Expert Personas** ([EXPERT_PERSONAS_DNA.md](./01-roles/EXPERT_PERSONAS_DNA.md)) |
+| **Aturan Tata Kelola** | **14 Rules** | 4 pilar always-on (`00` Guardrails, `01` Core Flow/Edge-Case, `02` Cognitive Mentor, `03` Commercial Core-Value) + 10 aturan domain (`10`..`50`) |
+| **Prosedur & Blueprint** | **10 Workflows + 16 Knowledge** | Review Gate, Post-Dev QA, Add-New-Skill + Auto-Threshold Scaling Alarm, & blueprint enterprise |
+| **Memori Organisasi** | **35 Verified Cases** | Dual-approval (`qa-engineer` + `tech-critic`) di [`04-case-bank/`](./04-case-bank/) + 46 kasus bug di [`knowledge/bug-cases.md`](./knowledge/bug-cases.md) |
+| **Child Spoke Scaffolder** | **10 Presets** | Generator otomatis `.agents/` proyek anak (`npm run spoke:scaffold`) dengan 176 referensi skill tervalidasi |
+| **Kesiapan Konteks** | **0 Byte Terpotong** | `AGENTS.md` Core Router (< 24 KB Antigravity cap) + frontmatter `SKILL.md <= 320 char` + `npm run test:system` **8/8 PASS** |
+
+---
+
+## Quick Start & Perintah Operasional Utama
+
+### 1. Setup di Perangkat Baru (Windows, macOS, Linux)
 ```bash
-# 1. Clone repositori
+# 1. Clone Master Hub
 git clone https://github.com/AhmadArifff/agentic-ai-skill.git
 cd agentic-ai-skill
 
-# 2. Jalankan instalasi otonom seluruh skill & dependensi
+# 2. Instal dependensi otonom skill inti
 npm run setup
-```
-Perintah `npm run setup` secara otomatis akan:
-- Memeriksa kompatibilitas runtime Node.js.
-- Menginstal dependensi terisolasi untuk seluruh skill (`playwright-skill`, `motion`, `shadcn-ui`, `magic-ui`).
-- Mengunduh binary peramban Chromium untuk pengujian Playwright.
-- Menguji kesiapan CLI dan modul-modul penting.
 
-Untuk memverifikasi kesehatan seluruh sistem peran dan skill kapan saja:
-```bash
+# 3. Sinkronisasi 3-arah (root <-> .agents/ <-> ~/.gemini/config/ & 05-spoke-template/)
+node scripts/sync-global-and-spoke.js
+
+# 4. Verifikasi kesehatan sistem (8/8 checks + Auto-Threshold Scaling Alarm)
 npm run test:system
+npm run case:validate
+```
+
+### 2. Perintah Harian & Utility CLI
+```bash
+# Buat starter pack .agents/ untuk proyek anak baru (10 preset domain)
+npm run spoke:scaffold -- --interactive
+
+# Manajemen state sesi & migrasi antar-chat
+npm run session:status
+npm run session:export
+
+# Cari & daftar kasus produksi terverifikasi (Case-Bank)
+npm run case:list
+node 04-case-bank/case-bank-cli.js search redis
+
+# Global Personal Learning Vault (Anti-Lupa lintas proyek di ~/.gemini/config/learning-vault.md)
+python -B skills/cognitive-mentor/scripts/learning_vault.py review
+python -B skills/cognitive-mentor/scripts/learning_vault.py search "docker"
+
+# Kalkulator Nilai Jual Deterministik (Clip Content Reward CPM, Margin SaaS, Skor ROI Fitur)
+python -B skills/commercial-value-strategist/scripts/value_calc.py cpm --cpm 2.5 --target-payout 500 --clips 20 --cost-per-clip 1.5 --platform-fee-pct 10
+python -B skills/commercial-value-strategist/scripts/value_calc.py saas --price 19 --api-cost 4.5 --fixed-cost 120 --users 50
+python -B skills/commercial-value-strategist/scripts/value_calc.py score --feature "Brief Compliance & 3s Hook Gate" --revenue 5 --conversion 5 --differentiation 4 --effort 2
 ```
 
 ---
 
-## 1. Filosofi Inti & Prinsip Desain
+## 1. Filosofi Inti & 4 Pilar Always-On
 
-### A. Separation of Duty (Pemisahan Tugas)
-Satu peran pelaksana (Builder) **tidak boleh** menjadi validator tunggal atas hasil kerjanya sendiri.
-- Menggabungkan builder dan reviewer menciptakan fenomena **Echo-Chamber Hallucination** (model LLM menyetujui kekeliruannya sendiri).
-- Semua artifact hasil kerja Builder wajib melalui minimal 1 Reviewer domain-spesifik dan 1 Reviewer agnostik (*Tech Critic*).
+### A. Prinsip Tata Kelola Multi-Agen
+1. **Single Door Policy**: Pengguna cukup memberi instruksi alami; `triage-router` mengorkestrasi agen spesialis di latar belakang.
+2. **Separation of Duty (No Self-Review)**: Builder tidak boleh memvalidasi kodenya sendiri. Setiap artefak diuji independen oleh Reviewer domain dan `tech-critic` guna mencegah *echo-chamber hallucination*.
+3. **Explicit Reviewer Verdict & Circuit Breaker**: Setiap review menghasilkan `approved`, `rework`, atau `blocked-escalate`. Jika revisi berulang >= 3 kali, `deadlock-fallback-resolver` menghentikan loop dan meminta keputusan manusia (*Human-in-the-Loop*).
+4. **Local Rules Precedence (*Kedaulatan Aturan Lokal*)**: Jika proyek anak (misal `adminShuttleV3`) memiliki `AGENTS.md`, `DESIGN.md`, `RULES.md`, atau `.agents/rules/` lokal, aturan lokal tersebut selalu menang 100%; lapisan global bersifat **additive** (melengkapi tanpa menimpa).
 
-### B. Explicit Reviewer Verdict
-Reviewer tidak diperkenankan memberikan feedback ambigu yang tidak memiliki status mesin. Setiap evaluasi wajib menghasilkan salah satu dari 3 verdict terstruktur:
-1. `approved`: Artifact memenuhi kriteria domain secara penuh.
-2. `rework`: Terdapat temuan spesifik yang wajib diperbaiki oleh Builder terkait.
-3. `blocked-escalate`: Terjadi pelanggaran fatal, konflik irreconcilable, atau kebuntuan yang membutuhkan keputusan manusia (*Human-in-the-Loop*).
-
-### C. Constraint Locking & Progressive State
-State sesi bukan sekadar riwayat percakapan (*chat log*). Modul **Goal Tracker** mengunci setiap keputusan arsitektural yang telah disepakati ke dalam `established_constraints`. Agent pada giliran berikutnya dilarang mengubah keputusan yang telah terkunci tanpa izin eskalasi.
-
-### D. Dual-Approval Case-Bank Promotion
-Pola solusi baru diklasifikasikan sebagai `hypothesis`. Sebuah case hanya dapat dipromosikan menjadi status `verified` jika memperoleh persetujuan ganda independen dari **QA Engineer** dan **Tech Critic**.
+### B. 4 Lapisan Aturan Always-On Global (`00` - `03`)
+Semua proyek (lama maupun baru) otomatis mewarisi 4 fondasi ini melalui [`AGENTS.md`](./AGENTS.md) (< 24 KB, 0 truncation):
+- **`00` Core Guardrails** ([`rules/00-core-guardrails.md`](./rules/00-core-guardrails.md)): Kepatuhan skema DB, Zero-Direct-CRUD phpMyAdmin, isolasi kredensial, Co-Developer Non-Regression Guard, & timezone dinamis.
+- **`01` Workflow Discipline & Core Flow vs. Edge-Case** ([`rules/01-workflow-discipline.md`](./rules/01-workflow-discipline.md)): Review Gate wajib sebelum koding, pemisahan **`[CORE FLOW]`** vs **`[DI LUAR CORE FLOW / OPSIONAL PELENGKAP]`**, Simulasi Uji Dampak Data (*read-only*), Matriks Target Perubahan, eliminasi dead code, & pencatatan bug.
+- **`02` Personal Cognitive Mentor** ([`rules/02-cognitive-mentor.md`](./rules/02-cognitive-mentor.md)): Penalaran **4-Pilar** (Apa Masalah -> Kenapa -> Bagaimana + Analogi -> Solusi + Inti Ingatan anti-lupa), Anti-Bloat Guard, riset Internet-First, uji paritas jujur Antigravity vs Claude, & otak kedua global (`~/.gemini/config/learning-vault.md`).
+- **`03` Commercial Core-Value & Money-Path** ([`rules/03-commercial-value-lens.md`](./rules/03-commercial-value-lens.md)): Kompas nilai jual lintas 5 arketipe mesin uang (*Clip Content Reward / CPM Campaign Payout*, *SaaS Margin*, *E-Commerce/POS AOV*, *B2B Revenue Protection*, & *Agency ROI*) lengkap dengan pagar anti-over-monetization & anti-angka fiktif.
 
 ---
 
-## 2. Struktur Direktori Proyek
+## 2. Arsitektur Zero-Truncation & Struktur Direktori
 
-```
+Agar efisien untuk jendela konteks AI dan skalabel hingga 150+ skill, hub menerapkan **Standar Modular Zero-Loss**:
+- **`AGENTS.md` (< 20 KB, batas keras 24 KB)**: Berfungsi murni sebagai Core Router (0 byte terpotong).
+- **`knowledge/catalog/01..07-*.md`**: Memecah rincian 86 skill + Matriks Keputusan per klaster domain.
+- **Trigger-Only Frontmatter `SKILL.md` (`<= 320 char`)**: Hemat ~61% token di awal sesi tanpa menghapus 1 byte pun instruksi di isi body `SKILL.md` dan `references/`.
+- **Auto-Threshold Scaling Alarm (`test-system.js` Check #8)**: Memantau otomatis batas `AGENTS.md >= 18 KB`, kepadatan `> 30 skill/klaster`, dan zona beban frontmatter (`GREEN` / `YELLOW >= 28K ch` / `RED >= 38K ch`).
+
+```text
 .
-├── README.md                                  # Dokumentasi arsitektur & panduan sistem
-├── 01-roles/                                  # Definisi & spesifikasi peran agent
-│   ├── builders/                              # Eksekutor (Menghasilkan output/kode/desain)
-│   │   ├── backend-engineer.md                # Server, database, API, logika bisnis
-│   │   ├── frontend-engineer.md               # Antarmuka web/mobile, integrasi API, CSS
-│   │   ├── ui-ux-designer.md                  # Alur pengguna, wireframe, ergonomi visual
-│   │   ├── copywriter.md                      # UX copy, microcopy, messaging, konsistensi nada
-│   │   ├── ai-engineer.md                     # Prompt engineering, token budget, parameter LLM
-│   │   └── domain-retriever.md                # Pengambilan data RAG/API tanpa kesimpulan sepihak
-│   ├── reviewers/                             # Penguji (Memvalidasi output, No Self-Review)
-│   │   ├── qa-engineer.md                     # Pengujian fungsional, edge cases, regresi
-│   │   ├── security-engineer.md               # Threat modeling, OWASP, otentikasi & enkripsi
-│   │   ├── product-manager.md                 # Keselarasan PRD, deteksi scope-creep, nilai bisnis
-│   │   ├── business-sales-manager.md          # Viabilitas komersial, harga, daya saing pasar
-│   │   ├── user-test-professional.md          # Heuristik usability, friksi psikologis pengguna
-│   │   ├── data-cross-verifier.md             # Verifikasi fakta numerik, sumber data, sitasi
-│   │   └── tech-critic.md                     # Devil's Advocate: logical fallacies & overconfidence
-│   ├── orchestration/                         # Koordinasi & Manajemen State (Tier General)
-│   │   ├── triage-router.md                   # Analisis intensi & routing kompleksitas
-│   │   ├── context-state-pruner.md            # Kompaksi token, pembuang noise, audit log
-│   │   ├── goal-tracker.md                    # Pelacak status sub-tugas & pengunci constraint
-│   │   ├── problem-decomposer.md              # Dekomposisi tugas monolitik jadi unit atomik
-│   │   └── synthesis-voice.md                 # Konsolidasi akhir jadi satu jawaban padu
-│   └── governance/                            # Pengawasan Kritis & Keamanan (Tier Krusial)
-│       ├── policy-schema-enforcer.md          # Validasi skema (JSON/YAML), token limit, etika
-│       ├── deadlock-fallback-resolver.md      # Pemutus loop tak berujung (circuit breaker)
-│       └── escalation-gate.md                 # Interseptor aksi sensitif untuk konfirmasi manusia
-├── 02-session-state/                          # Skema & Mutasi State Percakapan
-│   ├── schema.yaml                            # Spesifikasi skema session_state resmi
-│   ├── state-transitions.md                   # Siklus hidup & mutasi state per giliran
-│   └── example-session-state.yaml             # Contoh nyata session state yang sedang berjalan
-├── 03-pipelines/                              # Alur Kerja & Protokol Komunikasi
-│   ├── handoff-protocol.md                    # Format payload standar antar-agent
-│   ├── rework-loop-spec.md                    # Mekanisme & pembatasan loop revisi
-│   └── pipeline-flow.mermaid                  # Diagram alur end-to-end
-└── 04-case-bank/                              # Penyimpanan Pola & Memori Jangka Panjang
-    ├── case-bank-spec.md                      # Aturan promosi hypothesis -> verified
-    └── cases/
-        ├── template.yaml                      # Template deklarasi case baru
-        └── sample-case.yaml                   # Contoh pola tervalidasi riil
+├── AGENTS.md                        # Core Router auto-load (< 24 KB, 0 byte terpotong)
+├── README.md                        # Dokumentasi induk repositori
+├── package.json                     # NPM scripts (setup, test:system, case:*, session:*, spoke:scaffold)
+├── setup.js                         # Autonomous setup runner lintas OS
+├── test-system.js                   # Suite verifikasi kesehatan 8/8 + Auto-Threshold Scaling Alarm
+├── 01-roles/                        # 24 peran spesialis (4 tier) + EXPERT_PERSONAS_DNA.md (16 personas)
+│   ├── orchestration/               # 5 peran (triage-router, problem-decomposer, goal-tracker, pruner, synthesis)
+│   ├── builders/                    # 9 peran (backend, frontend, ui-ux, copywriter, ai, domain-retriever, ml-vision, web3, multimedia-video)
+│   ├── reviewers/                   # 7 peran (qa, security, pm, business-sales, user-test, data-cross-verifier, tech-critic)
+│   └── governance/                  # 3 peran (policy-schema-enforcer, deadlock-fallback-resolver, escalation-gate)
+├── 02-session-state/                # Schema, FSM transitions, active-session.json & cross-project handoff CLI
+├── 03-pipelines/                    # Hand-off protocol, rework-loop spec & pipeline Mermaid flow
+├── 04-case-bank/                    # 35 verified production cases (dual-approval) + case-bank-cli.js
+├── 05-spoke-template/               # Template starter pack .agents/ untuk proyek anak
+├── rules/                           # 14 aturan modular (00..03 always-on + 10..50 domain)
+├── workflows/                       # 10 SOP operasional (task-review, post-dev-qa, add-new-skill, dll.)
+├── knowledge/                       # 16 blueprints + catalog/01..07-*.md (katalog modular 86 skill)
+├── skills/                          # 86 skill terstruktur (SKILL.md + references/ + scripts/)
+├── scripts/                         # sync-global-and-spoke.js, scaffold-spoke.js, qa-kernel.php
+└── .agents/                         # Mirror internal sinkronisasi hub (rules, workflows, knowledge, skills, stubs)
 ```
 
 ---
 
-## 3. Matriks Klasifikasi Peran
+## 3. Matriks 24 Peran & 16 Expert Personas DNA
 
-| Tier | Kelompok | Agent | Mandat Utama | Output Utama |
-|---|---|---|---|---|
-| **General** | Orchestration | `triage-router` | Mengurai intensi pengguna & rute awal | Route Plan & Complexity Tier |
-| | Orchestration | `problem-decomposer` | Membagi gol besar jadi sub-tugas atomik | Subtask Execution Graph |
-| | Orchestration | `goal-tracker` | Mengawal progres & mengunci constraint | Updated `session_state.yaml` |
-| | Orchestration | `context-state-pruner`| Mengurangi beban konteks tanpa hilang fakta | Compressed Context & Prune Log |
-| | Orchestration | `synthesis-voice` | Menggabungkan seluruh output jadi respon utuh | Final Response to User |
-| **Specific** | Builder | `backend-engineer` | Logika server, database schema, API contracts | Backend Spec & Code Blocks |
-| | Builder | `frontend-engineer` | Komponen antarmuka, layout, CSS murni/modern | Component Code & Styling |
-| | Builder | `ui-ux-designer` | Tata letak interaksi, wireframe, ergonomi | Interaction & Layout Spec |
-| | Builder | `copywriter` | Nada bicara, UX microcopy, pesan kesalahan | Copy Deck & Localization Map |
-| | Builder | `ai-engineer` | Desain prompt, model config, parameter agent | Prompt Artifacts & Schemas |
-| | Builder | `domain-retriever` | Penarikan fakta mentah (RAG/API/Docs) | Structured Raw Facts (No bias) |
-| | Builder | `ml-vision-engineer` | Machine Learning, Deep Learning, Computer Vision, ONNX & Edge Deploy | Trained Models, ONNX & Inference Code |
-| **Specific** | Reviewer | `qa-engineer` | Uji fungsional, skenario ekstrem, boundary check| QA Test Matrix & Verdict |
-| | Reviewer | `security-engineer` | Threat analysis, OWASP, sanitasi data, izin akses| Security Audit & Verdict |
-| | Reviewer | `product-manager` | Keselarasan dengan PRD dan target objektif | Value Alignment & Verdict |
-| | Reviewer | `business-sales-manager`| Nilai komersial, konversi, kepraktisan pasar | Commercial Viability & Verdict |
-| | Reviewer | `user-test-professional`| Usability heuristics, friction analysis | Usability Report & Verdict |
-| | Reviewer | `data-cross-verifier` | Verifikasi sumber, angka, statistik, kutipan | Data Audit & Verdict |
-| **Krusial** | Reviewer/Gate | `tech-critic` | Devil's Advocate: cari logical fallacy & overconfidence | Critique Report & Final Verdict |
-| | Governance | `policy-schema-enforcer`| Menjamin format valid (JSON/YAML), batasan token| Compliance Badge / Rejection |
-| | Governance | `deadlock-fallback-resolver`| Memutus loop rework berulang (max 3 putaran) | Circuit Break / Fallback Route |
-| | Governance | `escalation-gate` | Menahan aksi destruktif untuk izin manusia | Escalation Ticket (HITL) |
+### A. 4-Tier Hirarki Peran (`01-roles/`)
+
+| Tier | Direktori | Daftar Peran (Total 24 Roles) | Mandat Utama |
+| :--- | :--- | :--- | :--- |
+| **Generalist** | `orchestration/` (5) | `triage-router`, `problem-decomposer`, `goal-tracker`, `context-state-pruner`, `synthesis-voice` | Single Door routing, dekomposisi sub-tugas, kunci `established_constraints`, kompaksi konteks, & sintesis 4-Pilar |
+| **Specific (Builder)** | `builders/` (9) | `backend-engineer`, `frontend-engineer`, `ui-ux-designer`, `copywriter`, `ai-engineer`, `domain-retriever`, `ml-vision-engineer`, `web3-blockchain-architect`, `multimedia-video-engineer` | Eksekusi kode fullstack/DB, UI/3D WebGL, copywriting, AI/RAG (`graphify`), ML/YOLO/ONNX, Solana Web3, & produksi video/audio |
+| **Specific (Reviewer)** | `reviewers/` (7) | `qa-engineer`, `security-engineer`, `product-manager`, `business-sales-manager`, `user-test-professional`, `data-cross-verifier`, `tech-critic` | Pengujian independen (No Self-Review): QA/E2E, OWASP/RBAC, PRD alignment, 5 arketipe nilai jual, WCAG AA, verifikasi fakta, & Devil's Advocate |
+| **Governance** | `governance/` (3) | `policy-schema-enforcer`, `deadlock-fallback-resolver`, `escalation-gate` | Validasi skema & Mandatory Delivery Gate 4-Blok, pemutus loop revisi >= 3x, & persetujuan manusia (HITL) |
+
+### B. 16 Expert Personas DNA ([`01-roles/EXPERT_PERSONAS_DNA.md`](./01-roles/EXPERT_PERSONAS_DNA.md))
+- **Strategy & Governance**: **Jeff Bezos** (*Working Backwards PR/FAQ*), **Werner Vogels** (*Design for Failure*), **Charlie Munger** (*Inversion & Pre-Mortem*), **Kelsey Hightower** (*Automation First, Zero-Magic*).
+- **Product & UI/UX**: **Don Norman** (*Affordance & Mental Models*), **Matias Duarte** (*Material Metaphor*), **Alan Cooper** (*Goal-Directed Design*).
+- **Engineering, Web3 & Multimedia**: **DHH** (*Majestic Monolith*), **James Bach** (*Exploratory Testing*), **Anatoly Yakovenko** (*High-Throughput Solana Web3*), **MKBHD & Casey Neistat** (*3-Second Hook & Retention Pacing*).
+- **Business & Intelligence**: **Seth Godin** (*Purple Cow*), **Paul Graham** (*Relentless Execution*), **Aaron Ross** (*Predictable Revenue*), **Patrick Campbell** (*Value-Based Pricing & Unit Economics*), **Ben Thompson** (*Aggregation Theory*).
 
 ---
 
-### 3.1. DNA Personas Ahli Kelas Dunia (World-Class Expert Personas & Mental Models)
+## 4. Alur Siklus Hidup OODA & Review Gate
 
-Untuk mengeliminasi respon generik (*AI slop*) dan menjamin ketajaman penalaran pada setiap keputusan, agen diperkuat oleh **14 Expert Personas & Model Mental** kelas dunia:
-
-| Layer | Role Terkait | Expert Persona | Model Mental & Prinsip Inti |
-|---|---|---|---|
-| **Strategy** | `product-manager`, `triage-router` | **Jeff Bezos** | *Working Backwards PR/FAQ, Day 1 Mindset, Two-Way Doors* |
-| | `backend-engineer` | **Werner Vogels** | *Design for Failure (Everything Fails All The Time), API-First* |
-| | `tech-critic`, `security-engineer` | **Charlie Munger** | *Inversion (Pre-Mortem), Checklist 25 Bias Kognitif, Anti-Fallacy* |
-| **Product** | `ui-ux-designer`, `user-test-professional` | **Don Norman** | *Affordance, Signifiers, Mental Models, Blame Design Not User* |
-| | `frontend-engineer`, `ui-ux-designer` | **Matias Duarte** | *Material Metaphor, Typography-First, Elevation Physics* |
-| | `ui-ux-designer`, `frontend-engineer` | **Alan Cooper** | *Goal-Directed Design, Persona Scenarios, Frictionless Flow* |
-| **Engineering** | `backend-engineer`, `frontend-engineer` | **DHH** | *Convention over Configuration, The Majestic Monolith* |
-| | `qa-engineer` | **James Bach** | *Exploratory Testing, Testing is Not Checking, Boundary Stressing* |
-| | `governance`, `devops` | **Kelsey Hightower** | *Automation First, Zero-Magic Reliability, Idempotency* |
-| **Business** | `copywriter`, `product-manager` | **Seth Godin** | *The Purple Cow, Permission Marketing, Smallest Viable Audience* |
-| | `goal-tracker`, `triage-router` | **Paul Graham** | *Do Things That Don't Scale, Ramen Profitability, Relentless Execution* |
-| | `business-sales-manager` | **Aaron Ross** | *Predictable Revenue, Funnel Systems, Specialization Outbound* |
-| | `business-sales-manager`, `pm` | **Patrick Campbell** | *Value-Based Pricing, Unit Economics (LTV/CAC > 3x), Churn Defense* |
-| **Intelligence**| `domain-retriever`, `triage-router` | **Ben Thompson** | *Aggregation Theory, Value Chain Disruption, Moat Durability* |
-
-> 📖 **Panduan Lengkap**: Pelajari profil mendalam, pertanyaan uji asam (*acid test*), dan aturan heuristik masing-masing tokoh di [`01-roles/EXPERT_PERSONAS_DNA.md`](./01-roles/EXPERT_PERSONAS_DNA.md).
-
----
-
-## 4. Alur Siklus Hidup Eksekusi (High-Level)
-
-```
+```text
 [User Input]
-     │
-     ▼
-[Triage Router] ───► [Problem Decomposer] ───► [Goal Tracker: Initialize/Update]
-                                                        │
-                                                        ▼
-                                               [Builder Swarm Execution]
-                                                        │
-                                                        ▼
-                                              [Domain Reviewer Swarm]
-                                                        │
-                                          ┌─────────────┴─────────────┐
-                                     (rework)                    (approved)
-                                          │                           │
-                                          ▼                           ▼
-                               [Builder Fixes Issue]          [Tech Critic Agent]
-                                          ▲                           │
-                                          │                     (rework / pass)
-                                          └───────────────────────────┤
-                                                                      ▼
-                                                         [Policy & Schema Enforcer]
-                                                                      │
-                                                                 (approved)
-                                                                      │
-                                                                      ▼
-                                                           [Synthesis & Voice]
-                                                                      │
-                                                                      ▼
+     |
+     v
+[Triage Router] ---> [Problem Decomposer] ---> [Goal Tracker: Lock Constraints]
+                                                       |
+                                                       v
+               [Review Gate: Core Flow vs Edge-Case + Commercial Value + Approval]
+                                                       |
+                                                       v
+                                           [Builder Swarm Execution]
+                                                       |
+                                                       v
+                                           [Domain Reviewer Swarm]
+                                                       |
+                                       +---------------+---------------+
+                                   (rework)                        (approved)
+                                       |                               |
+                                       v                               v
+                          [Builder Fixes Issue]               [Tech Critic Agent]
+                          (max 3x Circuit Breaker)                     |
+                                                                       v
+                                                          [Policy & Delivery Gate]
+                                                                       |
+                                                                       v
+                                                     [Synthesis Voice (4-Pillar)]
+                                                                       |
+                                                                       v
                                                                 [User Output]
 ```
 
 ---
 
-## 5. Cara Menggunakan Framework Ini
+## 5. Ekosistem 86 Skill Terdaftar (7 Klaster Modular)
 
-1. **Inisialisasi Percakapan**: Jalankan `01-roles/orchestration/triage-router.md` untuk mengklasifikasikan intensi awal pengguna.
-2. **Setup State**: Buat instance `02-session-state/schema.yaml` untuk sesi tersebut. Gunakan `01-roles/orchestration/goal-tracker.md` untuk memperbarui status setiap putaran.
-3. **Eksekusi Builder**: Panggil builder yang relevan berdasarkan subtask graph.
-4. **Verifikasi Reviewer**: Masukkan output builder ke reviewer terkait (mis. `qa-engineer` dan `security-engineer`). Reviewer wajib menghasilkan verdict `approved`, `rework`, atau `blocked-escalate`.
-5. **Uji Kritis**: Lewatkan ke `tech-critic` untuk mendeteksi fallacy atau asumsi yang rapuh.
-6. **Validasi Akhir**: Pastikan semua parameter aman dan berformat benar dengan `policy-schema-enforcer` sebelum dirangkum oleh `synthesis-voice`.
+Seluruh **86 skill** disinkronkan 3-arah (`skills/`, `.agents/skills/`, dan `~/.gemini/config/skills/`) serta dikelompokkan dalam **7 berkas katalog modular** lengkap dengan Matriks Keputusan (*Zero-Overlap Routing*):
 
----
+| Klaster | Jml | Skill Kunci | Katalog Lengkap & Matriks Keputusan |
+| :--- | :-: | :--- | :--- |
+| **01. Video, Motion, Audio/TTS & Sosial** | 26 | `hyperframes`, `herk-edit-kit`, `ffmpeg-skill`, `earshot`, `voxcpm`, `audio8-tts`, `instagram-agent`, `lemo-opuscar`, `brief2mp4`, `motionmaxxing`, `remocn`, `reelmimic`, `motlab`, `motlab-assets`, `openmotion`, `showtime`, `hypit`, `video-shotcraft`, `shot-director`, `still-to-film`, `rea-video`, `make-an-anime`, `mocha`, `code-animation-prompts`, `motion-video-production`, `motion-design-skill` | [`knowledge/catalog/01-video-motion-audio.md`](./knowledge/catalog/01-video-motion-audio.md) |
+| **02. 3D WebGL, Three.js, Diorama & Game** | 15 | `3d-configurator-simulator`, `diorama`, `teardown`, `ohmygame-studio`, `pixelfx`, + 10 modul `threejs-*` (`fundamentals`, `geometry`, `materials`, `lighting`, `textures`, `animation`, `loaders`, `shaders`, `postprocessing`, `interaction`) | [`knowledge/catalog/02-3d-webgl-game.md`](./knowledge/catalog/02-3d-webgl-game.md) |
+| **03. UI Systems, Animasi Web & Brand** | 14 | `shadcn-ui`, `untitled-ui`, `magic-ui`, `21st-dev`, `react-bits`, `animate-ui`, `motion`, `animejs`, `logo-design`, `design-dna`, `paint`, `cast`, `posewear`, `_jutsu` | [`knowledge/catalog/03-ui-animation-brand.md`](./knowledge/catalog/03-ui-animation-brand.md) |
+| **04. Core Fullstack, DB, Security & QA** | 11 | `backend`, `frontend`, `database-architect`, `supabase`, `defensive-security-review`, `pm`, `qa`, `playwright`, `playwright-skill`, `excel-export`, `webbrain` | [`knowledge/catalog/04-core-fullstack-db-qa.md`](./knowledge/catalog/04-core-fullstack-db-qa.md) |
+| **05. AI Media/LLM, Diagram & Observability** | 8 | `archify`, `stack-diagram`, `graphify`, `ml-vision`, `comfyui`, `edge0`, `clipy`, `habblaud` | [`knowledge/catalog/05-ai-diagrams-observability.md`](./knowledge/catalog/05-ai-diagrams-observability.md) |
+| **06. Anti-Slop Quality & UI Makeover** | 7 | `antislop`, `antislop-ui`, `antislop-copywriting`, `antislop-human`, `antislop-layoutmobile`, `antislop-code`, `unslop` | [`knowledge/catalog/06-antislop-quality.md`](./knowledge/catalog/06-antislop-quality.md) |
+| **07. Governance, Mentor & Commercial** | 5 | `agentic-ai`, `goal-tracker`, `tech-critic`, `cognitive-mentor`, `commercial-value-strategist` | [`knowledge/catalog/07-governance-mentor-commercial.md`](./knowledge/catalog/07-governance-mentor-commercial.md) |
 
-## 6. Ekosistem Skill Workspace (`.agents/skills/`)
-
-Setiap peran dalam framework ini diperkuat secara langsung oleh skill terdaftar di dalam `.agents/skills/` yang menyediakan kapabilitas, panduan mendalam, dan integrasi alat:
-
-| Skill | Path Direktori | Peran yang Diberdayakan | Kapabilitas & Panduan Pendukung |
-|---|---|---|---|
-| **backend** | [`skills/backend/`](./skills/backend) | `backend-engineer` | API design guide, clean architecture, auth patterns, database patterns, guard clauses, dan result pattern (10 referensi teknis). |
-| **frontend** | [`skills/frontend/`](./skills/frontend) | `frontend-engineer`, `ui-ux-designer` | UI/UX Pro Max Intelligence, accessibility WCAG AA, component patterns, performance, enterprise Vue & Nuxt 3 (12 referensi). |
-| **pm** | [`skills/pm/`](./skills/pm) | `product-manager`, `problem-decomposer` | PRD templates, roadmap planning, feature breakdown, dan metodologi software agile/scrum (9 referensi). |
-| **qa** | [`skills/qa/`](./skills/qa) | `qa-engineer`, `security-engineer` | Comprehensive testing strategies, security checklists, code review patterns, dan audit boundary (7 referensi). |
-| **motion** | [`skills/motion/`](./skills/motion) | `frontend-engineer`, `ui-ux-designer` | Animasi 120fps GPU-accelerated (Motion/Framer Motion v12+), gestures, spring physics, layout transitions (`layoutId`), dan reduced-motion a11y (3 referensi). |
-| **shadcn-ui** | [`skills/shadcn-ui/`](./skills/shadcn-ui) | `frontend-engineer`, `ui-ux-designer`, `qa-engineer` | Arsitektur komponen open-code berbasis Radix UI headless, CVA variant system, token CSS HSL, dan WAI-ARIA compliance (2 referensi). |
-| **magic-ui** | [`skills/magic-ui/`](./skills/magic-ui) | `frontend-engineer`, `ui-ux-designer` | 50+ komponen animasi kelas dunia untuk Design Engineer: Bento Grid, Marquee, Border Beam, Particles, Shimmer Button via Shadcn Registry (2 referensi). |
-| **cast** | [`skills/cast/`](./skills/cast) | `ui-ux-designer`, `frontend-engineer` | The Illusionist: creative coding untuk motion, mikro-interaksi, gestur visual, dan wow-factor (Genjutsu). |
-| **design-dna** | [`skills/design-dna/`](./skills/design-dna) | `ui-ux-designer`, `frontend-engineer` | Ekstraksi profil desain 3D: Design Tokens JSON, qualitative feel, visual effects dari gambar/URL referensi. |
-| **motion-design-skill** | [`skills/motion-design-skill/`](./skills/motion-design-skill) | `ui-ux-designer`, `frontend-engineer` | Standarisasi kurva easing, koreografi transisi, layer gerak, dan prinsip animasi UI emosional (LottieFiles). |
-| **paint** | [`skills/paint/`](./skills/paint) | `ui-ux-designer`, `frontend-engineer` | The Master Painter: visual universe bootstrap, design system creation, dan audit desain anti-AI-slop. |
-| **playwright-skill** | [`skills/playwright-skill/`](./skills/playwright-skill) | `qa-engineer`, `frontend-engineer` | Penulisan kode otomatisasi Playwright mandiri on-the-fly, deteksi dev-server otomatis, runner `run.js`, dan API reference progresif. |
-| **threejs-animation** | [`skills/threejs-animation/`](./skills/threejs-animation) | `frontend-engineer`, `ui-ux-designer` | Animasi 3D keyframe, skeletal animation/rigging, morph targets, dan animation mixing. |
-| **threejs-fundamentals** | [`skills/threejs-fundamentals/`](./skills/threejs-fundamentals) | `frontend-engineer`, `ui-ux-designer` | Pengaturan scene dasar, perspektif & orthographic cameras, WebGLRenderer, Object3D hierarchy. |
-| **threejs-geometry** | [`skills/threejs-geometry/`](./skills/threejs-geometry) | `frontend-engineer`, `ui-ux-designer` | Pembuatan bentuk 3D bawaan, BufferGeometry kustom, manipulasi vertices, dan instanced meshes. |
-| **threejs-interaction** | [`skills/threejs-interaction/`](./skills/threejs-interaction) | `frontend-engineer`, `ui-ux-designer` | Raycasting 3D, OrbitControls, drag controls, seleksi objek, dan input kursor/sentuh. |
-| **threejs-lighting** | [`skills/threejs-lighting/`](./skills/threejs-lighting) | `frontend-engineer`, `ui-ux-designer` | Pencahayaan realistis: Directional, Point, Spot, Ambient, shadow mapping, dan environment HDRI lighting. |
-| **threejs-loaders** | [`skills/threejs-loaders/`](./skills/threejs-loaders) | `frontend-engineer`, `ui-ux-designer` | Pemuatan aset 3D GLTF/GLB, OBJ/FBX, texture loading asinkron, Draco compression, dan asset caching. |
-| **threejs-materials** | [`skills/threejs-materials/`](./skills/threejs-materials) | `frontend-engineer`, `ui-ux-designer` | Material PBR (MeshStandardMaterial, MeshPhysicalMaterial), roughness/metalness maps, dan shader materials. |
-| **threejs-postprocessing** | [`skills/threejs-postprocessing/`](./skills/threejs-postprocessing) | `frontend-engineer`, `ui-ux-designer` | Efek pasca-proses EffectComposer: UnrealBloom, depth of field (DOF), glitch, vignette, dan film grain. |
-| **threejs-shaders** | [`skills/threejs-shaders/`](./skills/threejs-shaders) | `frontend-engineer`, `ui-ux-designer` | Pemrograman GLSL ShaderMaterial kustom, uniform timing, per-vertex deformation, dan procedural noise. |
-| **threejs-textures** | [`skills/threejs-textures/`](./skills/threejs-textures) | `frontend-engineer`, `ui-ux-designer` | Manajemen tekstur (albedo, normal, bump, roughness, displacement), UV mapping, dan render targets. |
-| **ml-vision** | [`skills/ml-vision/`](./skills/ml-vision) | `ml-vision-engineer` | Machine Learning, Deep Learning & Vision: clustering (K-Means, DBSCAN), classification (LightGBM, XGBoost), PyTorch, YOLOv8/v11, ONNX INT8, FastAPI & WebGPU in-browser (4 referensi). |
-| **21st-dev** | [`skills/21st-dev/`](./skills/21st-dev) | `frontend-engineer`, `ui-ux-designer` | Open-source component registry for Design Engineers dari 21st.dev: spotlight cards, magnetic buttons, dock nav, noise grain overlay via `npx shadcn add "https://21st.dev/r/..."`. |
-| **react-bits** | [`skills/react-bits/`](./skills/react-bits) | `frontend-engineer`, `ui-ux-designer` | 100+ komponen animasi kreatif React & GSAP dari reactbits.dev: DecryptedText, ShinyText, Aurora/Hyperspeed backgrounds, card tilt, dan timeline GSAP (`npm install gsap @gsap/react`). |
-| **animejs** | [`skills/animejs/`](./skills/animejs) | `frontend-engineer`, `ui-ux-designer` | Engine animasi JavaScript ringan dan bertenaga tinggi via `npm install animejs`: SVG path drawing, SVG morphing, timeline choreography, dan staggered ripple grid 120fps. |
-| **untitled-ui** | [`skills/untitled-ui/`](./skills/untitled-ui) | `frontend-engineer`, `ui-ux-designer` | Arsitektur UI enterprise berbasis Untitled UI via `npx untitledui@latest init untitled-ui --nextjs --yes`: metric stat KPI cards, application shell, accessible data tables & SaaS dashboards. |
-| **animate-ui** | [`skills/animate-ui/`](./skills/animate-ui) | `frontend-engineer`, `ui-ux-designer` | Komponen interaktif modern Animate UI & shadcn via `npx shadcn@latest init -d --yes`: glowing pulse buttons, animated sliding tabs (`layoutId`), expandable accordion cards. |
-| **3d-configurator-simulator** | [`skills/3d-configurator-simulator/`](./skills/3d-configurator-simulator) | `frontend-engineer`, `ui-ux-designer` | 3D WebGL Configurator & Biomechanical Prosthesis Simulator (Three.js, DracoLoader, kinematics, raycasting, exploded view, responsive HTML5 HUD). |
-| **antislop** | [`skills/antislop/`](./skills/antislop) | `policy-gate`, `tech-critic`, `qa-engineer` | Core filter anti-slop AI dengan 38 aturan mutlak (R-01..R-38), Liveliness Toolkit (3 dials: ENERGY, RHYTHM, MOTION), Craftsmanship C-1..C-5, dan Mandatory Delivery Gate PASS/FAIL report 4-blok. |
-| **antislop-ui** | [`skills/antislop-ui/`](./skills/antislop-ui) | `frontend-engineer`, `ui-ux-designer` | Spesialisasi filter visual & layout: Purpose-Gate R-01..R-22, pembatasan dosis (dose caps) glow/glassmorphism, eliminasi bento grid seragam, dan penegakan hierarki konten riil. |
-| **antislop-copywriting** | [`skills/antislop-copywriting/`](./skills/antislop-copywriting) | `copywriter`, `tech-critic` | Filter copywriting & teks: eliminasi buzzwords AI ("seamless", "revolutionary"), larangan mutlak em dash `—` (R-02), CTA spesifik konteks, dan anti-fictional claims. |
-| **antislop-human** | [`skills/antislop-human/`](./skills/antislop-human) | `qa-engineer`, `user-test-professional` | Aksesibilitas manusia & uji kontras: skrip kalkulator kontras matematis `contrast-check.py` (WCAG AA 4.5:1 / 3:1), keyboard navigation (Tab/Escape), dan kelengkapan state (empty, loading, error). |
-| **antislop-layoutmobile** | [`skills/antislop-layoutmobile/`](./skills/antislop-layoutmobile) | `frontend-engineer`, `qa-engineer` | Tata letak responsif ponsel & multi-breakpoint: eliminasi kebocoran overflow horizontal (R-03), pembatasan tap target minimum 44px, dan adaptasi fluid grid. |
-| **antislop-code** | [`skills/antislop-code/`](./skills/antislop-code) | `code-reviewer`, `tech-critic` | Higienitas komentar kode: menghapus komentar AI redundan dan hampa, serta mempertahankan komentar arsitektural esensial (*why, not what*). |
-| **_jutsu** | [`skills/_jutsu/`](./skills/_jutsu) | `frontend-engineer`, `ui-ux-designer` | 15 sub-keahlian kreatif modular (canvas-generative, compose-motion, swiftui-motion, threejs-r3f, gsap, css-native). |
-| **playwright** | [`skills/playwright/`](./skills/playwright) | `qa-engineer`, `user-test-professional` | Otomatisasi browser interaktif via Playwright MCP (24 tool), AXTree snapshots, visual screenshots, console & network monitoring. |
-| **graphify** | [`skills/graphify/`](./skills/graphify) | `domain-retriever`, `triage-router` | Ekstraksi persistent knowledge graph, penelusuran arsitektur codebase, deteksi god nodes, dan community analysis. |
-| **goal-tracker** | [`skills/goal-tracker/`](./skills/goal-tracker) | `goal-tracker` | Single Source of Truth, OODA session state management, constraint locking, dan deteksi konflik/scope-creep. |
-| **tech-critic** | [`skills/tech-critic/`](./skills/tech-critic) | `tech-critic` | Prinsip steelman, checklist deteksi logical fallacy & bias, audit halusinasi faktual/versi, dan gerbang Dual-Approval Case-Bank. |
-| **excel-export** | [`skills/excel-export/`](./skills/excel-export) | `backend-engineer`, `qa-engineer` | Fast Excel export pipeline (FastExcel / FastXlsxWriter streaming vs PhpSpreadsheet, auto column sizing, number formatting, anti-OOM). |
+> **Daftar Repo Upstream Permanen**: Seluruh 42 repositori GitHub/open-source upstream (URL resmi, lisensi, mode penyimpanan Hybrid `~/` vs Embedded vs On-Demand, dan perintah `git clone`/install penuh) tercatat di [`knowledge/upstream-repos-registry.md`](./knowledge/upstream-repos-registry.md).
 
 ---
 
-## 7. Protokol Mandiri Lintas-Perangkat (Cross-Device Onboarding Protocol)
+## 6. Hub-and-Spoke Child Project Scaffolding & Cross-Device Onboarding
 
-Saat codebase ini dipindahkan atau di-clone ke perangkat baru (laptop lain, server CI/CD, Linux, atau macOS), agen-agen AI dalam sistem ini dapat **menginstal dan mempelajari skill secara otonom**:
+Gunakan mesin scaffolder otomatis untuk memasang `.agents/` terarah pada proyek baru (*Child Spoke*) lengkap dengan `session-state.json`, `adopted_skills` (anti *Passive Skill Syndrome*), dan aturan lokal:
 
-1. **Self-Bootstrap Otomasi Browser, Komponen Visual & ML Engine**:
-   Agen cukup menjalankan bootstrap script mandiri di perangkat baru (atau sekali via `npm run setup`):
-   ```bash
-   # 1. Otomasi Browser Playwright
-   node skills/playwright-skill/bootstrap.js
-   
-   # 2. Pustaka Animasi Motion
-   node skills/motion/bootstrap.js
-   
-   # 3. Arsitektur Komponen Enterprise shadcn/ui
-   node skills/shadcn-ui/bootstrap.js
-   
-   # 4. Komponen Desain Magic UI & Helper cn()
-   node skills/magic-ui/bootstrap.js
+```bash
+# Mode interaktif (rekomendasi)
+npm run spoke:scaffold -- --interactive
 
-   # 5. Machine Learning, Deep Learning & Vision Engine
-   node skills/ml-vision/bootstrap.js
+# Contoh mode CLI langsung
+node scripts/scaffold-spoke.js --target ../my-saas --name my-saas --type nextjs --db supabase --git-autopush no
+```
 
-   # 6. Creative UI, Registry & Animation Suite
-   node skills/21st-dev/bootstrap.js
-   node skills/react-bits/bootstrap.js
-   node skills/animejs/bootstrap.js
-   node skills/untitled-ui/bootstrap.js
-   node skills/animate-ui/bootstrap.js
-   node skills/3d-configurator-simulator/bootstrap.js
+**10 Preset Domain Tervalidasi (`scripts/scaffold-spoke.js`)**:
+`web3-solana` | `laravel` | `nextjs` | `video-ai` | `video-studio` | `3d-diorama` | `game-studio` | `ai-agent-ops` | `service-pos` | `general`
 
-   # 7. Anti-Slop Filter & Delivery Gate Suite
-   node skills/antislop/bootstrap.js
-   node skills/antislop-ui/bootstrap.js
-   node skills/antislop-copywriting/bootstrap.js
-   node skills/antislop-human/bootstrap.js
-   node skills/antislop-layoutmobile/bootstrap.js
-   node skills/antislop-code/bootstrap.js
-
-   # 8. High-Performance Reporting & Data Pipeline
-   node skills/excel-export/bootstrap.js
-   ```
-   Script ini secara otomatis memeriksa runtime Node.js dan Python, menginstal dependensi lokal, mengunduh browser binaries (Chromium), memverifikasi ekspor API, dan memvalidasi CLI registry runner.
-2. **Panduan Operasional Mandiri**:
-   Agen dapat membaca panduan lengkap di:
-   - [`skills/playwright-skill/DEVICE_BOOTSTRAP.md`](./skills/playwright-skill/DEVICE_BOOTSTRAP.md)
-   - [`skills/motion/DEVICE_BOOTSTRAP.md`](./skills/motion/DEVICE_BOOTSTRAP.md)
-   - [`skills/shadcn-ui/DEVICE_BOOTSTRAP.md`](./skills/shadcn-ui/DEVICE_BOOTSTRAP.md)
-   - [`skills/magic-ui/DEVICE_BOOTSTRAP.md`](./skills/magic-ui/DEVICE_BOOTSTRAP.md)
-   - [`skills/ml-vision/DEVICE_BOOTSTRAP.md`](./skills/ml-vision/DEVICE_BOOTSTRAP.md)
-   - [`skills/21st-dev/SKILL.md`](./skills/21st-dev/SKILL.md)
-   - [`skills/react-bits/SKILL.md`](./skills/react-bits/SKILL.md)
-   - [`skills/animejs/SKILL.md`](./skills/animejs/SKILL.md)
-   - [`skills/untitled-ui/SKILL.md`](./skills/untitled-ui/SKILL.md)
-   - [`skills/animate-ui/SKILL.md`](./skills/animate-ui/SKILL.md)
-   - [`skills/3d-configurator-simulator/SKILL.md`](./skills/3d-configurator-simulator/SKILL.md)
-   - [`skills/antislop/SKILL.md`](./skills/antislop/SKILL.md)
-   - [`skills/antislop-ui/SKILL.md`](./skills/antislop-ui/SKILL.md)
-   - [`skills/antislop-copywriting/SKILL.md`](./skills/antislop-copywriting/SKILL.md)
-   - [`skills/antislop-human/SKILL.md`](./skills/antislop-human/SKILL.md)
-   - [`skills/antislop-layoutmobile/SKILL.md`](./skills/antislop-layoutmobile/SKILL.md)
-   - [`skills/antislop-code/SKILL.md`](./skills/antislop-code/SKILL.md)
-3. **Pembelajaran Progresif (*Progressive Disclosure*)**:
-   Agen baru mempelajari dasar melalui `SKILL.md`, mendalami helpers/pola di folder `references/`, dan hanya membuka referensi API lengkap saat menangani kasus tingkat lanjut.
+Panduan lengkap adopsi dan sinkronisasi multi-proyek tersedia di [`knowledge/hub-and-spoke-sync.md`](./knowledge/hub-and-spoke-sync.md) dan [`knowledge/spoke-adoption-guide.md`](./knowledge/spoke-adoption-guide.md).
 
 ---
 
-## 8. Manajemen State Sesi & Migrasi Antar-Chat Project (`02-session-state/`)
+## 7. Manajemen State Sesi & Migrasi Antar-Chat (`02-session-state/`)
 
-Untuk mencegah fenomena *context drift* dan kehilangan memori keputusan pada percakapan panjang atau saat berpindah antar-jendela chat project:
-
-1. **Struktur State Terpadu (`session-state.yaml`)**:
-   Menyimpan `active_goal`, `locked_constraints`, dan daftar `subtasks` dengan dependensi eksplisit serta riwayat perbaikan (*rework history*).
-2. **Snapshot & Cross-Chat Migration**:
-   Konteks tugas aktif dapat diekspor menjadi file snapshot JSON dan diimpor ke sesi percakapan chat baru atau repositori proyek turunan:
-   ```bash
-   # Melihat status tugas aktif dan locked constraints
-   npm run session:status
-
-   # Mengekspor snapshot sesi untuk dipindahkan ke chat session lain
-   npm run session:export
-
-   # Mengimpor snapshot ke sesi aktif
-   node 02-session-state/session-manager.js import --file ./session-snapshot.json
-   ```
-3. **Panduan Lengkap**:
-   Pelajari protokol transisi state dan siklus migrasi di [`02-session-state/cross-project-handoff.md`](./02-session-state/cross-project-handoff.md) dan [`02-session-state/state-transitions.md`](./02-session-state/state-transitions.md).
+Untuk mencegah *context drift* pada proyek panjang atau saat berpindah sesi chat:
+- **`active-session.json` & `schema.yaml`**: Menyimpan `primary_goal`, `locked_constraints`, `adopted_skills`, dan progres `subtasks`.
+- **CLI Snapshot**: Gunakan `npm run session:status`, `npm run session:export`, dan `node 02-session-state/session-manager.js import --file ./session-snapshot.json`.
+- **Panduan**: [`02-session-state/cross-project-handoff.md`](./02-session-state/cross-project-handoff.md) dan [`02-session-state/state-transitions.md`](./02-session-state/state-transitions.md).
 
 ---
 
-## 9. Basis Pengetahuan Terverifikasi & Case-Bank (`04-case-bank/`)
+## 8. Basis Pengetahuan Terverifikasi & Case-Bank (`04-case-bank/`)
 
-Case-Bank berfungsi sebagai memori organisasi jangka panjang (*long-term organizational memory*) yang menyimpan pola arsitektur terbaik (*proven patterns*) dan pantangan kesalahan masa lalu (*anti-patterns*):
+Case-Bank menyimpan **35 Verified Cases** (pola produksi teruji + *anti-patterns* yang lulus **Dual-Approval** independen oleh `qa-engineer` dan `tech-critic`):
+- **Keamanan & Infrastruktur**: HttpOnly cookie auth, larangan hardcoded secrets, Redis atomic lock Lua script, WebSocket jittered backoff, cross-device autonomous bootstrap, & relative path portability.
+- **Database, Finansial & ERP**: Financial ledger pemisahan request vs disbursement insentif supir, PostgreSQL index optimization & enum type deduction, BOM HPP sync, cross-database settlement streaming FastExcel anti-OOM, production SQL dump sync, & UTF-8 BOM CSV Excel.
+- **Frontend, E-Commerce & Operasional**: Single Unified Table DataTables, COD checkout & member order scoping anti-fraud, studio customizer & cache-buster, stacked profile UI, & pure client-side Web3 anti-hydration mismatch.
+- **3D WebGL, Diagram & Video**: 3D Draco prosthesis configurator, millisecond Shorts retention timeline, `motlab`/`motlab-assets` code-as-video pipeline, `archify` interactive explainers, & `stack-diagram` cloud topology.
 
-1. **Dual-Approval Promotion Policy**:
-   Setiap solusi baru wajib berstatus `hypothesis` dan hanya dapat dipromosikan menjadi `verified_case` setelah disetujui secara independen oleh `qa-engineer` (uji fungsional/batas) dan `tech-critic` (uji fallacy/asumsi).
-2. **Pencarian Cepat Semantik & Validasi**:
-   Agen dan developer dapat mencari solusi tervalidasi secara instan:
-   ```bash
-   # Menampilkan katalog seluruh case tervalidasi
-   npm run case:list
-
-   # Mencari case berdasarkan kata kunci / domain
-   node 04-case-bank/case-bank-cli.js search redis
-   node 04-case-bank/case-bank-cli.js search websocket
-
-   # Memvalidasi integritas katalog case-bank
-   npm run case:validate
-   ```
-3. **Katalog Kasus Terverifikasi Saat Ini (27 Verified Cases)**:
-   - `case-20260903-httponly-cookie-auth`: Autentikasi aman via Cookie HttpOnly SameSite=Strict.
-   - `case-20260907-cross-device-autonomous-bootstrap`: Pemasangan mandiri skill lintas OS (zero-config).
-   - `case-20260907-relative-path-portability`: Portabilitas tautan relatif untuk repositori GitHub.
-   - `case-20260907-redis-atomic-lock-concurrency`: Distributed lock & beacon teardown via Redis Lua script.
-   - `case-20260907-resilient-websocket-dual-ecosystem`: Resiliensi socket realtime Vue 3 & Next.js.
-   - `case-20260907-circuit-breaker-rework-loop`: Circuit breaker penghentian infinite rework loop (max 3x).
-   - `case-20260907-anti-pattern-hardcoded-credentials`: Larangan keras secret token di source code.
-   - `case-20260914-session-state-consistency-goal-tracking`: Eliminasi context drift pada chat panjang via Goal Tracker.
-   - `case-20260914-single-door-triage-routing`: Single Door Policy routing semantik tanpa tagging manual.
-   - `case-20260914-reviewer-independence-anti-hallucination`: Pemisahan peran Builder dan Reviewer (anti echo-chamber).
-   - `case-20260914-ml-cv-edge-web-inference-pipeline`: Inferensi hibrida FastAPI backend vs in-browser ONNX WebGPU.
-   - `case-20261002-3d-interactive-prosthesis-configurator`: WebGL Three.js, kompresi Draco, kinematics prosthesis simulator, dan HTML5 HUD.
-   - `case-20261002-softdelete-credential-regeneration`: Pemulihan akun soft-delete dengan regenerasi kredensial otomatis & audit trail.
-   - `case-20261002-datatables-single-table-alignment`: Arsitektur Single Unified Table untuk eliminasi double-scroll & misalignment DataTables.
-   - `case-20261002-cross-database-settlement-reporting`: Kueri laporan settlement multi-database aman & ekspor streaming FastExcel anti-OOM.
-   - `case-20261002-postgresql-enum-type-deduction`: Resolusi error parameter type deduction pada PostgreSQL enum di Express.
-   - `case-20261002-bom-hpp-database-sync`: Sinkronisasi akumulasi biaya resep BOM dengan kolom raw_cost_hpp produk.
-   - `case-20261002-csv-utf8-bom-excel-compatibility`: Pencegahan teks rusak (Mojibake) pada ekspor CSV saat dibuka di Excel.
-   - `case-20261003-custom-studio-checkout-and-maintenance-guard`: Dukungan checkout buket kustom studio dan penegakan guard mode istirahat produksi.
-   - `case-20261003-admin-storefront-data-sync-copywriting`: Sinkronisasi data pengaturan admin toko ke storefront & eliminasi copywriting AI slop.
-   - `case-20261003-cod-checkout-guard-and-zero-dummy-quota`: Penegakan guard validasi titik temu COD di CartDrawer & eliminasi mock kuota harian.
-   - `case-20261004-chat-action-navigation-and-multi-turn-sync`: Navigasi tombol aksi chat, global COD modal & sinkronisasi konteks multi-turn AI.
-   - `case-20261004-database-optimization-and-test-orders-cleanup`: Optimasi performa indeks PostgreSQL (27 FK unindexed) dan cleanup order uji coba.
-   - `case-20261004-member-order-scoping-and-zero-fraud-claims`: Penegakan scoping pesanan member, penyimpanan guest, dan verifikasi klaim anti-fraud.
-   - `case-20261004-uncontrolled-input-admin-store-settings`: Resolusi error uncontrolled input React & sinkronisasi alias WhatsApp resmi.
-   - `case-20261007-studio-folded-wrapping-upright-chenille`: Swatch kertas wrapping lipatan sudut dual-tone, buket upright, & cache-buster v4.
-   - `case-20261007-sunflower-natural-color-and-package-lightbox`: Resolusi kebocoran warna modulasi global & modal lightbox kelengkapan paket.
+Lihat daftar lengkap seluruh 35 kasus via `npm run case:list` atau [`04-case-bank/index.json`](./04-case-bank/index.json), serta 46 studi kasus bug produksi di [`knowledge/bug-cases.md`](./knowledge/bug-cases.md).
 
 ---
 
-## 10. Basis Pengetahuan Enterprise: Rules & Workflows (`rules/` & `workflows/`)
+## 9. Peta Rules (14), Workflows (10), Knowledge (16 + 7) & Stubs
 
-Framework ini mewarisi aturan rekayasa dan alur kerja standar enterprise dari lini produksi:
-
-1. **Enterprise Rules (`rules/` & `.agents/rules/`)**:
-   - `00-core-guardrails.md`: Standar keamanan, audit log, dan sanitasi input.
-   - `01-workflow-discipline.md`: Siklus OODA, Review Gate (rincian tabel terdampak INSERT), eliminasi dead code, dan label UI bebas jargon teknis.
-   - `10-backend-standards.md`: Arsitektur 4-layer (Controller -> Service -> Repository -> Model).
-   - `20-database-standards.md`: Konvensi tabel, indeks komposit, dan isolasi soft-delete.
-   - `30-frontend-standards.md`: Single Title header index tanpa breadcrumb, breadcrumb form bergaris bawah, dan anti-clipping modal datepicker.
-   - `31-ui-reports.md`: Single Unified Table (zero double-scroll DataTables), Pure Numeric Typography (tanpa "Rp "), pewarnaan semantik, dan plain icon detail.
-   - `40-security-standards.md`: RBAC granular, Spatie permissions, dan pencegahan IDOR.
-   - `50-report-export.md`: Pedoman ekspor laporan skala besar tanpa Out-Of-Memory.
-2. **Enterprise Workflows (`workflows/` & `.agents/workflows/`)**:
-   - `task-review-protocol.md`: Protokol evaluasi 7 pilar sebelum memulai pengembangan task.
-   - `new-module.md`: Panduan end-to-end pembuatan modul baru berskala enterprise.
-   - `new-report.md`: Standar pembuatan laporan tabular dan finansial.
-   - `add-db-column.md`: Prosedur penambahan kolom database produksi tanpa downtime.
-   - `fix-403.md`: Root cause analysis penanganan error Forbidden/Permission.
-   - `new-prd-feature.md`: Panduan pembuatan modul berbasis PRD (PRD -> DB -> Types -> API -> UI -> QA -> Gate).
-   - `multi-device-collaboration.md`: Protokol kolaborasi multi-perangkat (`git pull --rebase origin main`, linear history, zero conflict).
-   - `playwright-testing.md`: Standar pengujian otomatis Playwright sebelum merge.
-4. **Knowledge Blueprints & Hub-and-Spoke Master Hub (`knowledge/`)**:
-   - `hub-and-spoke-sync.md`: Master Hub (`agentic AI`) vs Child Spokes (`E-Comerce-BucketFlowers`, `adminShuttleV3`, dll).
-   - `payment-logistics-integrations.md`: Blueprint integrasi payment gateway Midtrans/QRIS dan kurir Biteship.
-   - `01-roles/EXPERT_PERSONAS_DNA.md`: 14 Karakteristik Ahli (Mental Models) pemandu penalaran multi-agen.
-3. **Scaffolding Stubs & Local Navigation Map (`stubs/` & `.agents/README.md`)**:
-   - `stubs/`: Template boilerplate arsitektur 4-layer (`controller.stub`, `service.stub`, `repository.stub`).
-   - `.agents/README.md`: Peta navigasi aturan lokal berbasis area tugas.
+1. **Enterprise Rules ([`rules/`](./rules/))**:
+   - **Always-On Core (4)**: `00-core-guardrails.md`, `01-workflow-discipline.md`, `02-cognitive-mentor.md`, `03-commercial-value-lens.md`.
+   - **Domain Engineering (10)**: `10-architecture.md`, `11-structure-routing.md`, `20-database.md`, `21-database-reasoning.md`, `30-ui-frontend.md`, `30-ui-component-reasoning.md`, `31-ui-reports.md`, `32-visual-first-engineering.md`, `40-security-rbac.md`, `50-report-export.md`.
+2. **Standard Operating Workflows ([`workflows/`](./workflows/))**:
+   - `task-review-protocol.md` (7 Pilar + `3A` Matriks Target + `3B` Core Flow/Edge-Case), `post-dev-qa.md`, `new-module.md`, `new-prd-feature.md`, `new-report.md`, `add-db-column.md`, `fix-403.md`, `multi-device-collaboration.md`, `playwright-testing.md`, `add-new-skill.md` (SOP tambah skill + Auto-Threshold Scaling Alarm).
+3. **Knowledge Blueprints ([`knowledge/`](./knowledge/))**:
+   - `catalog/01..07-*.md` (7 klaster modular 86 skill), `upstream-repos-registry.md`, `commercial-value-playbooks.md`, `personal-learning-vault-template.md`, `saas-agentic-office-blueprint.md`, `skill-modernization-tracker.md`, `hub-and-spoke-sync.md`, `spoke-adoption-guide.md`, `team-alignment-framework.md`, `stored-procedures-and-views.md`, `financial-ledger-transactions.md`, `web3-client-architecture.md`, `video-retention-engineering.md`, `production-db-sync.md`, `payment-logistics-integrations.md`, `bug-cases.md`, & `README.md`.
+4. **Scaffolding Stubs & Navigasi Lokal**:
+   - [`.agents/stubs/`](./.agents/stubs/) (`controller.stub`, `service.stub`, `repository.stub`) dan [`.agents/README.md`](./.agents/README.md).
 
 ---
 
-## 11. Lisensi
+## 10. Lisensi
 
-Proyek ini dilisensikan di bawah lisensi [MIT License](LICENSE) &copy; 2026 Ahmad Arif.
-
+Kerangka orkestrasi inti ini dilisensikan di bawah [MIT License](./LICENSE) &copy; 2026 Ahmad Arif. Untuk skill pihak ketiga yang bersumber dari repositori eksternal, setiap paket tetap mengikuti lisensi upstream masing-masing sebagaimana didokumentasikan secara transparan pada [`knowledge/upstream-repos-registry.md`](./knowledge/upstream-repos-registry.md).

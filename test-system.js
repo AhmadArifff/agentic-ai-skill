@@ -135,6 +135,7 @@ const checks = [
       const n = listSkillDirs(path.join(__dirname, 'skills')).length;
       const checksToRun = [
         { file: 'AGENTS.md', pattern: new RegExp(`## 4\\. Katalog ${n} Skill Terdaftar`) },
+        { file: 'README.md', pattern: new RegExp(`## 5\\. Ekosistem ${n} Skill Terdaftar`) },
         { file: path.join('.agents', 'README.md'), pattern: new RegExp(`diperkuat oleh ${n} skill terdaftar`) },
         { file: path.join('05-spoke-template', 'AGENTS.md'), pattern: new RegExp(`dan ${n} skill global`) },
         { file: path.join('knowledge', 'spoke-adoption-guide.md'), pattern: new RegExp(`• ${n} Skills Global`) },
@@ -148,7 +149,7 @@ const checks = [
       if (drifted.length) {
         throw new Error(`Skill count (${n}) out of sync in: ${drifted.join(', ')}. Run: node scripts/sync-global-and-spoke.js`);
       }
-      return `All 5 core governance docs match live count (${n} skills) with 0 drift`;
+      return `All 6 core governance docs match live count (${n} skills) with 0 drift`;
     }
   },
   {

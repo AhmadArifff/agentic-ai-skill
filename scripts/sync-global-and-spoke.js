@@ -53,6 +53,15 @@ syncCountsInFile('AGENTS.md', [
   [/4-Tier Hirarki Peran \(\d+ Spesialis\)/g, `4-Tier Hirarki Peran (${actualRoleCount} Spesialis)`]
 ]);
 
+syncCountsInFile('README.md', [
+  [/\*\*\d+ Skills\*\*/g, `**${actualSkillCount} Skills**`],
+  [/\*\*\d+ Roles\*\*/g, `**${actualRoleCount} Roles**`],
+  [/\*\*\d+ Verified Cases\*\*/g, `**${actualCaseCount} Verified Cases**`],
+  [/## 5\. Ekosistem \d+ Skill Terdaftar/g, `## 5. Ekosistem ${actualSkillCount} Skill Terdaftar`],
+  [/Seluruh \*\*\d+ skill\*\*/g, `Seluruh **${actualSkillCount} skill**`],
+  [/\(Total \d+ Roles\)/g, `(Total ${actualRoleCount} Roles)`]
+]);
+
 syncCountsInFile(path.join('.agents', 'README.md'), [
   [/diperkuat oleh \d+ skill terdaftar/g, `diperkuat oleh ${actualSkillCount} skill terdaftar`],
   [/\(\d+ kasus produksi terverifikasi\)/g, `(${actualCaseCount} kasus produksi terverifikasi)`]
