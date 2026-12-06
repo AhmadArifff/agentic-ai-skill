@@ -1,6 +1,6 @@
 ---
 name: code-animation-prompts
-description: 341 curated code-animation style prompts across 10 series (particles/ink/weather A-G, motion grammar M, cartoon K, Chinese ink/papercut/Dunhuang Z, editorial layout H, Lemo-Opuscar L, motion graphics V, code-video X, cyberpunk/comic R, and 98 Oscar film cinematography styles O) with on-demand Python catalog search (styles.py) and deterministic window.renderAt(t) HTML-to-MP4 rendering (render_video.py). 使用 341 种风格提示词和参考静帧制作代码动画、HTML 动效或视频。适用于按风格编号选型、组合视觉风格、把内容转成可编辑动画并渲染成片。
+description: "341 curated code-animation style prompts across 10 series (particles, motion, cartoon, Chinese ink, editorial, cyberpunk, 98 Oscar styles) with styles.py catalog search and deterministic window.renderAt(t) HTML-to-MP4 render_video.py."
 ---
 
 # Code Animation Prompts

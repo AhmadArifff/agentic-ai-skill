@@ -1,19 +1,6 @@
 ---
 name: supabase
-description: >-
-  Comprehensive Supabase platform engineering skill covering Supabase Storage
-  Buckets (private documents, public images, Signed URLs, Signed Upload URLs,
-  storage.objects RLS, folder scoping, upsert INSERT+SELECT+UPDATE rule, TUS
-  resumable uploads, S3 protocol, Image Transformations, DB path hygiene),
-  Supabase Auth & @supabase/ssr (getClaims with Asymmetric JWTs, getUser vs
-  getSession, app_metadata vs user_metadata, publishable/secret keys), RLS &
-  Data API exposure, Edge Functions, Realtime, pg_cron/pgmq Queues, pgvector,
-  IPv4 Supavisor pooler (port 6543), Keep-Alive CronJob, Supabase CLI, MCP
-  (https://mcp.supabase.com/mcp), live changelog/docs verification, and local
-  static auditing (scripts/supabase_audit.py). Use whenever building, securing,
-  or debugging ANY Supabase feature, storage bucket, file/image upload, auth
-  flow, RLS policy, Edge Function, Realtime channel, CLI migration, or MCP
-  integration.
+description: "Supabase engineering: Storage Buckets (private/public, Signed URLs, storage.objects RLS, TUS, Image Transforms), Auth/@supabase/ssr (getClaims/getUser), RLS, Edge Functions, Realtime, pg_cron/pgmq, IPv4 pooler 6543, CLI/MCP, and supabase_audit.py."
 metadata:
   upstream: "supabase/agent-skills (MIT, v0.1.2)"
   hub_extensions: "Storage Buckets & Media, Auth/SSR 2025/2026, Platform & Pooler, supabase_audit.py"

@@ -1,19 +1,6 @@
 ---
 name: remocn
-description: >-
-  Pick, install, and compose Remocn components for Remotion videos: 900+
-  MIT-licensed Remotion animations, transitions, shader backgrounds, captions,
-  app-screen simulations (AI chat, Claude Code, v0, terminals), UI primitives,
-  and full video templates installed as owned source code via the shadcn CLI
-  (`npx shadcn@latest add @remocn/<name>`). Includes 4 structured workflows
-  (full video storyboard-to-render, git changelog video, single component add,
-  project alias setup), 10 video archetypes, independent scene-reviewer visual
-  QA, hosted read-only MCP (`https://remocn.dev/mcp`), and a zero-dependency
-  Python catalog & frame-budget CLI (`scripts/remocn_catalog.py`). Use whenever
-  building a Remotion video or scene from modular prebuilt components (product
-  demo, launch, changelog, feature announcement, CLI demo, pricing reveal,
-  testimonial reel, logo bumper, social clip) or configuring `@remocn` in a
-  Remotion repository.
+description: "Pick, install, and compose 900+ MIT Remotion components via shadcn CLI (@remocn/<name>) across 10 video archetypes (product demos, changelogs, CLI demos, pricing reveals) with video-director/scene-reviewer workflows, MCP, and remocn_catalog.py."
 ---
 
 # Remocn (`remocn`)

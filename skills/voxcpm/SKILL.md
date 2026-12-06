@@ -1,18 +1,6 @@
 ---
 name: voxcpm
-description: >-
-  Open-source tokenizer-free multilingual TTS, natural-language Voice Design,
-  Controllable Voice Cloning, Ultimate Cloning, 48kHz studio audio synthesis,
-  word/char timestamps, and LoRA/SFT fine-tuning using OpenBMB/VoxCPM2 (2B,
-  30 languages including Indonesian, Malay, English, Chinese + 9 dialects,
-  Apache-2.0 weights and code). Covers Python API, `voxcpm` CLI (`design`,
-  `clone`, `batch`, `--timestamps`), Gradio Web Demo (`:8808`), high-throughput
-  GPU serving (`Nano-vLLM`, `vLLM-Omni` OpenAI-compatible `/v1/audio/speech`),
-  on-device C++ GGUF (`llama.cpp-omni`), and bundled zero-dependency helper CLI
-  (`scripts/voxcpm_helper.py`). Use whenever the user asks for VoxCPM/VoxCPM2,
-  48kHz multilingual TTS, creating a new voice from a text description without
-  reference audio (Voice Design), controllable emotion/pace cloning, LoRA TTS
-  fine-tuning, or Apache-2.0 commercial-ready voiceover generation.
+description: "OpenBMB VoxCPM2 (2B, Apache-2.0, 48kHz, 30 languages incl. Indonesian/Malay): tokenizer-free TTS, natural-language Voice Design, Controllable/Ultimate Voice Cloning, timestamps, LoRA fine-tuning, vLLM-Omni/llama.cpp-omni serving, and voxcpm_helper.py."
 ---
 
 # VoxCPM2: Tokenizer-Free Multilingual TTS & Voice Design (`voxcpm`)

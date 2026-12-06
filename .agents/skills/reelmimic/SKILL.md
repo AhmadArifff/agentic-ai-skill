@@ -1,6 +1,6 @@
 ---
 name: reelmimic
-description: Reference-video style cloning and 2D artistic animation production suite (MIT, adapted from edenfunf/reelmimic). Extracts pacing, shot lengths, camera moves, BPM/beats, and climax curves from any reference video or URL (video-clone + Motion Score compiler) without copying source footage or characters, then builds original animated films across 6 code-rendered 2D engines (watercolor painted-animation via p5.js/p5.brush, anime-cel, crayon-storybook, pixel-art 480x270 framebuffer, paper-cutout 12fps stop-motion, whiteboard doodle explainer), beat-synced music-to-video, and headless Cycles blender-product-film. Use when cloning a reference video's style or editing rhythm, creating hand-painted watercolor, anime cel, crayon storybook, pixel art, paper cut-out, or whiteboard doodle animations, building beat-synced music/lyric videos, or rendering Blender 3D studio product commercials.
+description: "Reference-video style/rhythm cloning (Motion Score, no footage copying) and 6 code-rendered 2D animation engines (watercolor, anime-cel, crayon, pixel-art, paper-cutout, whiteboard), beat-synced music-to-video, and Cycles blender-product-film."
 ---
 
 # ReelMimic: Reference Style Cloning & 2D Artistic Animation Suite

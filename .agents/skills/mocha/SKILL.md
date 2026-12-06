@@ -1,6 +1,6 @@
 ---
 name: mocha
-description: End-to-end AI video character replacement without per-frame structural guidance (CVPR 2026, Orange-3DV-Team/MoCha, built on Wan2.1-T2V-14B). Replaces a character in any source video using only a single first-frame binary mask and 1-2 character reference images (full/half-body + front-facing face close-up), via official CUDA inference (inference_mocha.py) or ComfyUI-WanVideoWrapper. Includes a local CPU-safe prep/validator script (scripts/prepare_mocha_job.py) for frame-0 extraction, mask/reference validation, and test_data.csv generation. Use when swapping or replacing a person/character in existing video footage, preparing MoCha masks and reference bundles, or configuring ComfyUI/Cloud GPU Wan2.1 character replacement workflows.
+description: "End-to-end AI video character replacement (CVPR 2026 Wan2.1-T2V-14B) using only a first-frame binary mask and 1-2 reference photos via CUDA CLI or ComfyUI-WanVideoWrapper, with CPU-safe prep/validator scripts/prepare_mocha_job.py."
 ---
 
 # MoCha: End-to-End Video Character Replacement

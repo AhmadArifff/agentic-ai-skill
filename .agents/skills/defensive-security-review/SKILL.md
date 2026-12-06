@@ -1,15 +1,6 @@
 ---
 name: defensive-security-review
-description: >-
-  Purely defensive application security review, threat modeling, finding
-  triage, remediation design, and audit evidence hygiene skill for reviewing
-  codebases and architectures you own. Pairs with the security-engineer
-  reviewer role and rules/40-security-rbac.md. Provides hypothesis-driven
-  trust-boundary code analysis, a 7-Point Defensive Triage Gate to eliminate
-  false positives, architecture-aligned secure refactoring guidance, and a
-  zero-dependency Python helper (scripts/redact_audit_log.py) to detect and
-  redact accidental secrets or PII in audit notes and logs. Strictly defensive:
-  no offensive payloads, exploit chains, or unauthorized external probing.
+description: "Strictly defensive application security review for owned codebases: trust-boundary threat modeling, 7-Point Defensive Triage Gate, secure refactoring guidance, and scripts/redact_audit_log.py to redact secrets/PII. No offensive payloads."
 ---
 
 # Defensive Security Review & Triage Reasoning

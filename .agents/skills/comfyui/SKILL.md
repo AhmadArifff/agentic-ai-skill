@@ -1,16 +1,6 @@
 ---
 name: comfyui
-description: >-
-  Modular node-graph AI media generation engine (Comfy-Org/ComfyUI v0.46.0,
-  GPL-3.0 core) for local, cloud, and API-driven image, video, audio, 3D,
-  vision, and multimodal workflows (Flux, SDXL/SD3.5, Qwen Image, Wan 2.1/2.2,
-  LTX-Video, HunyuanVideo, ACE-Step, Hunyuan3D, SAM 3, Depth Anything 3).
-  Covers local HTTP/WebSocket API automation (:8188), API Prompt JSON vs Canvas
-  UI JSON validation, extra_model_paths.yaml, ComfyUI-Manager, offline privacy
-  flags (--offline, --disable-partner-nodes), PNG embedded workflow extraction,
-  and v0.46.0 DynamicVRAM troubleshooting. Includes zero-dependency Python CLI
-  (scripts/comfyui_helper.py). Use when building, validating, troubleshooting,
-  or integrating ComfyUI workflows, servers, Comfy CLI, or Comfy MCP.
+description: "Modular node-graph AI media engine (ComfyUI v0.46.0, GPL-3.0 core) for image, video, audio, 3D, and vision workflows (Flux, Wan, Hunyuan3D, SAM 3), HTTP/WS API (:8188), --offline privacy, DynamicVRAM debugging, and comfyui_helper.py."
 ---
 
 # ComfyUI: Modular Node-Graph AI Media Engine

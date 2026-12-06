@@ -1,6 +1,6 @@
 ---
 name: habblaud
-description: Virtual pixel-art office monitor and control center for local Claude Code and Codex agent sessions (v1.0.3, MIT, marmottajr/habblaud). Runs locally on Node 22.12+ or Docker at http://localhost:4747 with zero runtime dependencies, reading ~/.claude* and ~/.codex* session/transcript files read-only over SSE to show live project rooms, subagents, running background shells, 5h/weekly quota usage, GitHub PR/CI events, Day Timelapse, My Day analytics, live terminal, optional permission/message plugins, and optional Habblaud World. Use when installing, running, configuring, troubleshooting, or extending Habblaud, setting up Claude Code mods or Codex hooks, configuring HTTPS phone remote access, or querying Habblaud local HTTP/SSE APIs.
+description: "Local pixel-art virtual office monitor (:4747, Node 22/Docker, zero runtime deps) watching ~/.claude* and ~/.codex* sessions read-only over SSE: live project rooms, subagents, quotas, PR/CI events, Day Timelapse, terminal, and hooks."
 ---
 
 # Habblaud: Virtual Pixel-Art Office for Claude Code & Codex Agents

@@ -1,14 +1,6 @@
 ---
 name: qa
-description: >
-  Comprehensive Quality Assurance skill for software development projects.
-  Use when the user asks for code review, testing strategy, bug detection,
-  test case generation, performance analysis, security review, deployment
-  readiness checks, Vue 3 / Nuxt 3 testing, Vitest, Vue Test Utils,
-  Playwright, race condition testing, WebSocket resilience, or any quality assurance task.
-  Triggered by keywords like "QA", "code review", "test", "bug", "security",
-  "performance", "quality", "review", "cek kualitas", "buatkan test", "cari bug",
-  "vue test", "vitest", "race condition", "websocket test".
+description: "Quality Assurance engineering for code review, testing strategy, bug detection, test cases, security/performance checks, Vitest, Vue Test Utils, Playwright, race condition testing, and WebSocket resilience before deployment."
 ---
 
 # QA Skill — Comprehensive Quality Assurance Engineer

@@ -68,6 +68,7 @@ Setiap temuan bug produksi, akar masalah, dan perbaikan teruji dicatat secara pe
 * **[knowledge/saas-agentic-office-blueprint.md](./knowledge/saas-agentic-office-blueprint.md)**: Master Blueprint SaaS *Agentic Office OS* (24 karakter manusia halus di 4 zona kantor 3D, arsitektur Swappable Skin Style 1 VRoid <-> Style 2 Semi-Realistis + Mixamo Rp 0, Mission Control OODA, Asset Forge, skema Supabase, & roadmap MVP).
 * **[knowledge/personal-learning-vault-template.md](./knowledge/personal-learning-vault-template.md)**: Format standar catatan belajar anti-lupa 4-Pilar yang disinkronkan dengan vault global pribadi `~/.gemini/config/learning-vault.md`.
 * **[knowledge/commercial-value-playbooks.md](./knowledge/commercial-value-playbooks.md)**: Playbook nilai jual lintas 5 arketipe proyek (Clip Content Reward CPM Campaign Payout, SaaS, E-Commerce/POS, Revenue Protection B2B, & Agency ROI).
+* **[knowledge/catalog/](./knowledge/catalog/)**: Katalog modular 86 skill terpecah dalam 7 klaster (`01-video-motion-audio.md` s.d `07-governance-mentor-commercial.md`) lengkap dengan Matriks Keputusan Zero-Overlap agar `AGENTS.md` tetap < 24 KB (0 byte terpotong).
 * **[04-case-bank/](../04-case-bank/)**: Long-term organizational memory (35 kasus produksi terverifikasi).
 
 ---

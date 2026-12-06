@@ -1,6 +1,6 @@
 ---
 name: motlab
-description: "Make and edit videos as code with the motlab engine, with no AI video or image generation: product and app ads, logo animations, explainers, tutorials, screen-recording and footage edits, social clips. The agent builds every scene from the user's references and opens the motlab viewer; the user leaves notes there and exports the video. Use whenever someone asks for a video, animation, motion ad, promo, explainer, reel or short, mentions motlab, or gives notes on one."
+description: "Make and edit code-rendered HTML canvas videos (renderAt(t)) with zero AI generation: product ads, logo animations, explainers, footage edits, and social clips with an interactive frame-by-frame feedback viewer and 4K WebCodecs export."
 ---
 
 # motlab

@@ -191,27 +191,40 @@ if (fs.existsSync(masterAgentsMd)) {
   console.log('✅ Synced master AGENTS.md to ~/.gemini/config/AGENTS.md');
 }
 
-// 5. Sync ALL rules, knowledge, workflows from root to internal .agents/ AND 05-spoke-template/
+// 5. Sync ALL rules, knowledge (including knowledge/catalog/), workflows from root to .agents/, 05-spoke-template/, & global catalog
+function syncMarkdownTree(srcDir, dstDir) {
+  if (!fs.existsSync(srcDir)) return;
+  fs.mkdirSync(dstDir, { recursive: true });
+  fs.readdirSync(srcDir, { withFileTypes: true }).forEach(entry => {
+    const srcPath = path.join(srcDir, entry.name);
+    const dstPath = path.join(dstDir, entry.name);
+    if (entry.isDirectory()) {
+      syncMarkdownTree(srcPath, dstPath);
+    } else if (entry.name.endsWith('.md')) {
+      fs.copyFileSync(srcPath, dstPath);
+    }
+  });
+}
+
 ['rules', 'knowledge', 'workflows'].forEach(folder => {
   const rootDir = path.join(repoRoot, folder);
   const agentDir = path.join(repoRoot, '.agents', folder);
   const spokeDir = path.join(repoRoot, '05-spoke-template', folder);
 
   if (fs.existsSync(rootDir)) {
-    fs.readdirSync(rootDir).forEach(file => {
-      if (file.endsWith('.md')) {
-        const srcFile = path.join(rootDir, file);
-        if (fs.existsSync(agentDir)) {
-          fs.copyFileSync(srcFile, path.join(agentDir, file));
-        }
-        if (fs.existsSync(spokeDir)) {
-          fs.copyFileSync(srcFile, path.join(spokeDir, file));
-        }
-      }
-    });
-    console.log('✅ Synced all ' + folder + '/*.md to .agents/' + folder + '/ and 05-spoke-template/' + folder + '/');
+    if (fs.existsSync(agentDir)) syncMarkdownTree(rootDir, agentDir);
+    if (fs.existsSync(spokeDir)) syncMarkdownTree(rootDir, spokeDir);
+    console.log('✅ Synced all ' + folder + '/**/*.md to .agents/' + folder + '/ and 05-spoke-template/' + folder + '/');
   }
 });
+
+// 5a. Sync modular skill catalogs to ~/.gemini/config/knowledge/catalog/ so global AGENTS.md links resolve everywhere
+const rootCatalogDir = path.join(repoRoot, 'knowledge', 'catalog');
+const globalCatalogDir = path.join(userHome, '.gemini', 'config', 'knowledge', 'catalog');
+if (fs.existsSync(rootCatalogDir)) {
+  syncMarkdownTree(rootCatalogDir, globalCatalogDir);
+  console.log('✅ Synced knowledge/catalog/*.md to ~/.gemini/config/knowledge/catalog/');
+}
 
 // 5b. Sync scripts from root scripts/ to internal .agents/scripts/ and 05-spoke-template/scripts/
 const rootScriptsDir = path.join(repoRoot, 'scripts');

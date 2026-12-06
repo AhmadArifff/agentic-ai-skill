@@ -1,6 +1,6 @@
 ﻿---
 name: agentic-ai
-description: Master Multi-Agent Orchestration & Governance System based on OODA Loop (Observe, Orient, Decide, Act). Use when executing complex software development workflows, coordinating multi-role agent pipelines, tracking session goals and subtasks, locking architectural constraints, enforcing separation of duty (Builders vs Reviewers), executing devil's advocate reviews, handling rework loops, and applying validated case-bank patterns.
+description: "Master Multi-Agent Orchestration and Governance System (OODA Loop): coordinate multi-role pipelines, track session goals/subtasks, lock constraints, enforce Builder vs Reviewer separation, run devil's advocate reviews, and handle rework loops."
 ---
 
 # Agentic AI - Multi-Agent Orchestration & Governance System

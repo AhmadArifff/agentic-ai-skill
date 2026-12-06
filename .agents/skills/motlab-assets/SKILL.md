@@ -1,6 +1,6 @@
 ---
 name: motlab-assets
-description: "Make reusable assets as code for motlab videos, without any AI image, video or 3D generator: icons, illustrations, vector logos, rigged 2D characters, 3D objects, transitions, textures and backgrounds, kept in one kit so every video looks the same. Outputs transparent PNG plus SVG, or GLB, FBX and OBJ with PBR textures. Use whenever someone asks for assets, an asset kit, a mascot, an icon set, a 3D model or textures, even if they never say motlab."
+description: "Create reusable code-rendered visual asset kits (no AI generators) for consistent videos: icons, illustrations, vector logos, rigged 2D characters, 3D PBR objects, transitions, and textures exported as PNG+SVG or GLB/FBX/OBJ."
 ---
 
 # motlab-assets

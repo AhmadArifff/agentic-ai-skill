@@ -1,6 +1,6 @@
 ---
 name: 3d-configurator-simulator
-description: "Comprehensive 3D WebGL Configurator & Biomechanical Prosthesis Simulator knowledge skill. Covers Three.js, Draco mesh compression (DRACOLoader), GLTF/GLB asset pipelines, interactive raycasting, material configurators (carbon fiber, titanium, medical silicone), kinematics & articulation rigging, exploded view animation, performance optimization, and clean HTML5 HUD overlays."
+description: "3D WebGL Configurator and Biomechanical Prosthesis Simulator engineering: Three.js, DRACOLoader mesh compression, GLTF/GLB pipelines, raycasting, PBR materials, kinematics rigging, exploded view, and clean HTML5 HUD overlays."
 tags: ["Three.js", "WebGL", "3D", "Simulator", "Configurator", "Prosthesis", "Interactive", "Draco", "HTML"]
 ---
 

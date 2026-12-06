@@ -1,17 +1,6 @@
 ---
 name: design-dna
-description: >-
-  Extract, define, and apply design DNA across three dimensions: design system
-  (tokens), design style (qualitative feel), and visual effects (Canvas, WebGL,
-  3D, particles, shaders, scroll effects, etc.). Use this skill when: (1) a user
-  wants to see the full 3-dimension design structure/schema, (2) a user provides
-  images, screenshots, or URLs of reference designs and wants them analyzed into
-  a structured JSON profile covering all three dimensions, (3) a user has a
-  Design DNA JSON and content and wants a design generated from it, or (4) any
-  combination of these phases. Triggers on "design DNA", "extract design style",
-  "analyze design", "design tokens from reference", "generate design from JSON",
-  "design system from screenshot", "design profile", "style guide JSON",
-  "visual effects analysis", "design with effects", "3d design analysis".
+description: "Extract, define, and apply 3-dimension Design DNA JSON profiles: design system tokens, qualitative style feel, and visual effects (Canvas, WebGL, 3D, shaders). Use when analyzing reference screenshots/URLs or generating designs from Design DNA JSON."
 ---
 
 # Design DNA

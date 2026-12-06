@@ -1,19 +1,6 @@
 ---
 name: frontend
-description: >
-  Comprehensive Frontend Engineering skill with UI/UX Pro Max Design Intelligence.
-  Use when the user asks about UI/UX implementation, component architecture,
-  design systems, color palettes, typography, responsive design, accessibility,
-  state management, performance, CSS/styling, Tailwind, animations, guard clauses,
-  result pattern, error boundaries, Next.js, Vue 3, Nuxt 3, Vite, Pinia, Shadcn Vue,
-  Vertical Slice architecture, Repository/Adapter patterns, Real-time WebSocket resilience,
-  or any frontend task. Contains 50+ styles, 97 color palettes, 57 font pairings,
-  99 UX guidelines, and 25 chart types.
-  Triggered by keywords like "frontend", "UI", "component", "design system",
-  "responsive", "accessibility", "a11y", "performance", "lazy loading",
-  "state management", "animation", "dark mode", "CSS", "styling",
-  "buat komponen", "bikin halaman", "desain UI", "mobile-first", "ui-ux-pro-max",
-  "guard clause", "result pattern", "vue", "vue3", "nuxt", "pinia", "vite", "vertical slice".
+description: "Frontend engineering and UI/UX Pro Max design system (Next.js, Vue 3, Nuxt 3, Vite, Pinia, Tailwind, WebSocket resilience, Vertical Slice, 50+ styles, 97 palettes, 99 UX rules). Use for UI components, pages, responsive design, a11y, or state management."
 ---
 
 # Frontend Skill — Comprehensive Frontend Engineer & UI/UX Pro Max

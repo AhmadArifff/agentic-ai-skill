@@ -1,6 +1,6 @@
 ---
 name: playwright
-description: Skill otomatisasi browser dan pengujian end-to-end (E2E) berbasis Playwright MCP. Digunakan untuk navigasi web, pengisian form, penangkapan screenshot, inspeksi accessibility snapshot (AXTree), pemantauan console error, audit network request, visual regression, dan verifikasi antarmuka web interaktif secara deterministik.
+description: "Browser automation and deterministic E2E testing via Playwright MCP: web navigation, form input, screenshots, accessibility tree (AXTree) inspection, console error monitoring, network audits, and visual regression checks."
 ---
 
 # Playwright Browser Automation & E2E Testing Skill

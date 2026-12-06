@@ -1,6 +1,6 @@
 ---
 name: react-bits
-description: "Comprehensive React Bits component library and GSAP animation skill. Enables agents to install, compose, and customize 100+ creative animated React components from reactbits.dev: text animations (SplitText, BlurText, ShinyText, DecryptedText), interactive backgrounds (Particles, Squares, Aurora, Hyperspeed), animations with GSAP (`npm install gsap`), cursor effects, and 3D card tilt."
+description: "100+ creative animated React and GSAP components from reactbits.dev (SplitText, BlurText, ShinyText, DecryptedText, Particles, Aurora, Hyperspeed, cursor effects, 3D card tilt) with installation and customization patterns."
 ---
 
 # React Bits & GSAP Animation Skill

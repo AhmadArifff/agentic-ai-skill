@@ -1,6 +1,6 @@
 ---
 name: shot-director
-description: Plan, write and review shots like a film director. Use whenever a video is being planned, prompted or critiqued, including AI video generation prompts (Sora, Veo, Kling, Runway, Seedance, Hailuo and similar), storyboards, shot lists, animatics, HyperFrames or Remotion compositions, camera notes on a cut, or any request for something "cinematic". Turns vague adjectives into executable camera instructions: 22 camera moves with example prompts, prompt templates, cheat sheets by feeling and by scene task, a failure checklist, and Nolan-style direction of time and space (scale, screen direction, converging timelines, rhythm).
+description: "Tool-agnostic film directing and camera language for AI video prompts (Sora, Veo, Kling, Runway), storyboards, HyperFrames, and Remotion: 22 camera moves, look-alike pairs, 6-layer shot specs, Nolan-style space/time pacing, and cut critiques."
 license: MIT
 ---
 

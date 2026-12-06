@@ -1,16 +1,6 @@
 ---
 name: pm
-description: >
-  Comprehensive Product Manager skill for software development projects.
-  Use when the user asks about PRD creation, product requirements, feature
-  breakdown, user stories, project architecture planning, development methodology
-  selection, sprint planning, roadmap creation, timeline estimation, stakeholder
-  management, Next.js, Vue 3, Nuxt 3, high-concurrency systems, real-time locking,
-  or any product management task. Triggered by keywords like "PRD",
-  "product requirements", "feature breakdown", "user stories", "roadmap",
-  "sprint planning", "agile", "scrum", "kanban", "milestone", "project planning",
-  "arsitektur project", "buat PRD", "fitur apa saja", "metodologi", "timeline",
-  "vue", "nuxt", "vite", "pinia", "concurrency", "real-time", "locking".
+description: "Product Management skill for PRD creation, feature breakdown, user stories, architecture planning, Agile/Scrum roadmaps, sprint estimation, and real-time high-concurrency locking specs across Next.js and Vue/Nuxt projects."
 ---
 
 # PM Skill — Comprehensive Product Manager

@@ -1,6 +1,6 @@
 ---
 name: untitled-ui
-description: "Enterprise-grade component architecture and design system based on Untitled UI for React and Next.js. Provides instructions and patterns for `npx untitledui@latest init untitled-ui --nextjs`, Tailwind CSS tokens, Figma-aligned design systems, accessible application layouts, data tables, metrics badges, navigation bars, and SaaS dashboard primitives."
+description: "Enterprise design system and component architecture based on Untitled UI for React/Next.js (npx untitledui@latest init): Figma-aligned Tailwind tokens, accessible app layouts, data tables, KPI metric badges, and SaaS dashboards."
 ---
 
 # Untitled UI React & Next.js Architecture Skill

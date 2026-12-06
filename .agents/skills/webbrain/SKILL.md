@@ -1,6 +1,6 @@
 ---
 name: webbrain
-description: "Delegate browser tasks to the user's real signed-in Chrome/Edge browser session (preserving cookies, SSO, and MFA) via the WebBrain browser extension and `@webbrain/mcp-server` (`webbrain_run`, `webbrain_extract`, `webbrain_status`, `webbrain_respond`, `webbrain_abort`, `webbrain_connection`). Also covers WebBrain extension workflows (`/ask`, `/act`, `/dev`, `/watch`, `/workflow`, `/teach`, `/schedule`, Vision mode, site adapters, and prompt-injection defense). Use when working with already-authenticated dashboards/SaaS portals, structured JSON Schema extraction from signed-in pages (`webbrain_extract`), or configuring the WebBrain MCP bridge. Not for headless CI/CD E2E testing (use `playwright` or `playwright-skill`)."
+description: "Delegate browser actions and JSON Schema extraction (webbrain_run, webbrain_extract) to the user's real signed-in Chrome/Edge session (cookies/SSO/MFA) via @webbrain/mcp-server. Use for authenticated portals; use playwright for headless E2E tests."
 ---
 
 # WebBrain (Authenticated Browser Delegation & MCP Bridge)

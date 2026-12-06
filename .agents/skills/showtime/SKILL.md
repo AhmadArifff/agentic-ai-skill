@@ -1,6 +1,6 @@
 ---
 name: showtime
-description: "100% local offline video studio with zero cloud AI APIs or uploads. Use when the user asks for `/showtime`, local offline voice-over/narration (Kokoro, Piper, Supertonic 30+ languages) or local licensed music/SFX mastering, developer videos (PR video `pr-video`, changelog `release-video`, agent session `recap`, Playwright failing test `repro`, repo/paper explainers), data stories from CSV/JSON/PDF, animated math proofs with Manim, audio-synced mechanical or instrument X-ray films (`showtime xray`), living isometric diagrams or interactive stop-and-ask HTML videos (`export html --interactive`), Claude Design HTML-to-MP4 (`adopt`), or automated visual + hearing pass video QA (`showtime qa`). Not for still-image edits or unrelated code."
+description: "100% local offline video studio (zero cloud APIs): local TTS/music/SFX, developer PR/release/recap/repro videos, CSV/PDF data stories, Manim math, audio-synced X-ray films, interactive HTML videos, and visual+audio QA (showtime qa)."
 compatibility: Any Agent Skills client with a shell, on macOS, Linux or Windows. Needs Python 3.8+ (or uv) and Node.js 20+; a one-time `showtime setup` downloads the local tools and models into ~/.showtime (or $SHOWTIME_HOME) and needs the network for that step.
 ---
 

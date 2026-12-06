@@ -1,11 +1,6 @@
 ---
 name: motion-design-skill
-description: >
-  Applies motion design principles to create emotionally-driven, technically sound animations and transitions.
-  Provides timing, easing, choreography, and Disney animation principles adapted for UI.
-  Use when creating animations, transitions, micro-interactions, loading states, page transitions,
-  scroll-triggered effects, or any motion work. Works with CSS, Framer Motion, GSAP, Lottie, Spring,
-  or any animation system.
+description: "Motion design principles for emotionally driven, technically sound UI animations and transitions: timing, easing, choreography, and Disney principles adapted for CSS, Framer Motion, GSAP, Lottie, and Spring."
 license: MIT
 metadata:
   author: LottieFiles

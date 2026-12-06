@@ -1,6 +1,6 @@
 ---
 name: ffmpeg-skill
-description: 'Edit video and audio with local FFmpeg: cut, join, reframe, speed, captions, overlays, silence removal, sync, loudness, HDR to SDR, platform exports and checks. Use whenever the user mentions a video or audio file (mp4, mov, wav, m4a), footage, captions, a reel or short, YouTube/TikTok delivery, LUFS or ffmpeg, even without saying "edit". Needs FFmpeg 6.1+ and Python 3.10+; stdlib only, no cloud.'
+description: "Local deterministic video/audio editing with 41 stdlib Python FFmpeg 6.1+ scripts (no cloud): cut, join, reframe 9:16, silence removal, karaoke captions, overlays, HDR-to-SDR, LUFS loudness, multicam, delivery templates, QA checks, and MCP."
 ---
 
 # ffmpeg-skill

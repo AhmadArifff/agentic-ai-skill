@@ -1,6 +1,6 @@
 ---
 name: herk-edit-kit
-description: "Post-production video editing suite for real camera / talking-head footage, Reels/YouTube Shorts (9:16), long-form visual storytelling, and BPM-locked motion showreels (built on FFmpeg + HyperFrames + GSAP). Covers silence/dead-air cutting (cut-silences), review-gated spoken mistake/stutter/retake removal (cut-mistakes), end-to-end footage editing (edit-video), short-form reels with caption/footage validators (short-form-edit), persistent-world storytelling (video-storytelling), and 120-130 BPM beat-grid showreels (motion-showreel). Use when editing real recorded footage, cutting silences or spoken mistakes from a transcript, turning raw video into Reels/Shorts, or building a BPM-locked sizzle showreel."
+description: "Post-production editing suite for real camera/talking-head footage, 9:16 Reels/Shorts, storytelling, and 120-130 BPM showreels (FFmpeg + HyperFrames + GSAP): cut-silences, review-gated cut-mistakes, edit-video, short-form-edit, and motion-showreel."
 ---
 
 # Herk Edit Kit (Footage Post-Production, Storytelling & BPM Showreel Suite)

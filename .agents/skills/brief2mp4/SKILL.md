@@ -1,6 +1,6 @@
 ---
 name: brief2mp4
-description: Turn a written brief into a finished, checked MP4 motion graphic. Use when asked to make an animation, motion graphic, a video in a named art form or look (claymation, paper cut-out, stop-motion, anime or cel-shaded, watercolour, ink wash, shadow puppet, risograph, pixel art, voxel, low-poly, isometric, whiteboard, VHS or glitch, neon, blueprint), 2D explainer, maths or algorithm animation, tutorial intro, animated story or skit with talking characters, YouTube Short or Reel, data story, kinetic typography, lyric video, title sequence, logo sting, 3D scene, 3D product shot, physics drop, exploded view, product turntable or short explainer clip as a video file. Also builds a complete explainer or documentary from one brief with a narrator (film mode: pictures with credits, maps, sound, captions). Builds with HyperFrames (HTML + GSAP), Three.js, an optional 3D pack (CAD, materials, physics), Blender or an optional edit pack (timeline cuts, multitrack mixing, compositing), finishes with ffmpeg, then checks the video against the brief and fixes what fails before handing it over.
+description: "Turn a written brief into a verified MP4 video across 82 art forms, 2D/3D explainers, narrated Film Mode documentaries, and Character Kit lip-sync using HyperFrames, Three.js, Blender, and FFmpeg with automated brief compliance checks."
 ---
 
 # brief2mp4

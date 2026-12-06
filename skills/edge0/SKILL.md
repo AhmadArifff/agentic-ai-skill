@@ -1,17 +1,6 @@
 ---
 name: edge0
-description: >-
-  Open-source streaming Mixture-of-Experts (MoE) LLM inference framework
-  (Edge0-AI/Edge0 v0.3.2, Apache-2.0 code + MIT edge0-strata) running large
-  sparse and latent MoE models (Edge0-145B, Edge0-120B, Edge0-35B) via SSD
-  expert offload, Recover-LoRA, and prerouter prediction behind a unified CLI
-  (edge0-infer) and OpenAI/Anthropic-compatible local HTTP server
-  (http://127.0.0.1:8000/v1). Includes a zero-dependency Python helper CLI
-  (scripts/edge0_client_check.py) to probe local/remote Edge0 servers, validate
-  model.json/Strata configs, and plan VRAM/RAM residency budgets. Use when
-  deploying, configuring, tuning, or integrating Edge0 local/LAN LLM servers,
-  SSD expert offloading (--mmap-experts, --resident-budget-gib), dual-GPU
-  expert tiers (--peer-device), or OpenAI/Anthropic SDK clients against Edge0.
+description: "Local streaming MoE LLM inference framework (Edge0-AI/Edge0 v0.3.2, Apache-2.0 + MIT strata) running 35B-145B models via SSD expert offload (edge0-infer), OpenAI/Anthropic local server (:8000/v1), dual-GPU tiers, and edge0_client_check.py."
 ---
 
 # Edge0: Streaming MoE LLM Inference Framework

@@ -1,6 +1,6 @@
 ---
 name: graphify
-description: "Use for any question about a codebase, its architecture, file relationships, or project content — especially when graphify-out/ exists, where the question should be treated as a graphify query first. Turns any input (code, docs, papers, images, videos) into a persistent knowledge graph with god nodes, community detection, and query/path/explain tools."
+description: "Build and query persistent knowledge graphs (graphify-out/) from code, docs, papers, images, and videos with god nodes, community detection, and path/explain tools. Use first for codebase architecture and file relationship questions."
 ---
 
 # /graphify

@@ -1,6 +1,6 @@
 ---
 name: ohmygame-studio
-description: Use OhMyGame's game studio tools from this agent - generate images, video, 3D models, animation, speech, sound effects and music with the person's configured providers, keep the project's Design and Asset Canvas valid, and playtest the game in a real window. Use when working in an OhMyGame project folder, or when the person asks for game art, 3D assets, audio or a playtest through OhMyGame.
+description: "OhMyGame AI Game Studio MCP workflow: generate 2D/3D/rig/audio game assets via user providers, validate Design and Asset Canvas (canvas_check), build multiplayer/story web games, and run automated playtests (game_use)."
 ---
 
 # OhMyGame Studio

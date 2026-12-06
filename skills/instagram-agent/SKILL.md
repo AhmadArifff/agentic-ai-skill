@@ -1,21 +1,6 @@
 ---
 name: instagram-agent
-description: >-
-  Complete 13-module Instagram content, growth, and engagement operating kit
-  (Jakeschincariol/instagram-agent-skill, MIT, zero API keys, write-only).
-  Covers Reel scripting with 26 hook formulas and timed beat sheets (ig-reel),
-  niche outlier swipe-file ranking (ig-viral), feed-preview caption linting
-  with the 125-char "... more" box and 5-hashtag cap (ig-caption), 1080x1350
-  carousels (ig-carousel), DM-driving Stories (ig-story), 100-point 12-part
-  profile scoring (ig-profile), weekly content planning (ig-plan), AI slop and
-  invisible-watermark removal plus 5-check human scoring (ig-human), outbound
-  commenting (ig-comment), comment triage and replies (ig-reply), DM outreach
-  and follow-ups (ig-dm), long-form repurposing (ig-repurpose), and Instagram
-  insights post-mortems (ig-audit). Includes 6 zero-dependency Python stdlib
-  tools and 3 JSON datasets. Use whenever the user asks to write Instagram
-  Reels, hooks, captions, carousels, Stories, bios, comments, replies, DMs,
-  weekly IG calendars, repurpose long content for Instagram, audit IG insights,
-  or strip AI slop and em dashes from social copy.
+description: "13-module write-only Instagram content, growth, and engagement kit (MIT, 0 API keys, 6 stdlib CLI tools): Reel 26-hook scripts, swipe-file viral research, 125-char caption linter, carousels, Stories, 100-pt profile audit, DMs, humanizer, and IG insights."
 ---
 
 # Instagram Agent (`instagram-agent`)

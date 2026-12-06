@@ -1,6 +1,6 @@
 ---
 name: diorama
-description: "Full long-form guide for detailed rotatable Three.js dioramas. Narrative scenes are scene-first with no educational UI unless requested. Classic pixel, stroked-toon and pixel+stroke are rendering choices, not educational modes. Explanatory commissions use the separate educational contract. Includes composition, cast, animation, craft, sourcing and construction."
+description: "Full guide and code kit for rotatable Three.js miniature dioramas (pixel, stroked-toon, pixel-stroke) with narrative vs educational modes, licensed asset sourcing (SOURCES.md/CREDITS.md), deterministic f(t) animation, and Playwright QA."
 version: 5.7.0
 author: Nehal Kanak (sloemo)
 license: MIT

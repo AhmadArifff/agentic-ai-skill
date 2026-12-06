@@ -150,6 +150,69 @@ const checks = [
       }
       return `All 5 core governance docs match live count (${n} skills) with 0 drift`;
     }
+  },
+  {
+    name: 'Modular Context & Frontmatter',
+    validate: () => {
+      const agentsBytes = fs.statSync(path.join(__dirname, 'AGENTS.md')).size;
+      if (agentsBytes >= 24000) {
+        throw new Error(`AGENTS.md is ${agentsBytes} bytes (>= 24,000 byte Antigravity cap). Keep details in knowledge/catalog/*.md`);
+      }
+
+      const catalogDir = path.join(__dirname, 'knowledge', 'catalog');
+      if (!fs.existsSync(catalogDir)) {
+        throw new Error('Missing knowledge/catalog/ modular cluster directory');
+      }
+      const catalogFiles = fs.readdirSync(catalogDir).filter(f => f.endsWith('.md')).sort();
+      if (catalogFiles.length < 7) {
+        throw new Error(`Expected at least 7 cluster catalogs in knowledge/catalog/, found ${catalogFiles.length}`);
+      }
+      const combinedCatalog = catalogFiles
+        .map(f => fs.readFileSync(path.join(catalogDir, f), 'utf-8'))
+        .join('\n');
+
+      const allSkills = listSkillDirs(path.join(__dirname, 'skills'));
+      const uncataloged = allSkills.filter(s => !combinedCatalog.includes(`\`${s}\``));
+      if (uncataloged.length) {
+        throw new Error(`Skills missing from knowledge/catalog/*.md: ${uncataloged.join(', ')}`);
+      }
+
+      const oversized = [];
+      let totalDescChars = 0;
+      for (const s of allSkills) {
+        if (s === '_jutsu') continue;
+        const raw = fs.readFileSync(path.join(__dirname, 'skills', s, 'SKILL.md'), 'utf-8').replace(/^\uFEFF/, '');
+        const fmMatch = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+        if (!fmMatch) continue;
+        const lines = fmMatch[1].split(/\r?\n/);
+        const descLines = [];
+        let inDesc = false;
+        for (const ln of lines) {
+          if (/^description\s*:/.test(ln)) {
+            inDesc = true;
+            const val = ln.slice(ln.indexOf(':') + 1).trim();
+            if (!['>', '>-', '|', '|-', ''].includes(val)) {
+              descLines.push(val.replace(/^["']|["']$/g, '').trim());
+            }
+          } else if (inDesc) {
+            if (/^[a-zA-Z0-9_-]+\s*:/.test(ln)) {
+              inDesc = false;
+            } else {
+              descLines.push(ln.trim());
+            }
+          }
+        }
+        const desc = descLines.filter(Boolean).join(' ');
+        totalDescChars += desc.length;
+        if (desc.length === 0 || desc.length > 320) {
+          oversized.push(`${s}(${desc.length})`);
+        }
+      }
+      if (oversized.length) {
+        throw new Error(`SKILL.md frontmatter description out of bounds (1..320 chars): ${oversized.join(', ')}`);
+      }
+      return `AGENTS.md ${agentsBytes}B (<24KB, 0 truncation), ${catalogFiles.length} cluster catalogs (100% coverage), 85 frontmatters <=320ch (${totalDescChars}ch total)`;
+    }
   }
 ];
 

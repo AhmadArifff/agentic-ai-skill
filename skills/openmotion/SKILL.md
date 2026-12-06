@@ -1,6 +1,6 @@
 ---
 name: openmotion
-description: "Open-source Claude Motion & CapCut alternative: Visual Timeline Studio Editor + Motion.md brand-film recreation + 300+ online/local templates + BYOK Multimodal Model Gateway (fal.ai, Atlas Cloud, Codex Image, Suno v4, Seedance, Eleven v4) + HyperFrames ZIP import via MCP (`openmotion_*`). Use when the user asks for OpenMotion, wants to reverse-engineer a brand film into Motion.md and compare side-by-side in Studio, adapt an OpenMotion template, package a reusable Motion Package v0.2, or connect OpenMotion Studio and MCP."
+description: "Open-source Visual Timeline Studio Editor and MCP (openmotion_*) for Motion.md brand-film recreation, 300+ templates, Motion Package v0.2, BYOK Multimodal Gateway (fal.ai, Suno, Seedance, Eleven v4), and HyperFrames ZIP import."
 ---
 
 # OpenMotion

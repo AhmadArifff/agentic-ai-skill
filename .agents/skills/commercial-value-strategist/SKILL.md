@@ -1,6 +1,6 @@
 ---
 name: commercial-value-strategist
-description: Commercial Core-Value, Money-Path & Monetization Strategist across all project archetypes (Clip Content Reward & CPM campaign payout optimization, SaaS pricing & unit economics, E-Commerce/POS conversion & AOV, B2B operational revenue protection & white-label packaging, and agency client ROI). Pairs with always-on rules/03-commercial-value-lens.md and business-sales-manager with zero overlap against local project rules. Includes zero-dependency Python CLI scripts/value_calc.py for deterministic CPM payout targets, SaaS margin/break-even modeling, and objective feature ROI scoring. Use when planning, reviewing, evaluating, or designing monetizable core value for any feature, menu, video campaign app, SaaS tier, or operational system.
+description: "Commercial Core-Value, Money-Path, and monetization strategist across 5 archetypes (Clip Content Reward CPM payout, SaaS margin, E-Commerce/POS AOV, B2B revenue protection, Agency ROI) with deterministic CLI calculator scripts/value_calc.py."
 ---
 
 # Commercial Value Strategist (Skill #86)

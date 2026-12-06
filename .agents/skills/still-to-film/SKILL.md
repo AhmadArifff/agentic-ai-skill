@@ -1,6 +1,6 @@
 ---
 name: still-to-film
-description: Turn still images (AI-generated or photos) into a cinematic film with real camera moves instead of a slideshow. Use when someone wants to animate stills, make a trailer or short from images, add depth/parallax to a picture, make a "2.5D" or "Ken Burns but better" shot, cut stills to music, or finish/grade a film made from stills. Pipeline: plates (4x upscale + depth maps) -> beat-grid animatic -> WebGL depth-parallax shots in HyperFrames with motion inside the frame (sprites, water, energy pulses) -> optional Blender CG inserts -> per-shot grade and film finish -> flash/loudness QA. Pairs with the shot-director skill for planning and camera language.
+description: "Turn still images or photos into cinematic 2.5D depth-parallax films with real camera moves (4x upscale + depth maps, WebGL2 depthshot.js in HyperFrames, in-frame motion, optional Blender CG, grade/flash/loudness QA). Pairs with shot-director."
 license: MIT
 ---
 

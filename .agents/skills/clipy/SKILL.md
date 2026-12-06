@@ -1,15 +1,6 @@
 ---
 name: clipy
-description: >-
-  Open-source AI-native screen recorder and video-to-agent-context workflow
-  (clipy-recorder/clipy, Apache-2.0, @clipy/cli + AREC v1.4 Markdown format).
-  Lets AI agents watch YouTube URLs, Loom share links, or local video files
-  (clipy context import), record the user's screen/mic or headless web pages
-  (clipy record --local, clipy session start/stop), and inspect recording.arec
-  bundles (timestamped transcripts, clicks, key moments, and FFmpeg frames)
-  with the zero-dependency Python helper scripts/arec_inspect.py. Use whenever
-  the user shares a YouTube/Loom link, a video file, or a .arec file, or asks
-  to watch, summarize, debug from, or record their screen to show an issue.
+description: "Open-source AI-native screen recorder and video-to-Markdown AREC v1.4 context workflow (@clipy/cli + scripts/arec_inspect.py). Use to watch YouTube/Loom/local videos, record screens/headless pages, or inspect timestamped transcripts and frames."
 ---
 
 # Clipy: AI-Native Screen Recorder & Video Context (`AREC v1.4`)

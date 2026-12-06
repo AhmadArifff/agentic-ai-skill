@@ -1,6 +1,6 @@
 ---
 name: posewear
-description: Visual reference gallery, outfit try-on workbench, and MCP server (v1.3.2, atuizz/posewear, MIT code) covering 12 curated reference libraries (poses, paired depth-poses, outfits, anime outfits, historical dress, portraits, expressions, hairstyles, scenes, lighting, props, furniture) with bilingual EN/ZH prompts, exact angle/variant selection, and local ComfyUI or stable-diffusion.cpp integration. Use when picking, combining, or handing off visual references (posewear_list_collections, posewear_search_references, posewear_get_reference, posewear_compose_brief) to assemble structured image-generation briefs with exact reference image URLs.
+description: "Visual reference gallery (12 curated libraries: poses, depth-poses, outfits, portraits, lighting, props) and MCP server (posewear_*) with ComfyUI/sd-cpp workbench to build structured image-generation briefs with exact reference URLs."
 ---
 
 # PoseWear (衣姿): Visual Reference Gallery & MCP Prompt Composer

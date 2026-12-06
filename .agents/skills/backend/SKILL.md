@@ -1,17 +1,6 @@
 ---
 name: backend
-description: >
-  Comprehensive Backend Engineering skill for software development projects.
-  Use when the user asks about API design, database schema, authentication,
-  authorization, backend architecture, error handling, logging, deployment,
-  Docker, CI/CD, server-side logic, guard clauses, result pattern, Express,
-  Prisma, Supabase, Redis atomic locking, high concurrency, Better Auth,
-  integration with Next.js or Vue/Nuxt clients, or any backend task.
-  Triggered by keywords like "backend", "API", "endpoint", "database", "schema",
-  "migration", "authentication", "JWT", "OAuth", "architecture", "clean architecture",
-  "design pattern", "deployment", "Docker", "CI/CD", "server", "buat API",
-  "desain database", "login flow", "struktur project", "guard clause", "result pattern",
-  "redis lock", "atomic lock", "concurrency", "websocket".
+description: "Backend engineering for APIs, database schemas, auth (JWT, OAuth, Better Auth), clean architecture, guard clauses, result pattern, Redis atomic locking, high concurrency, WebSockets, Docker, and CI/CD across Laravel, Express, Prisma, and Supabase."
 ---
 
 # Backend Skill — Comprehensive Backend Engineer

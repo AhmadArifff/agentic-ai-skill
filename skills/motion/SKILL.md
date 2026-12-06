@@ -1,6 +1,6 @@
 ---
 name: motion
-description: Comprehensive UI animation skill using Motion (formerly Framer Motion) for React, Vanilla JavaScript, and Vue. Enables agents to build 120fps GPU-accelerated micro-animations, gestures, spring physics, layout transitions, exit effects, and scroll-driven interactions with full accessibility (prefers-reduced-motion) compliance.
+description: "120fps GPU-accelerated UI animation with Motion (formerly Framer Motion) for React, Vanilla JS, and Vue: micro-animations, gestures, spring physics, layoutId transitions, exits, scroll-driven effects, and prefers-reduced-motion a11y."
 ---
 
 # Motion (Framer Motion v12+) Animation Skill

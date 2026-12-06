@@ -1,6 +1,6 @@
 ---
 name: goal-tracker
-description: Peran Goal Tracker & Session State Manager untuk agentic AI multi-role. Bertugas melacak tujuan utama, memecah dan memantau status sub-tugas, mengunci keputusan/constraint yang sudah disepakati, dan menyediakan state terstruktur (JSON/YAML) yang dipakai oleh semua agent lain (Router, Decomposer, Builder, Reviewer, Critic, Synthesis) sepanjang sesi. Gunakan skill ini setiap kali sesi melibatkan lebih dari satu langkah/agent, ada perubahan konteks, debugging berkelanjutan, atau saat perlu memastikan agent tidak "lupa" tujuan awal maupun mengubah keputusan yang sudah dikunci tanpa konfirmasi.
+description: "Goal Tracker and Session State Manager for multi-role agentic workflows: track primary_goal, subtask status, and locked established_constraints in JSON/YAML across long sessions and debugging to prevent context drift."
 ---
 
 # Goal Tracker & Session State Skill

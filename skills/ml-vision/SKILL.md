@@ -1,6 +1,6 @@
 ---
 name: ml-vision
-description: "Comprehensive Machine Learning, Deep Learning, and Computer Vision engineering skill. Enables agents to perform clustering (K-Means, DBSCAN), classification (XGBoost, LightGBM, Random Forest), deep neural network training (PyTorch, CNN, ViT, YOLO object detection, segmentation), model optimization (ONNX export, INT8/FP16 quantization, latency benchmarking), and production integration into Web Apps (FastAPI async microservices, ONNX Runtime WebGPU in-browser) and Mobile Apps (TFLite, CoreML)."
+description: "Machine Learning, Deep Learning, and Computer Vision engineering: clustering (K-Means/DBSCAN), XGBoost/LightGBM, PyTorch/CNN/ViT/YOLO, ONNX INT8/FP16 quantization, FastAPI async serving, in-browser ONNX WebGPU, and TFLite/CoreML."
 ---
 
 # Machine Learning, Deep Learning & Computer Vision Engineering Skill

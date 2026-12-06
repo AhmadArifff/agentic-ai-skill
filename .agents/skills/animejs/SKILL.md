@@ -1,6 +1,6 @@
 ---
 name: animejs
-description: "Lightweight and powerful JavaScript animation engine skill for Anime.js (v3 & v4). Enables agents to build complex timeline-driven animations, SVG path morphing, SVG line drawing, staggering effects, DOM attribute manipulation, CSS transforms, and canvas physics with minimal CPU overhead via `npm install animejs`."
+description: "Lightweight JavaScript animation engine (Anime.js v3 and v4, npm install animejs) for timeline choreography, SVG path morphing, SVG line drawing, staggering, DOM attributes, CSS transforms, and canvas physics."
 ---
 
 # Anime.js Animation Engine Skill

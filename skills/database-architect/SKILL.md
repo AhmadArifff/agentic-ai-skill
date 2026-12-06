@@ -1,20 +1,6 @@
 ---
 name: database-architect
-description: >-
-  Modern multi-database architecture, high-accuracy schema design, and fast
-  relational GET query optimization across PostgreSQL 17/18 (Supabase), MySQL
-  8.4 LTS / MariaDB, SQLite WAL, and other SQL/NoSQL engines, plus ORM loading
-  patterns (Laravel Eloquent, Prisma, Drizzle, SQLAlchemy). Enforces a
-  Measure-First (`EXPLAIN ANALYZE`) and Mandatory Internet Research-First
-  protocol to verify current engine/framework documentation before proposing
-  version-specific features. Covers N+1 elimination, Anti-Cartesian JOINs,
-  LATERAL JOIN, Keyset pagination, Covering/Partial/Functional indexes, UUIDv7,
-  Views, Materialized Views, Stored Procedures, Triggers, Window Functions,
-  RLS optimization, ACID accuracy, locking, and includes a zero-dependency
-  static SQL/schema auditor (`scripts/sql_audit.py`). Use whenever designing
-  schemas, optimizing slow relational queries or multi-table GET endpoints,
-  creating Views/Materialized Views/Stored Procedures/Indexes, auditing SQL
-  migrations, or choosing native database features.
+description: "Multi-database schema design and relational GET query optimization (PostgreSQL 17/18, MySQL 8.4/MariaDB, SQLite WAL, Eloquent/Prisma/Drizzle): anti-N+1, keyset pagination, indexes, Views/SPs, ACID, EXPLAIN ANALYZE, Internet-First, and sql_audit.py."
 ---
 
 # Database Architect (`database-architect`)

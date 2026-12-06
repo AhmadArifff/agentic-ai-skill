@@ -1,6 +1,6 @@
 ---
 name: magic-ui
-description: UI library skill for Design Engineers featuring 50+ animated, interactive components built with React, Tailwind CSS, and Motion. Use for crafting premium landing pages, interactive SaaS dashboards, portfolio showcases, bento grids, background effects, text animations, and stunning micro-interactions with first-class visual excellence.
+description: "50+ animated React, Tailwind CSS, and Motion UI components from Magic UI for landing pages, SaaS dashboards, portfolios, bento grids, marquees, border beams, background effects, and text micro-interactions."
 ---
 
 # Magic UI Skill: UI Library for Design Engineers

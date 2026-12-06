@@ -1,19 +1,6 @@
 ---
 name: rea-video
-description: >-
-  Forensic shot-by-shot video reverse-engineering and remake planning
-  (JuneYaooo/rea-video, Apache-2.0). Determines for every shot whether it was
-  filmed live (with 12 lighting setups and gear lists), AI-generated (with
-  evidence and reverse-engineered prompts), avatar/lip-sync, 3D/animation,
-  code/template-rendered (Remotion/HyperFrames), screen recording, or mixed
-  media; extracts captions (SRT/ASS), styled overlays, stickers, separated
-  voice/music/SFX stems, editing rhythm, real assets needed, and frame-by-frame
-  magic trick / twist / climax reveals. Writes human report.html/PDF and the
-  open layered VIDEO.md package for token-efficient agent reading, plus
-  model-specific remake plans. Use whenever the user shares a reference video
-  and asks how it was made, whether it is AI vs real footage, what assets/gear
-  it used, how a magic trick or edit works, or how to reverse-engineer and
-  remake it.
+description: "Forensic shot-by-shot video reverse-engineering and remake planning (Apache-2.0): classify live/AI/3D/code/mixed shots, extract captions/stems/lighting/gear/moments, output report.html and layered VIDEO.md packages with videomd_helper.py."
 ---
 
 # rea-video: Video Production Forensics & `VIDEO.md` Breakdown (`rea-video`)

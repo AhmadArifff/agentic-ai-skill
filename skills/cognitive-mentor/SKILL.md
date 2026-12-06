@@ -1,18 +1,6 @@
 ---
 name: cognitive-mentor
-description: >-
-  Personal cognitive growth, 4-Pillar Reasoning (Apa Masalah, Kenapa, Bagaimana,
-  Solusi + Memory Anchor), anti-forgetfulness Personal Learning Vault
-  (~/.gemini/config/learning-vault.md), live Internet-First awareness, and
-  Antigravity vs Claude parity guidance across software architecture, DevOps
-  (VPS setup, Docker, Cloudflare, Microservices vs Monolith), Tailwind/Magic UI/
-  web animation repos, Science & Engineering, Crypto & Forex risk-first literacy,
-  and Creator Platforms (YouTube, X, Instagram, TikTok). Pairs with always-on
-  rules/02-cognitive-mentor.md with zero overlap against project technical rules.
-  Use whenever explaining complex concepts, answering off-project curiosity
-  questions, planning VPS/Docker/Cloudflare/microservice setups, evaluating
-  whether a Claude-built web/animation repo can be replicated in Antigravity, or
-  saving/reviewing personal learning notes via scripts/learning_vault.py.
+description: "Personal cognitive mentor with 4-Pillar Reasoning, Memory Anchor, Global Learning Vault (learning_vault.py), Internet-First freshness, and honest Antigravity vs Claude parity across DevOps (VPS/Docker/Cloudflare), Science, risk-first Crypto/Forex, and Creator platforms."
 ---
 
 # Cognitive Mentor & Cross-Domain Learning (`cognitive-mentor`)

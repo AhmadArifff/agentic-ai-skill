@@ -1,6 +1,6 @@
 ---
 name: 21st-dev
-description: "Premier open-source component registry for Design Engineers from 21st.dev. Features curated, ready-to-use crafted React, Tailwind CSS, and Framer Motion components: interactive hero sections, magnetic buttons, spotlight cards, dock navigation, text effects, and shadcn-compatible CLI registry installation (`npx shadcn add ...`)."
+description: "Curated open-source Design Engineer component registry from 21st.dev (React, Tailwind, Framer Motion) installed via shadcn CLI: interactive hero sections, magnetic buttons, spotlight cards, dock navigation, and text effects."
 ---
 
 # 21st.dev — The Component Registry for Design Engineers

@@ -1,17 +1,6 @@
 ---
 name: audio8-tts
-description: >-
-  Compact zero-shot voice-cloning text-to-speech models and runtimes from
-  Edge0-AI (Edge0-AI/Audio8_TTS: 0.6B Realistic Air in 23 languages including
-  Indonesian and Malay under Apache-2.0, 0.6B Preview ONNX INT4 under
-  Apache-2.0, and 0.1B Falcon-H1 hybrid CPU ONNX INT8 under Audio8 Community
-  License v1.0). Covers PyTorch/CUDA CLI and batch JSONL inference, SGLang Omni
-  OpenAI-compatible /v1/audio/speech serving (:8010), native C++ llama.cpp GGUF
-  runtime (:8080, 3.76 GB F32 bundle), and Windows/Linux 0.1B CPU ONNX INT8
-  serving (:8024). Includes zero-dependency Python CLI scripts/audio8_helper.py
-  (150-char script chunking to JSONL, reference WAV validation, runtime and
-  license selector, HTTP server probe). Use for voice cloning, Indonesian or
-  multilingual local TTS narration, or OpenAI-compatible speech APIs.
+description: "Compact zero-shot voice-cloning TTS from Edge0-AI (0.6B Realistic Air 23 languages incl. Indonesian/Malay Apache-2.0 via CUDA/SGLang/llama.cpp GGUF, and 0.1B CPU ONNX INT8) with audio8_helper.py for chunking, WAV checks, and server probing."
 ---
 
 # Audio8 TTS: Compact Zero-Shot Voice-Cloning Speech Synthesis

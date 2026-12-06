@@ -27,11 +27,12 @@ Prosedur wajib setiap kali pengguna meminta menambahkan skill atau tools baru da
 ## Tahap 2: Perakitan Skill & Pendaftaran 5 Titik Tata Kelola
 
 1. **Bangun `skills/<nama>/SKILL.md` (atau `AGENTIC_ROUTING.md` jika `SKILL.md` upstream dibiarkan utuh)**:
-   - Sertakan frontmatter YAML (`name`, `description` kaya kata kunci untuk trigger akurat).
+   - Sertakan frontmatter YAML (`name`, `description` **standar Zero-Loss Trigger-Only: 180-280 karakter, maksimal 320 karakter**). Frontmatter cukup memuat `[Apa Fungsinya] + [Keunggulan Utama] + [Use when ...]`; **taruh 100% instruksi rinci, checklist, & contoh di isi body `SKILL.md` dan folder `references/`** agar konteks hemat tanpa mengurangi kecerdasan agen.
    - Wajib menyertakan tabel **Zero-Overlap Routing** yang menjelaskan batas tegas terhadap skill serumpun.
    - Wajib lolos Anti-Slop Rule R-02: **0 em dash** pada seluruh prosa yang kita tulis/edit.
-2. **Daftarkan Skill Baru pada 5 Titik Hub**:
-   - `AGENTS.md`: tambahkan 1 baris deskripsi ringkas pada kategori yang sesuai di Bagian 4.
+2. **Daftarkan Skill Baru pada 6 Titik Hub**:
+   - `knowledge/catalog/<klaster>.md`: tambahkan rincian lengkap skill baru pada 1 dari 7 klaster (`01-video-motion-audio.md` s.d `07-governance-mentor-commercial.md`) + perbarui Matriks Keputusan jika relevan.
+   - `AGENTS.md`: tambahkan nama skill di baris klaster terkait pada tabel Bagian 4 (jaga `AGENTS.md` selalu **< 20 KB**, di bawah cap 24 KB Antigravity agar 0 byte terpotong).
    - `.agents/README.md`: tambahkan 1 baris tautan di Bagian 5 (*On-Demand Skills*).
    - `01-roles/<tier>/<role>.md`: tautkan skill pada peran spesialis paling relevan (`frontend-engineer`, `multimedia-video-engineer`, `ui-ux-designer`, `ai-engineer`, `backend-engineer`, dll).
    - `scripts/scaffold-spoke.js`: masukkan nama skill ke array `adoptedSkills` pada preset proyek yang relevan di `PRESETS` (atau tambahkan preset baru jika membuka domain baru) agar otomatis ikut teradopsi saat `npm run spoke:scaffold`.
@@ -56,7 +57,8 @@ Prosedur wajib setiap kali pengguna meminta menambahkan skill atau tools baru da
    `test-system.js` otomatis memeriksa:
    - Parity 100% antara `skills/` dan `.agents/skills/` (+ keberadaan `SKILL.md`),
    - 100% nama skill di `scripts/scaffold-spoke.js` (`adoptedSkills`) valid di `skills/`,
-   - 0 drift angka skill di seluruh dokumen tata kelola utama.
+   - 0 drift angka skill di seluruh dokumen tata kelola utama,
+   - `AGENTS.md < 24.000` byte (0 truncation), 100% skill tercatat di `knowledge/catalog/*.md`, dan seluruh frontmatter `description <= 320` karakter.
 3. **Smoke Test Nyata Sesuai Jenis Skill**:
    - Skrip JS/Python: `node --check` dan `python -m py_compile` (bersihkan `__pycache__`).
    - MCP Server: uji JSON-RPC stdio `initialize` + `tools/list`.

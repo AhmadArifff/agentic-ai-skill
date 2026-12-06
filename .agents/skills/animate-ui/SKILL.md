@@ -1,6 +1,6 @@
 ---
 name: animate-ui
-description: "Interactive and beautifully animated UI component library skill based on Animate UI and shadcn/ui. Provides setup and implementation patterns for `npx shadcn@latest init` from animate-ui.com: animated buttons, glowing borders, dynamic modal dialogs, tab transitions, sliding panels, tooltip springs, and micro-interactions built with Motion and Tailwind CSS."
+description: "Animated React UI component library built on Animate UI, shadcn/ui, Motion, and Tailwind CSS (npx shadcn@latest init): animated buttons, glowing borders, dynamic dialogs, layoutId sliding tabs, panels, and tooltip springs."
 ---
 
 # Animate UI Component Architecture Skill

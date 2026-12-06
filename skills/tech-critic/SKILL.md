@@ -1,6 +1,6 @@
 ---
 name: tech-critic
-description: Peran Tech Critic / Devil's Advocate independen untuk agentic AI multi-role. Bertugas menantang asumsi, mencari logical fallacy, mendeteksi bias, dan memeriksa potensi halusinasi pada draf jawaban maupun kode — sebagai lapisan review terakhir sebelum Policy Gate, terpisah dari QA/Security/Product yang fokus domain masing-masing. Gunakan skill ini setiap kali ada draf solusi (kode, arsitektur, keputusan teknis, atau klaim faktual) yang akan difinalisasi, terutama untuk keputusan berisiko tinggi (migrasi database, keamanan, arsitektur besar) — bukan hanya saat diminta eksplisit "kritik ini".
+description: "Independent Tech Critic / Devil's Advocate reviewer (Charlie Munger inversion): challenge assumptions, detect logical fallacies, bias, and factual/code hallucinations before finalization on high-risk architecture, DB, security, or code decisions."
 ---
 
 # Tech Critic / Devil's Advocate Skill
