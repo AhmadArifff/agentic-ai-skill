@@ -167,23 +167,46 @@ const checks = [
       if (catalogFiles.length < 7) {
         throw new Error(`Expected at least 7 cluster catalogs in knowledge/catalog/, found ${catalogFiles.length}`);
       }
-      const combinedCatalog = catalogFiles
-        .map(f => fs.readFileSync(path.join(catalogDir, f), 'utf-8'))
-        .join('\n');
+      const catalogContents = catalogFiles.map(f => ({
+        file: f,
+        text: fs.readFileSync(path.join(catalogDir, f), 'utf-8')
+      }));
+      const combinedCatalog = catalogContents.map(c => c.text).join('\n');
 
       const allSkills = listSkillDirs(path.join(__dirname, 'skills'));
+      const skillSet = new Set(allSkills);
       const uncataloged = allSkills.filter(s => !combinedCatalog.includes(`\`${s}\``));
       if (uncataloged.length) {
         throw new Error(`Skills missing from knowledge/catalog/*.md: ${uncataloged.join(', ')}`);
       }
 
+      // Compute per-cluster density for Auto-Threshold Scaling Alarm (> 30 skills/cluster)
+      const scalingWarnings = [];
+      let maxClusterCount = 0;
+      let maxClusterFile = '';
+      for (const c of catalogContents) {
+        const listed = new Set();
+        for (const m of c.text.matchAll(/^- `([a-z0-9_-]+)`:/gm)) {
+          if (skillSet.has(m[1])) listed.add(m[1]);
+        }
+        if (listed.size > maxClusterCount) {
+          maxClusterCount = listed.size;
+          maxClusterFile = c.file;
+        }
+        if (listed.size > 30) {
+          scalingWarnings.push(`Cluster ${c.file} has ${listed.size} skills (>30). Split into sub-clusters (e.g. 01a/01b) per workflows/add-new-skill.md.`);
+        }
+      }
+
       const oversized = [];
       let totalDescChars = 0;
+      let frontmatterCount = 0;
       for (const s of allSkills) {
         if (s === '_jutsu') continue;
         const raw = fs.readFileSync(path.join(__dirname, 'skills', s, 'SKILL.md'), 'utf-8').replace(/^\uFEFF/, '');
         const fmMatch = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
         if (!fmMatch) continue;
+        frontmatterCount++;
         const lines = fmMatch[1].split(/\r?\n/);
         const descLines = [];
         let inDesc = false;
@@ -211,7 +234,21 @@ const checks = [
       if (oversized.length) {
         throw new Error(`SKILL.md frontmatter description out of bounds (1..320 chars): ${oversized.join(', ')}`);
       }
-      return `AGENTS.md ${agentsBytes}B (<24KB, 0 truncation), ${catalogFiles.length} cluster catalogs (100% coverage), 85 frontmatters <=320ch (${totalDescChars}ch total)`;
+
+      if (agentsBytes >= 18000) {
+        scalingWarnings.push(`AGENTS.md reached ${agentsBytes}B (>=18KB early warning before 24KB cap). Move verbose sections to rules/ or knowledge/catalog/.`);
+      }
+      if (totalDescChars >= 38000) {
+        scalingWarnings.push(`RED ZONE: Total SKILL.md frontmatter reached ${totalDescChars}ch (~${Math.round(totalDescChars / 4)} tok >=38Kch). Migrate heavy domains to toggleable Antigravity Plugin Packs.`);
+      } else if (totalDescChars >= 28000) {
+        scalingWarnings.push(`YELLOW ZONE: Total SKILL.md frontmatter reached ${totalDescChars}ch (~${Math.round(totalDescChars / 4)} tok >=28Kch). Enable per-project .agents/skills.json filtering or prepare Plugin Packs.`);
+      }
+
+      const zone = totalDescChars >= 38000 ? 'RED' : totalDescChars >= 28000 ? 'YELLOW' : 'GREEN';
+      if (scalingWarnings.length) {
+        scalingWarnings.forEach(w => console.warn(`⚠️  [WARN] Scaling Alarm                 : ${w}`));
+      }
+      return `AGENTS.md ${agentsBytes}/24000B | ${catalogFiles.length} catalogs (max ${maxClusterCount}/30 in ${maxClusterFile}) | ${frontmatterCount} frontmatters ${totalDescChars}/28000ch [${zone} ZONE]`;
     }
   }
 ];

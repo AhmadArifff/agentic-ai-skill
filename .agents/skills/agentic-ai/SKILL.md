@@ -1,4 +1,4 @@
-﻿---
+---
 name: agentic-ai
 description: "Master Multi-Agent Orchestration and Governance System (OODA Loop): coordinate multi-role pipelines, track session goals/subtasks, lock constraints, enforce Builder vs Reviewer separation, run devil's advocate reviews, and handle rework loops."
 ---

@@ -68,3 +68,16 @@ Prosedur wajib setiap kali pengguna meminta menambahkan skill atau tools baru da
    - Verifikasi `0` em dash pada file `.md` baru/diedit.
    - Hapus seluruh folder clone sementara di `scratch/`.
    - Cek `git status --short` (jangan commit/push otomatis tanpa instruksi pengguna).
+
+---
+
+## Tahap 4: Protokol Batas Skala & Pemecahan Ulang Otomatis (*Auto-Threshold Scaling Alarm*)
+
+Check #8 pada `npm run test:system` memantau otomatis 3 ambang batas kapasitas setiap kali skill baru ditambahkan. Jika salah satu alarm berbunyi, ikuti prosedur pemecahan terstruktur berikut tanpa merusak proyek eksisting:
+
+| Ambang Batas Terukur | Status | Tindakan Pemecahan Terstruktur Wajib |
+| :--- | :--- | :--- |
+| **`AGENTS.md >= 18.000 byte`** (batas keras FAIL di `>= 24.000 byte`) | Peringatan Dini -> Keras | Pindahkan detail non-inti ke `rules/*.md` atau `knowledge/catalog/*.md`; pertahankan `AGENTS.md` hanya sebagai Core Router (< 18 KB) agar 0 byte terpotong. |
+| **1 file klaster di `knowledge/catalog/*.md` > 30 skill** (misal `01-video-motion-audio.md`) | Peringatan Kepadatan Klaster | Pecah file klaster tersebut menjadi sub-klaster terstruktur (misal `01a-video-engines.md`, `01b-audio-tts-sfx.md`, `01c-social-growth.md`) lengkap dengan Matriks Keputusan baru, lalu perbarui tabel Bagian 4 di `AGENTS.md`. |
+| **Total frontmatter `<skills> >= 28.000 kar` (~7.000 token)** (*Zona Kuning*, ~131-180 skill) | Zona Kuning | Aktifkan filter per proyek via `.agents/skills.json` (`include_only` / `exclude`) pada preset proyek baru di `scaffold-spoke.js` agar proyek fokus (misal Laravel/POS) tidak perlu memuat klaster video/3D yang tidak dipakai. |
+| **Total frontmatter `<skills> >= 38.000 kar` (~9.500 token)** (*Zona Merah*, > 180 skill) | Zona Merah | Pindahkan klaster domain berat menjadi **Antigravity Plugin Packs** (`~/.gemini/config/plugins/pack-video/`, `pack-3d-game/`, `pack-ai-local/`) agar bisa di-ON/OFF 1 klik di Settings UI Antigravity, serta arsipkan skill lama yang sudah 100% tergantikan. |
