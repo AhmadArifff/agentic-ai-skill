@@ -7,6 +7,16 @@ const globalConfigRules = path.join(userHome, '.gemini', 'config', 'rules');
 const globalConfigAgents = path.join(userHome, '.gemini', 'config', 'AGENTS.md');
 const adminSunjayaRules = path.join('C:', 'Users', 'ASUS', 'Documents', 'Web Dev', 'sunjaya', 'Roleback', 'admin-sunjaya-dev', '.agents', 'rules');
 const forceSkillsSync = process.argv.includes('--force-skills');
+const targetArgIdx = process.argv.indexOf('--target');
+const syncTarget = (targetArgIdx !== -1 && process.argv[targetArgIdx + 1] ? process.argv[targetArgIdx + 1] : 'antigravity').toLowerCase();
+const validTargets = new Set(['antigravity', 'claude', 'codex', 'all']);
+if (!validTargets.has(syncTarget)) {
+  console.error(`❌ Invalid --target "${syncTarget}". Supported targets: antigravity | claude | codex | all`);
+  process.exit(1);
+}
+const enableAntigravity = syncTarget === 'antigravity' || syncTarget === 'all';
+const enableClaude = syncTarget === 'claude' || syncTarget === 'all';
+const enableCodex = syncTarget === 'codex' || syncTarget === 'all';
 
 // 0. Compute live dynamic counts from repository ground truth
 const rootSkillsDir = path.join(repoRoot, 'skills');
@@ -168,36 +178,39 @@ Framework ini mengadopsi siklus **OODA (Observe -> Orient -> Decide -> Act)** de
 12. **Commercial Core-Value & Money-Path Protocol (Rule 03)**: Setiap tahap Planning, Review Fitur/Menu Baru, dan Evaluasi wajib menyertakan 1 blok ringkas nilai jual & jalur uang (Arketipe Mesin Uang, Money Path, KPI, & Celah Gagal Cair) yang adaptif untuk Clip Content Reward/CPM Payout, SaaS, E-Commerce/POS, Revenue Protection B2B, atau Agency ROI secara 100% additive tanpa paywall murahan di layar operasional dan tanpa angka fiktif (\`03-commercial-value-lens.md\`).
 `;
 
-fs.writeFileSync(path.join(globalConfigRules, 'agentic-ai-orchestration.md'), orchestrationContent, 'utf8');
-console.log('✅ Updated ~/.gemini/config/rules/agentic-ai-orchestration.md');
-
-// 3. Copy universal rules to global config rules
 const uiReasoningSrc = path.join(repoRoot, 'rules', '30-ui-component-reasoning.md');
 const coreGuardrailsSrc = path.join(repoRoot, 'rules', '00-core-guardrails.md');
 const workflowDisciplineSrc = path.join(repoRoot, 'rules', '01-workflow-discipline.md');
 const cognitiveMentorSrc = path.join(repoRoot, 'rules', '02-cognitive-mentor.md');
 const commercialValueSrc = path.join(repoRoot, 'rules', '03-commercial-value-lens.md');
 const visualFirstSrc = path.join(repoRoot, 'rules', '32-visual-first-engineering.md');
-
-[
-  { src: uiReasoningSrc, name: '30-ui-component-reasoning.md' },
-  { src: coreGuardrailsSrc, name: '00-core-guardrails.md' },
-  { src: workflowDisciplineSrc, name: '01-workflow-discipline.md' },
-  { src: cognitiveMentorSrc, name: '02-cognitive-mentor.md' },
-  { src: commercialValueSrc, name: '03-commercial-value-lens.md' },
-  { src: visualFirstSrc, name: '32-visual-first-engineering.md' }
-].forEach(item => {
-  if (fs.existsSync(item.src)) {
-    fs.copyFileSync(item.src, path.join(globalConfigRules, item.name));
-    console.log('✅ Copied ' + item.name + ' to ~/.gemini/config/rules/');
-  }
-});
-
-// 4. Sync AGENTS.md to global AGENTS.md
 const masterAgentsMd = path.join(repoRoot, 'AGENTS.md');
-if (fs.existsSync(masterAgentsMd)) {
-  fs.copyFileSync(masterAgentsMd, globalConfigAgents);
-  console.log('✅ Synced master AGENTS.md to ~/.gemini/config/AGENTS.md');
+
+if (enableAntigravity) {
+  fs.mkdirSync(globalConfigRules, { recursive: true });
+  fs.writeFileSync(path.join(globalConfigRules, 'agentic-ai-orchestration.md'), orchestrationContent, 'utf8');
+  console.log('✅ Updated ~/.gemini/config/rules/agentic-ai-orchestration.md');
+
+  // 3. Copy universal rules to global config rules
+  [
+    { src: uiReasoningSrc, name: '30-ui-component-reasoning.md' },
+    { src: coreGuardrailsSrc, name: '00-core-guardrails.md' },
+    { src: workflowDisciplineSrc, name: '01-workflow-discipline.md' },
+    { src: cognitiveMentorSrc, name: '02-cognitive-mentor.md' },
+    { src: commercialValueSrc, name: '03-commercial-value-lens.md' },
+    { src: visualFirstSrc, name: '32-visual-first-engineering.md' }
+  ].forEach(item => {
+    if (fs.existsSync(item.src)) {
+      fs.copyFileSync(item.src, path.join(globalConfigRules, item.name));
+      console.log('✅ Copied ' + item.name + ' to ~/.gemini/config/rules/');
+    }
+  });
+
+  // 4. Sync AGENTS.md to global AGENTS.md
+  if (fs.existsSync(masterAgentsMd)) {
+    fs.copyFileSync(masterAgentsMd, globalConfigAgents);
+    console.log('✅ Synced master AGENTS.md to ~/.gemini/config/AGENTS.md');
+  }
 }
 
 // 5. Sync ALL rules, knowledge (including knowledge/catalog/), workflows from root to .agents/, 05-spoke-template/, & global catalog
@@ -230,7 +243,7 @@ function syncMarkdownTree(srcDir, dstDir) {
 // 5a. Sync modular skill catalogs to ~/.gemini/config/knowledge/catalog/ so global AGENTS.md links resolve everywhere
 const rootCatalogDir = path.join(repoRoot, 'knowledge', 'catalog');
 const globalCatalogDir = path.join(userHome, '.gemini', 'config', 'knowledge', 'catalog');
-if (fs.existsSync(rootCatalogDir)) {
+if (enableAntigravity && fs.existsSync(rootCatalogDir)) {
   syncMarkdownTree(rootCatalogDir, globalCatalogDir);
   console.log('✅ Synced knowledge/catalog/*.md to ~/.gemini/config/knowledge/catalog/');
 }
@@ -304,19 +317,62 @@ if (fs.existsSync(rootSkillsDir)) {
       updatedAgentDocs += syncSkillKeyDocs(srcSkill, targetAgentSkill);
     }
 
-    if (forceSkillsSync || !fs.existsSync(targetGlobalSkill)) {
-      fs.cpSync(srcSkill, targetGlobalSkill, { recursive: true, force: true });
-      console.log('✅ Synced skill ' + skillName + ' to ~/.gemini/config/skills/');
-    } else {
-      updatedGlobalDocs += syncSkillKeyDocs(srcSkill, targetGlobalSkill);
+    if (enableAntigravity) {
+      if (forceSkillsSync || !fs.existsSync(targetGlobalSkill)) {
+        fs.cpSync(srcSkill, targetGlobalSkill, { recursive: true, force: true });
+        console.log('✅ Synced skill ' + skillName + ' to ~/.gemini/config/skills/');
+      } else {
+        updatedGlobalDocs += syncSkillKeyDocs(srcSkill, targetGlobalSkill);
+      }
     }
   });
   if (updatedAgentDocs > 0) console.log(`✅ Incrementally updated ${updatedAgentDocs} modified skill doc(s) in .agents/skills/`);
-  if (updatedGlobalDocs > 0) console.log(`✅ Incrementally updated ${updatedGlobalDocs} modified skill doc(s) in ~/.gemini/config/skills/`);
+  if (enableAntigravity && updatedGlobalDocs > 0) console.log(`✅ Incrementally updated ${updatedGlobalDocs} modified skill doc(s) in ~/.gemini/config/skills/`);
 }
 
-// 6. Sync compatible universal rules & blueprints to admin-sunjaya-dev without overwriting custom DB/bug files
-if (fs.existsSync(adminSunjayaRules)) {
+// 5d. Optional multi-platform global sync (--target claude | codex | all)
+function syncExternalAgentPlatform(label, baseDir, rootEntryName) {
+  const rulesDir = path.join(baseDir, 'rules');
+  const catalogDir = path.join(baseDir, 'knowledge', 'catalog');
+  const skillsDir = path.join(baseDir, 'skills');
+  fs.mkdirSync(rulesDir, { recursive: true });
+  fs.mkdirSync(skillsDir, { recursive: true });
+
+  if (fs.existsSync(masterAgentsMd)) {
+    fs.copyFileSync(masterAgentsMd, path.join(rulesDir, 'agentic-ai-governance.md'));
+    const entryPath = path.join(baseDir, rootEntryName);
+    if (!fs.existsSync(entryPath)) {
+      fs.copyFileSync(masterAgentsMd, entryPath);
+      console.log(`✅ Created initial ~/${path.basename(baseDir)}/${rootEntryName} for ${label}`);
+    }
+  }
+  if (fs.existsSync(rootCatalogDir)) {
+    syncMarkdownTree(rootCatalogDir, catalogDir);
+  }
+  let updatedDocs = 0;
+  let copiedCount = 0;
+  actualSkillDirs.forEach(skillName => {
+    const srcSkill = path.join(rootSkillsDir, skillName);
+    const dstSkill = path.join(skillsDir, skillName);
+    if (forceSkillsSync || !fs.existsSync(dstSkill)) {
+      fs.cpSync(srcSkill, dstSkill, { recursive: true, force: true });
+      copiedCount++;
+    } else {
+      updatedDocs += syncSkillKeyDocs(srcSkill, dstSkill);
+    }
+  });
+  console.log(`✅ Synced ${label} (~/${path.basename(baseDir)}/): rules + catalog + ${copiedCount} copied / ${updatedDocs} updated skill doc(s)`);
+}
+
+if (enableClaude) {
+  syncExternalAgentPlatform('Claude Code', path.join(userHome, '.claude'), 'CLAUDE.md');
+}
+if (enableCodex) {
+  syncExternalAgentPlatform('OpenAI Codex CLI', path.join(userHome, '.codex'), 'AGENTS.md');
+}
+
+// 6. Sync compatible universal rules & blueprints to optional local companion project (skipped silently if absent)
+if (enableAntigravity && fs.existsSync(adminSunjayaRules)) {
   if (fs.existsSync(uiReasoningSrc)) fs.copyFileSync(uiReasoningSrc, path.join(adminSunjayaRules, '30-ui-component-reasoning.md'));
   if (fs.existsSync(visualFirstSrc)) fs.copyFileSync(visualFirstSrc, path.join(adminSunjayaRules, '32-visual-first-engineering.md'));
   const adminSunjayaKnowledge = path.join('C:', 'Users', 'ASUS', 'Documents', 'Web Dev', 'sunjaya', 'Roleback', 'admin-sunjaya-dev', '.agents', 'knowledge');
@@ -326,9 +382,7 @@ if (fs.existsSync(adminSunjayaRules)) {
     if (fs.existsSync(spViewsKnowledgeSrc)) fs.copyFileSync(spViewsKnowledgeSrc, path.join(adminSunjayaKnowledge, 'stored-procedures-and-views.md'));
     if (fs.existsSync(teamAlignKnowledgeSrc)) fs.copyFileSync(teamAlignKnowledgeSrc, path.join(adminSunjayaKnowledge, 'team-alignment-framework.md'));
   }
-  console.log('✅ Synced compatible universal rules and blueprints to admin-sunjaya-dev/.agents/');
-} else {
-  console.log('⚠️ admin-sunjaya-dev rules path not found at: ' + adminSunjayaRules);
+  console.log('✅ Synced compatible universal rules and blueprints to local companion project');
 }
 
-console.log('🎉 Global & Spoke synchronization complete!');
+console.log(`🎉 Global & Spoke synchronization complete! (target: ${syncTarget})`);
