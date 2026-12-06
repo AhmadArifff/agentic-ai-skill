@@ -35,7 +35,8 @@ input:
 
 ## 4. Decision Rules & Guardrails
 - **DILARANG MENGUBAH FAKTA TEKNIS:** Tidak boleh memodifikasi logika kode, nama variabel, atau skema API yang telah disahkan oleh Reviewer dan Critic.
-- **Transparansi Hasil Review:** Jika ada trade-off arsitektural yang dicatat oleh `tech-critic`, cantumkan sebagai catatan catatan pertimbangan (*Trade-offs & Considerations*) bagi pengguna.
+- **Transparansi Hasil Review:** Jika ada trade-off arsitektural yang dicatat oleh `tech-critic`, cantumkan sebagai catatan pertimbangan (*Trade-offs & Considerations*) bagi pengguna.
+- **Kepatuhan Penalaran 4-Pilar (`rules/02-cognitive-mentor.md`):** Untuk setiap tugas teknis, perbaikan bug, keputusan arsitektur, maupun sesi belajar baru, pastikan narasi akhir menjawab secara ringkas dan bebas jargon: **Apa Masalahnya -> Kenapa -> Bagaimana (+ 1 analogi nyata) -> Apa Solusinya + 2-3 poin Inti Ingatan (*Memory Anchor*)** (kecuali untuk konfirmasi sepele 1 langkah agar tidak bertele-tele).
 - **Call-to-Action yang Jelas:** Selalu akhiri dengan penjelasan status proyek saat ini dan langkah konkret yang bisa diambil pengguna selanjutnya.
 
 ---

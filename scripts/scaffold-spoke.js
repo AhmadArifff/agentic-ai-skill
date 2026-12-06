@@ -96,12 +96,12 @@ async function run() {
   console.log(`Standar Arsitektur: ${architectureChoice.toUpperCase()}`);
   console.log('------------------------------------------------------\n');
 
-  // Presets by project type (including curated adoptedSkills mapped to 60 global skills)
+  // Presets by project type (including curated adoptedSkills mapped to global skills)
   const PRESETS = {
     'web3-solana': {
       techStack: 'Solana Blockchain (Web3.js, Anchor Framework), Next.js App Router, TypeScript, Tailwind CSS',
       primaryBuilder: 'web3-blockchain-architect & frontend-engineer',
-      adoptedSkills: ['frontend', 'shadcn-ui', 'defensive-security-review', 'antislop', 'antislop-ui', 'qa', 'tech-critic', 'goal-tracker'],
+      adoptedSkills: ['cognitive-mentor', 'frontend', 'shadcn-ui', 'defensive-security-review', 'antislop', 'antislop-ui', 'qa', 'tech-critic', 'goal-tracker'],
       constraints: [
         {
           id: 'C-01',
@@ -126,7 +126,7 @@ async function run() {
     'laravel': {
       techStack: 'Laravel 11 (4-Layer: Controller -> Service -> Repository -> Model), MySQL/PostgreSQL, Tailwind CSS',
       primaryBuilder: 'backend-engineer & frontend-engineer',
-      adoptedSkills: ['backend', 'database-architect', 'frontend', 'excel-export', 'defensive-security-review', 'antislop', 'antislop-ui', 'qa', 'playwright', 'tech-critic', 'goal-tracker'],
+      adoptedSkills: ['cognitive-mentor', 'backend', 'database-architect', 'frontend', 'excel-export', 'defensive-security-review', 'antislop', 'antislop-ui', 'qa', 'playwright', 'tech-critic', 'goal-tracker'],
       constraints: [
         {
           id: 'C-01',
@@ -145,7 +145,7 @@ async function run() {
     'nextjs': {
       techStack: 'Next.js App Router (React 19), TypeScript, Tailwind CSS, Server Actions',
       primaryBuilder: 'frontend-engineer & backend-engineer',
-      adoptedSkills: ['frontend', 'backend', 'database-architect', 'supabase', 'shadcn-ui', 'untitled-ui', 'motion', 'unslop', 'logo-design', 'defensive-security-review', 'antislop', 'antislop-ui', 'antislop-human', 'qa', 'playwright-skill', 'tech-critic', 'goal-tracker'],
+      adoptedSkills: ['cognitive-mentor', 'frontend', 'backend', 'database-architect', 'supabase', 'shadcn-ui', 'untitled-ui', 'motion', 'unslop', 'logo-design', 'defensive-security-review', 'antislop', 'antislop-ui', 'antislop-human', 'qa', 'playwright-skill', 'tech-critic', 'goal-tracker'],
       constraints: [
         {
           id: 'C-01',
@@ -164,7 +164,7 @@ async function run() {
     'video-ai': {
       techStack: 'Multimedia & Video Automation (Canvas, WebCodecs, FFmpeg, Audio Waveform API), TypeScript, Next.js',
       primaryBuilder: 'multimedia-video-engineer & frontend-engineer',
-      adoptedSkills: ['earshot', 'lemo-opuscar', 'voxcpm', 'rea-video', 'make-an-anime', 'remocn', 'brief2mp4', 'instagram-agent', 'motion-video-production', 'audio8-tts', 'ffmpeg-skill', 'shot-director', 'still-to-film', 'video-shotcraft', 'motlab', 'motlab-assets', 'herk-edit-kit', 'hyperframes', 'motionmaxxing', 'code-animation-prompts', 'comfyui', 'mocha', 'antislop', 'qa', 'tech-critic', 'goal-tracker'],
+      adoptedSkills: ['cognitive-mentor', 'earshot', 'lemo-opuscar', 'voxcpm', 'rea-video', 'make-an-anime', 'remocn', 'brief2mp4', 'instagram-agent', 'motion-video-production', 'audio8-tts', 'ffmpeg-skill', 'shot-director', 'still-to-film', 'video-shotcraft', 'motlab', 'motlab-assets', 'herk-edit-kit', 'hyperframes', 'motionmaxxing', 'code-animation-prompts', 'comfyui', 'mocha', 'antislop', 'qa', 'tech-critic', 'goal-tracker'],
       constraints: [
         {
           id: 'C-01',
@@ -189,7 +189,7 @@ async function run() {
     'video-studio': {
       techStack: 'Multi-Engine Video Production (Forensic VIDEO.md Breakdown, AI Anime Episode Studio Fal.ai, Remocn 900+ Remotion Components, Brief-Contract MP4 & 82 Art Forms, Gated 7-Stage Motion Production, Verified FFmpeg Editing, Zero-Shot Audio8 TTS, Shot Directing, Depth-Parallax Still-to-Film, Code-as-Video Canvas, Remotion Shotcraft, 2D Artistic Animation, Offline TTS, SVML, Motion.md)',
       primaryBuilder: 'multimedia-video-engineer & ui-ux-designer',
-      adoptedSkills: ['earshot', 'lemo-opuscar', 'voxcpm', 'rea-video', 'make-an-anime', 'remocn', 'brief2mp4', 'instagram-agent', 'motion-video-production', 'audio8-tts', 'ffmpeg-skill', 'shot-director', 'still-to-film', 'video-shotcraft', 'code-animation-prompts', 'reelmimic', 'openmotion', 'showtime', 'hypit', 'motlab', 'motlab-assets', 'herk-edit-kit', 'hyperframes', 'motionmaxxing', 'posewear', 'logo-design', 'pixelfx', 'comfyui', 'mocha', 'antislop', 'qa', 'goal-tracker'],
+      adoptedSkills: ['cognitive-mentor', 'earshot', 'lemo-opuscar', 'voxcpm', 'rea-video', 'make-an-anime', 'remocn', 'brief2mp4', 'instagram-agent', 'motion-video-production', 'audio8-tts', 'ffmpeg-skill', 'shot-director', 'still-to-film', 'video-shotcraft', 'code-animation-prompts', 'reelmimic', 'openmotion', 'showtime', 'hypit', 'motlab', 'motlab-assets', 'herk-edit-kit', 'hyperframes', 'motionmaxxing', 'posewear', 'logo-design', 'pixelfx', 'comfyui', 'mocha', 'antislop', 'qa', 'goal-tracker'],
       constraints: [
         {
           id: 'C-01',
@@ -208,7 +208,7 @@ async function run() {
     '3d-diorama': {
       techStack: 'Three.js WebGL Interactive 3D (Diorama Slab / Mechanical Teardown / Draco Configurator), Playwright QA',
       primaryBuilder: 'frontend-engineer & ui-ux-designer',
-      adoptedSkills: ['diorama', 'teardown', '3d-configurator-simulator', 'earshot', 'threejs-fundamentals', 'threejs-materials', 'threejs-lighting', 'threejs-animation', 'threejs-interaction', 'antislop', 'qa', 'goal-tracker'],
+      adoptedSkills: ['cognitive-mentor', 'diorama', 'teardown', '3d-configurator-simulator', 'earshot', 'threejs-fundamentals', 'threejs-materials', 'threejs-lighting', 'threejs-animation', 'threejs-interaction', 'antislop', 'qa', 'goal-tracker'],
       constraints: [
         {
           id: 'C-01',
@@ -227,7 +227,7 @@ async function run() {
     'game-studio': {
       techStack: 'Interactive Web / Engine Game (Phaser / Three.js / Godot / Unity) + OhMyGame Studio MCP & Visual References',
       primaryBuilder: 'frontend-engineer & ui-ux-designer',
-      adoptedSkills: ['ohmygame-studio', 'pixelfx', 'earshot', 'diorama', 'posewear', 'threejs-fundamentals', 'threejs-animation', 'qa', 'tech-critic', 'goal-tracker'],
+      adoptedSkills: ['cognitive-mentor', 'ohmygame-studio', 'pixelfx', 'earshot', 'diorama', 'posewear', 'threejs-fundamentals', 'threejs-animation', 'qa', 'tech-critic', 'goal-tracker'],
       constraints: [
         {
           id: 'C-01',
@@ -240,7 +240,7 @@ async function run() {
     'ai-agent-ops': {
       techStack: 'Multi-Agent Governance, Authenticated Browser Automation, Local Streaming MoE & TTS Serving, Architecture Visualization & Local Observability',
       primaryBuilder: 'ai-engineer & backend-engineer',
-      adoptedSkills: ['agentic-ai', 'goal-tracker', 'tech-critic', 'defensive-security-review', 'clipy', 'edge0', 'voxcpm', 'audio8-tts', 'habblaud', 'webbrain', 'archify', 'stack-diagram', 'graphify', 'qa'],
+      adoptedSkills: ['cognitive-mentor', 'agentic-ai', 'goal-tracker', 'tech-critic', 'defensive-security-review', 'clipy', 'edge0', 'voxcpm', 'audio8-tts', 'habblaud', 'webbrain', 'archify', 'stack-diagram', 'graphify', 'qa'],
       constraints: [
         {
           id: 'C-01',
@@ -253,7 +253,7 @@ async function run() {
     'service-pos': {
       techStack: 'Point of Sale & Multi-Stage Service Fulfillment (Next.js/Laravel, PostgreSQL, Thermal Printing)',
       primaryBuilder: 'backend-engineer & ui-ux-designer',
-      adoptedSkills: ['backend', 'database-architect', 'supabase', 'frontend', 'untitled-ui', 'excel-export', 'defensive-security-review', 'antislop', 'antislop-ui', 'qa', 'tech-critic', 'goal-tracker'],
+      adoptedSkills: ['cognitive-mentor', 'backend', 'database-architect', 'supabase', 'frontend', 'untitled-ui', 'excel-export', 'defensive-security-review', 'antislop', 'antislop-ui', 'qa', 'tech-critic', 'goal-tracker'],
       constraints: [
         {
           id: 'C-01',
@@ -272,7 +272,7 @@ async function run() {
     'general': {
       techStack: 'Fullstack Modern Web Application',
       primaryBuilder: 'backend-engineer & frontend-engineer',
-      adoptedSkills: ['backend', 'database-architect', 'supabase', 'frontend', 'unslop', 'logo-design', 'defensive-security-review', 'clipy', 'antislop', 'antislop-ui', 'antislop-code', 'qa', 'tech-critic', 'goal-tracker'],
+      adoptedSkills: ['cognitive-mentor', 'backend', 'database-architect', 'supabase', 'frontend', 'unslop', 'logo-design', 'defensive-security-review', 'clipy', 'antislop', 'antislop-ui', 'antislop-code', 'qa', 'tech-critic', 'goal-tracker'],
       constraints: [
         {
           id: 'C-01',

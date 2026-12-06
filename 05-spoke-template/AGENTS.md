@@ -33,7 +33,7 @@ Sistem ini mewarisi siklus **OODA (Observe -> Orient -> Decide -> Act)** dan pri
 
 ## 2B. Skill Teradopsi & Skill Activation Gate (Anti Passive Skill Syndrome)
 
-Proyek ini mengadopsi subset skill terarah dari **84 skill global** (`~/.gemini/config/skills/`) sesuai domain proyek agar agen tidak mengalami *Passive Skill Syndrome* (skill terpasang tapi tidak dibaca/dipakai):
+Proyek ini mengadopsi subset skill terarah dari **85 skill global** (`~/.gemini/config/skills/`) sesuai domain proyek agar agen tidak mengalami *Passive Skill Syndrome* (skill terpasang tapi tidak dibaca/dipakai):
 
 {{ADOPTED_SKILLS_BLOCK}}
 
@@ -49,9 +49,9 @@ Proyek ini mengadopsi subset skill terarah dari **84 skill global** (`~/.gemini/
 1. **Aturan Domain Proyek Ini adalah Prioritas Utama**:
    Jika terdapat aturan spesifik di [PRD.md](../PRD.md), `RULES.md`, atau `rules/` lokal, sistem **100% mematuhi aturan lokal tersebut** untuk logika bisnis, skema data, dan alur aplikasi.
 2. **Guardrails Global Tetap Aktif**:
-   Standar keamanan (OWASP, larangan hardcoded secrets), filter anti-slop (bebas em dash, rasio kontras WCAG AA), dan 84 skill global (`skills/`) tetap aktif mengawal kualitas pengiriman (*Mandatory Delivery Gate*).
+   Standar keamanan (OWASP, larangan hardcoded secrets), filter anti-slop (bebas em dash, rasio kontras WCAG AA), protokol penjelasan 4-Pilar (`02-cognitive-mentor.md`, khusus gaya komunikasi & memori belajar tanpa menimpa aturan teknis lokal), dan 85 skill global (`skills/`) tetap aktif mengawal kualitas pengiriman (*Mandatory Delivery Gate*).
 3. **Visual-First Engineering & Visual Anchor Protocol**: Dilarang keras melakukan *blind slicing*. Agen wajib menyajikan ASCII Wireframe di tahap review dan mengklarifikasi Jangkar Referensi (Metode A screenshot di `scratch/ui-references/`, Metode B kiblat desain Untitled UI/Stripe, atau Metode C AI mockup) sebelum menulis kode frontend ([`rules/32-visual-first-engineering.md`](./rules/32-visual-first-engineering.md)).
-4. **Field Edge-Case Audit, Co-Developer Protection & Dynamic Timezone**: Wajib mendeklarasikan Data Engine Strategy saat review (`Direct DB` vs `External API`), memeriksa celah state-machine lintas menu, menjaga timezone dinamis (`config('app.timezone')` / `APP_TIMEZONE`), menyimpan data ENUM/hari DB dalam Bahasa Inggris baku, serta mengaudit Git (`git blame`/`git diff`) agar tidak menimpa commit rekan developer tanpa izin.
+4. **Core Flow vs. Edge-Case Audit, Simulasi Data, Co-Developer Protection & Dynamic Timezone**: Pada setiap tahap Planning, Review, Evaluasi, dan Fix-Bug, wajib mendeklarasikan Data Engine Strategy (`Direct DB` vs `External API`), mengaudit celah *state-machine* lintas menu/layar, memisahkan temuan ke **`[CORE FLOW]`** vs **`[DI LUAR CORE FLOW / OPSIONAL PELENGKAP]`** lengkap dengan **Tabel Simulasi Uji Dampak Berbasis Data Nyata (*read-only*)** dan **Matriks Target Perubahan**, menjaga timezone dinamis (`config('app.timezone')` / `APP_TIMEZONE`), menyimpan data ENUM/hari DB dalam Bahasa Inggris baku, serta mengaudit Git (`git blame`/`git diff`) agar tidak menimpa commit rekan developer tanpa izin.
 
 ---
 
@@ -61,6 +61,7 @@ Proyek ini mengadopsi subset skill terarah dari **84 skill global** (`~/.gemini/
 - `rules/`:
   - [00-core-guardrails.md](./rules/00-core-guardrails.md): Aturan mutlak keamanan dan kepatuhan sistem.
   - [01-workflow-discipline.md](./rules/01-workflow-discipline.md): Disiplin OODA loop, 7 pilar task review, pelacakan sesi, dan eliminasi zombie code.
+  - [02-cognitive-mentor.md](./rules/02-cognitive-mentor.md): Protokol pendamping kognitif personal (penalaran 4-Pilar, Inti Ingatan anti-lupa, Global Learning Vault `~/.gemini/config/learning-vault.md`, Internet-First, & paritas jujur Antigravity vs Claude tanpa menimpa aturan teknis lokal).
   - [10-domain-architecture.md](./rules/10-domain-architecture.md): Standar arsitektur teknis spesifik proyek (kepatuhan standar eksisting atau perumusan OOP/Repository modular).
   - [20-database-storage.md](./rules/20-database-storage.md): Standar integrasi basis data, injeksi data, manajemen bucket storage aset, serta optimasi Stored Procedures & Database Views.
   - [30-ui-component-reasoning.md](./rules/30-ui-component-reasoning.md): Matriks reasoning elemen UI (Toast vs Modal vs Drawer vs Popover vs Inline Alert).

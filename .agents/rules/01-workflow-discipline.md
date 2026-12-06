@@ -25,9 +25,11 @@ Sebelum menyentuh kode aplikasi, AI menyajikan dokumen review kepada pengguna ya
 2. **Deklarasi Data Engine Strategy (WAJIB)**:
    * Nyatakan tegas apakah fitur beroperasi via **`PURE DIRECT DB CRUD`** (100% kueri database lokal) atau **`HYBRID / MICROSERVICE API`** (terhubung ke API eksternal/pusat).
    * Konfirmasikan apakah tim backend eksternal **perlu atau TIDAK PERLU** membuat endpoint baru, dan gunakan *Contract-First JSON Payload* bila diperlukan.
-3. **Hasil Komparasi & Audit Skenario Celah Lapangan (WAJIB Tidak Boleh Di-skip)**:
-   * Komparasi 4-dimensi dengan sistem referensi (Database, Logic, Service, UI & Reusable Component).
-   * Audit menyeluruh kemungkinan skenario celah lapangan (*edge-cases*): sinkronisasi status antar-menu (*Single Source of Truth Guard*), guard batas waktu (`ETD` / kadaluarsa), kesesuaian aksi tombol UI vs backend guard, risiko duplikasi log tracking, dan integritas tabel anak/relasi (`forwards`, dll).
+3. **Hasil Komparasi, Audit Skenario Celah Lapangan (`[CORE FLOW]` vs `[DI LUAR CORE FLOW]`) & Simulasi Data (WAJIB Tidak Boleh Di-skip)**:
+   * Komparasi 4-dimensi dengan sistem referensi (Database, Logic, Service, UI & Reusable Component) bila tersedia.
+   * Audit menyeluruh kemungkinan skenario celah lapangan (*edge-cases* lintas stack): sinkronisasi status/state-machine antar-menu (*Single Source of Truth Guard*), batas waktu & timezone dinamis, kesesuaian aksi tombol UI vs backend guard, validasi input ekstrem/negatif/duplikat, risiko *race condition* atau duplikasi log, serta integritas tabel anak/relasi.
+   * **Klasifikasi Wajib (`[CORE FLOW]` vs `[DI LUAR CORE FLOW / OPSIONAL PELENGKAP]`)**: Pisahkan perbaikan utama pada alur inti (**`[CORE FLOW]`**) dari pengaman/pelengkap di luar alur inti (**`[DI LUAR CORE FLOW / OPSIONAL PELENGKAP]`**) agar pengguna dapat menyetujui per item dengan jelas.
+   * **Simulasi Uji Dampak Berbasis Data Nyata (*Read-Only*) & Matriks Target Perubahan**: Lengkapi setiap temuan dengan tabel simulasi data nyata (`Skenario | Data Uji | Sebelum Fix | Sesudah Fix` untuk `[CORE FLOW]`; `Opsi & Celah | Contoh Data Uji | Dampak Jika Diabaikan | Dampak Jika Diterapkan` untuk `[DI LUAR CORE FLOW]`) serta tabel Matriks Target Perubahan (Endpoint/Halaman, File, Konten Spesifik, Aksi) sebelum menulis kode (detail di `workflows/task-review-protocol.md` Bagian `3A` & `3B`).
 4. **Analisis Dampak Sebelum & Sesudah (Before vs After Flow) dengan Analogi Nyata (WAJIB)**:
    * **Analogi Dunia Nyata Sederhana**: Sertakan 1 analogi operasional nyata agar nilai inti (*core values*) fitur langsung dipahami oleh pemangku kepentingan non-teknis.
    * **Before**: Bagaimana sistem/halaman berjalan saat ini beserta kendala/bug-nya.

@@ -58,7 +58,7 @@ Ketika pengguna memberikan instruksi fitur/bug baru, AI wajib merespon dengan fo
 
 ```markdown
 ### 0. Skill Activation Gate (WAJIB untuk Semua Domain - Anti Passive Skill Syndrome)
-* **Skill Teradopsi yang Diaktifkan**: Sebutkan daftar skill dari `adopted_skills` (`session-state.json`) atau katalog 60 skill global yang relevan untuk tugas ini (mencakup Backend, Frontend/UI, 3D/WebGL, Video/Motion, ML, Browser, atau Observabilitas).
+* **Skill Teradopsi yang Diaktifkan**: Sebutkan daftar skill dari `adopted_skills` (`session-state.json`) atau katalog skill global yang relevan untuk tugas ini (mencakup Backend, Frontend/UI, 3D/WebGL, Video/Motion, ML, Browser, atau Observabilitas).
 * **Status Pembacaan `SKILL.md`**: Konfirmasikan bahwa `SKILL.md` masing-masing skill aktif sudah dibaca sebelum menyusun desain/kode, serta aturan routing Zero-Overlap sudah dipatuhi.
 
 ### 1. Status & Temuan Awal

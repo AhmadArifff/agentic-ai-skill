@@ -2,8 +2,8 @@
   "$schema": "./schema.yaml",
   "session_id": "sess-agentic-ai-master-dev",
   "project_name": "agentic-ai-skill",
-  "exported_at": "2026-12-05T01:08:00Z",
-  "primary_goal": "Pengembangan Ekosistem Multi-Agent Orchestration (84 Skills, 24 Roles, 35 Verified Cases) & Modernisasi Skill Berprotokol Internet Research-First (Wave 1 Database + Supabase selesai; Wave 2-5 dalam tracking)",
+  "exported_at": "2026-12-06T07:00:00Z",
+  "primary_goal": "Pengembangan Ekosistem Multi-Agent Orchestration (85 Skills, 24 Roles, 35 Verified Cases) + Personal Cognitive Mentor Always-On Layer & Modernisasi Skill Berprotokol Internet Research-First (Wave 1 Database + Supabase selesai; Wave 2-5 dalam tracking)",
   "current_stage": "building",
   "locked_constraints": [
     "Wajib menggunakan relative path di seluruh dokumentasi dan skill links",
@@ -95,6 +95,13 @@
       "title": "Wave 5 Skill Modernization (Backlog): AI, Video, Audio/TTS & 3D Toolchains Internet-Adaptive Refresh",
       "owner_role": "multimedia-video-engineer",
       "status": "pending",
+      "rework_iteration_count": 0
+    },
+    {
+      "id": "task-013",
+      "title": "Personal Cognitive Mentor Layer: rules/02-cognitive-mentor.md + Skill #85 (cognitive-mentor) + Global Learning Vault CLI",
+      "owner_role": "synthesis-voice",
+      "status": "done",
       "rework_iteration_count": 0
     }
   ],

@@ -8,9 +8,10 @@ Selamat datang di direktori tata kelola aturan dan pengetahuan proyek **Agentic 
 ---
 
 ## 1. Aturan Mutlak (Selalu Aktif)
-Setiap sesi pengerjaan AI Agent **WAJIB** tunduk pada dua dokumen inti ini:
+Setiap sesi pengerjaan AI Agent **WAJIB** tunduk pada tiga dokumen inti ini:
 * **[00-core-guardrails.md](./rules/00-core-guardrails.md)**: Larangan keras (larangan bypass Controller/Service/Repository, bypass RBAC, hardcode kredensial rahasia, dan larangan otomasi browser tanpa izin eksplisit).
 * **[01-workflow-discipline.md](./rules/01-workflow-discipline.md)**: Siklus OODA, Human-in-the-Loop review gate, task boundary (anti scope-creep), pembersihan berkas scratch/zombie code, higienitas komentar kode (anti-slop), dan label UI bebas jargon teknis.
+* **[02-cognitive-mentor.md](./rules/02-cognitive-mentor.md)**: Protokol pendamping kognitif personal (penalaran 4-Pilar dengan analogi nyata, Inti Ingatan anti-lupa, Global Learning Vault `~/.gemini/config/learning-vault.md`, verifikasi Internet-First, paritas jujur Antigravity vs Claude, dan batas Zero-Overlap agar tidak pernah menimpa aturan teknis lokal proyek).
 
 ---
 
@@ -64,12 +65,14 @@ Setiap temuan bug produksi, akar masalah, dan perbaikan teruji dicatat secara pe
 * **[knowledge/skill-modernization-tracker.md](./knowledge/skill-modernization-tracker.md)**: Backlog lintas gelombang modernisasi skill berprotokol Internet Research-First (Wave 1 Database + Supabase selesai; Wave 2-5 Backend/Frontend/QA/AI-Video dijadwalkan bertahap).
 * **[knowledge/upstream-repos-registry.md](./knowledge/upstream-repos-registry.md)**: Daftar induk permanen seluruh 42 repo GitHub/open-source upstream (URL resmi, lisensi, lokasi clone `~/` vs `skills/`, dan perintah `git clone`/install penuh).
 * **[knowledge/saas-agentic-office-blueprint.md](./knowledge/saas-agentic-office-blueprint.md)**: Master Blueprint SaaS *Agentic Office OS* (24 karakter manusia halus di 4 zona kantor 3D, arsitektur Swappable Skin Style 1 VRoid <-> Style 2 Semi-Realistis + Mixamo Rp 0, Mission Control OODA, Asset Forge, skema Supabase, & roadmap MVP).
+* **[knowledge/personal-learning-vault-template.md](./knowledge/personal-learning-vault-template.md)**: Format standar catatan belajar anti-lupa 4-Pilar yang disinkronkan dengan vault global pribadi `~/.gemini/config/learning-vault.md`.
 * **[04-case-bank/](../04-case-bank/)**: Long-term organizational memory (35 kasus produksi terverifikasi).
 
 ---
 
 ## 5. Keahlian Khusus (*On-Demand Skills*)
-Framework ini diperkuat oleh 83 skill terdaftar di `skills/` dan `.agents/skills/`:
+Framework ini diperkuat oleh 85 skill terdaftar di `skills/` dan `.agents/skills/`:
+* **[skills/cognitive-mentor/SKILL.md](./skills/cognitive-mentor/SKILL.md)**: Pendamping kognitif personal & literasi lintas-bidang (penalaran 4-Pilar + metode Feynman, paritas jujur Antigravity vs Claude untuk repo UI/animasi web, referensi DevOps VPS/Docker/Cloudflare/Microservice, Sains, Crypto/Forex berbasis risiko, YouTube/X/IG/TikTok, & CLI Global Learning Vault `scripts/learning_vault.py`).
 * **[skills/database-architect/SKILL.md](./skills/database-architect/SKILL.md)**: Arsitektur database modern, akurasi ACID, & optimasi `GET` relasional lintas engine (PostgreSQL 17/18 + Supabase, MySQL 8.4 LTS / MariaDB, SQLite WAL, & ORM Eloquent/Prisma/Drizzle/SQLAlchemy): anti-N+1/anti-Cartesian, `LATERAL JOIN`, Keyset pagination, Covering/Partial/Functional Indexes, UUIDv7, Views/MVs/SPs/Triggers, RLS initPlan, protokol **Internet Research-First**, & auditor lokal `sql_audit.py`.
 * **[skills/supabase/SKILL.md](./skills/supabase/SKILL.md)**: Platform & **Storage Buckets Supabase** (`supabase/agent-skills` MIT v0.1.2 + ekstensi hub): Private/Public Buckets dokumen & gambar, Signed URLs & Signed Upload URLs, `storage.objects` RLS + aturan upsert `INSERT+SELECT+UPDATE`, TUS resumable (>6 MB), S3 protocol, Image Transformations, Auth/`@supabase/ssr` (`getClaims`/`getUser`), Edge Functions, Realtime, `pg_cron`/`pgmq`, IPv4 pooler `6543`, CLI/MCP, live `changelog.md`, & auditor lokal `supabase_audit.py`.
 * **[skills/lemo-opuscar/SKILL.md](./skills/lemo-opuscar/SKILL.md)**: Studio film pendek berbasis kode resmi **Lemo-Opuscar v2.0** (`lemomo-ai/lemo-opuscar`, kode MIT / docs CC BY-NC 4.0 + izin film komersial & klien): **99 gaya film dalam 15 kategori**, `DIRECTOR.md`, `TECHNIQUE.md`, `MY-STYLES.md` (`~/lemo-my-styles/`), sparse library di `~/lemo-opuscar`, `scripts/setup.sh`, `AGENTIC_ROUTING.md`, & CLI `lemo_helper.py`.
