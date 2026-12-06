@@ -2,8 +2,8 @@
   "$schema": "./schema.yaml",
   "session_id": "sess-agentic-ai-master-dev",
   "project_name": "agentic-ai-skill",
-  "exported_at": "2026-12-06T07:00:00Z",
-  "primary_goal": "Pengembangan Ekosistem Multi-Agent Orchestration (85 Skills, 24 Roles, 35 Verified Cases) + Personal Cognitive Mentor Always-On Layer & Modernisasi Skill Berprotokol Internet Research-First (Wave 1 Database + Supabase selesai; Wave 2-5 dalam tracking)",
+  "exported_at": "2026-12-06T11:15:00Z",
+  "primary_goal": "Pengembangan Ekosistem Multi-Agent Orchestration (86 Skills, 24 Roles, 35 Verified Cases) + Cognitive Mentor & Commercial Core-Value Always-On Layers + Modernisasi Skill Berprotokol Internet Research-First (Wave 1 Database + Supabase selesai; Wave 2-5 dalam tracking)",
   "current_stage": "building",
   "locked_constraints": [
     "Wajib menggunakan relative path di seluruh dokumentasi dan skill links",
@@ -101,6 +101,13 @@
       "id": "task-013",
       "title": "Personal Cognitive Mentor Layer: rules/02-cognitive-mentor.md + Skill #85 (cognitive-mentor) + Global Learning Vault CLI",
       "owner_role": "synthesis-voice",
+      "status": "done",
+      "rework_iteration_count": 0
+    },
+    {
+      "id": "task-014",
+      "title": "Commercial Core-Value & Money-Path Layer: rules/03-commercial-value-lens.md + Skill #86 (commercial-value-strategist) + value_calc.py CLI + Global Core-Flow/Edge-Case Promotion",
+      "owner_role": "business-sales-manager",
       "status": "done",
       "rework_iteration_count": 0
     }

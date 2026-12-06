@@ -8,10 +8,11 @@ Selamat datang di direktori tata kelola aturan dan pengetahuan proyek **Agentic 
 ---
 
 ## 1. Aturan Mutlak (Selalu Aktif)
-Setiap sesi pengerjaan AI Agent **WAJIB** tunduk pada tiga dokumen inti ini:
+Setiap sesi pengerjaan AI Agent **WAJIB** tunduk pada empat dokumen inti ini:
 * **[00-core-guardrails.md](./rules/00-core-guardrails.md)**: Larangan keras (larangan bypass Controller/Service/Repository, bypass RBAC, hardcode kredensial rahasia, dan larangan otomasi browser tanpa izin eksplisit).
-* **[01-workflow-discipline.md](./rules/01-workflow-discipline.md)**: Siklus OODA, Human-in-the-Loop review gate, task boundary (anti scope-creep), pembersihan berkas scratch/zombie code, higienitas komentar kode (anti-slop), dan label UI bebas jargon teknis.
+* **[01-workflow-discipline.md](./rules/01-workflow-discipline.md)**: Siklus OODA, Human-in-the-Loop review gate, audit `[CORE FLOW]` vs `[DI LUAR CORE FLOW]`, task boundary (anti scope-creep), pembersihan berkas scratch/zombie code, higienitas komentar kode (anti-slop), dan label UI bebas jargon teknis.
 * **[02-cognitive-mentor.md](./rules/02-cognitive-mentor.md)**: Protokol pendamping kognitif personal (penalaran 4-Pilar dengan analogi nyata, Inti Ingatan anti-lupa, Global Learning Vault `~/.gemini/config/learning-vault.md`, verifikasi Internet-First, paritas jujur Antigravity vs Claude, dan batas Zero-Overlap agar tidak pernah menimpa aturan teknis lokal proyek).
+* **[03-commercial-value-lens.md](./rules/03-commercial-value-lens.md)**: Protokol lensa nilai jual & jalur uang (*Commercial Core Value* / *Money Path*) lintas 5 arketipe proyek (Clip Content Reward CPM payout, SaaS unit economics, E-Commerce/POS, Revenue Protection B2B, & Agency ROI) secara 100% additive tanpa menimpa aturan teknis lokal.
 
 ---
 
@@ -66,12 +67,14 @@ Setiap temuan bug produksi, akar masalah, dan perbaikan teruji dicatat secara pe
 * **[knowledge/upstream-repos-registry.md](./knowledge/upstream-repos-registry.md)**: Daftar induk permanen seluruh 42 repo GitHub/open-source upstream (URL resmi, lisensi, lokasi clone `~/` vs `skills/`, dan perintah `git clone`/install penuh).
 * **[knowledge/saas-agentic-office-blueprint.md](./knowledge/saas-agentic-office-blueprint.md)**: Master Blueprint SaaS *Agentic Office OS* (24 karakter manusia halus di 4 zona kantor 3D, arsitektur Swappable Skin Style 1 VRoid <-> Style 2 Semi-Realistis + Mixamo Rp 0, Mission Control OODA, Asset Forge, skema Supabase, & roadmap MVP).
 * **[knowledge/personal-learning-vault-template.md](./knowledge/personal-learning-vault-template.md)**: Format standar catatan belajar anti-lupa 4-Pilar yang disinkronkan dengan vault global pribadi `~/.gemini/config/learning-vault.md`.
+* **[knowledge/commercial-value-playbooks.md](./knowledge/commercial-value-playbooks.md)**: Playbook nilai jual lintas 5 arketipe proyek (Clip Content Reward CPM Campaign Payout, SaaS, E-Commerce/POS, Revenue Protection B2B, & Agency ROI).
 * **[04-case-bank/](../04-case-bank/)**: Long-term organizational memory (35 kasus produksi terverifikasi).
 
 ---
 
 ## 5. Keahlian Khusus (*On-Demand Skills*)
-Framework ini diperkuat oleh 85 skill terdaftar di `skills/` dan `.agents/skills/`:
+Framework ini diperkuat oleh 86 skill terdaftar di `skills/` dan `.agents/skills/`:
+* **[skills/commercial-value-strategist/SKILL.md](./skills/commercial-value-strategist/SKILL.md)**: Strategi nilai jual, jalur uang (*Money Path*), dan monetisasi lintas 5 arketipe proyek (blueprint **Clip Content Reward & CPM Campaign Payout**, SaaS unit economics, E-Commerce/POS AOV, Revenue Protection B2B, & CLI kalkulator deterministik `scripts/value_calc.py`).
 * **[skills/cognitive-mentor/SKILL.md](./skills/cognitive-mentor/SKILL.md)**: Pendamping kognitif personal & literasi lintas-bidang (penalaran 4-Pilar + metode Feynman, paritas jujur Antigravity vs Claude untuk repo UI/animasi web, referensi DevOps VPS/Docker/Cloudflare/Microservice, Sains, Crypto/Forex berbasis risiko, YouTube/X/IG/TikTok, & CLI Global Learning Vault `scripts/learning_vault.py`).
 * **[skills/database-architect/SKILL.md](./skills/database-architect/SKILL.md)**: Arsitektur database modern, akurasi ACID, & optimasi `GET` relasional lintas engine (PostgreSQL 17/18 + Supabase, MySQL 8.4 LTS / MariaDB, SQLite WAL, & ORM Eloquent/Prisma/Drizzle/SQLAlchemy): anti-N+1/anti-Cartesian, `LATERAL JOIN`, Keyset pagination, Covering/Partial/Functional Indexes, UUIDv7, Views/MVs/SPs/Triggers, RLS initPlan, protokol **Internet Research-First**, & auditor lokal `sql_audit.py`.
 * **[skills/supabase/SKILL.md](./skills/supabase/SKILL.md)**: Platform & **Storage Buckets Supabase** (`supabase/agent-skills` MIT v0.1.2 + ekstensi hub): Private/Public Buckets dokumen & gambar, Signed URLs & Signed Upload URLs, `storage.objects` RLS + aturan upsert `INSERT+SELECT+UPDATE`, TUS resumable (>6 MB), S3 protocol, Image Transformations, Auth/`@supabase/ssr` (`getClaims`/`getUser`), Edge Functions, Realtime, `pg_cron`/`pgmq`, IPv4 pooler `6543`, CLI/MCP, live `changelog.md`, & auditor lokal `supabase_audit.py`.
