@@ -275,3 +275,20 @@ Untuk menciptakan konsistensi antarmuka pengguna (*visual alignment*) yang selar
          </button>
      </div>
      ```
+
+---
+
+## 16. Standar Modularitas Frontend, Batas Baris File (`<= 1.500` Baris) & Kontrak *No Hidden Globals*
+
+Aturan ini **komplementer** (tidak tumpang tindih) dengan **Bagian 13** (khusus Modal/Form Reusable lintas-menu) dan berlaku untuk seluruh kode antarmuka (React/Next.js/TSX, Vue/Nuxt, Blade, Vanilla JS/jQuery, CSS/SCSS):
+
+1. **Batas Ukuran Berkas Frontend (`src/**`, `resources/views/**`, `public/js/**`)**:
+   * **Sweet Spot (Ideal)**: `200 - 800` baris per file.
+   * **Zona Peringatan**: `1.001 - 1.500` baris -> evaluasi pemecahan saat Review Task.
+   * **Hard Cap Mutlak**: **`<= 1.500` baris** untuk setiap berkas view, komponen, maupun skrip baru/hasil refaktor. Berkas eksisting yang sudah `> 1.500` baris mengikuti **Grandfather + Boy Scout Rule** (tidak dibongkar mendadak, tetapi fitur baru wajib masuk sub-modul / sub-komponen terpisah).
+2. **Struktur Reusable Frontend (*Rule of 2* - Buat 1x, Pakai Lintas-Menu)**:
+   * **Shared Helper / Hooks / UI Engine** (`src/components/shared/`, `src/hooks/`, `public/js/apps/shared/`): Helper tabel, formatter tanggal/nominal, inisialisasi widget, dan komponen berulang pada `>= 2` halaman wajib dipusatkan, bukan di-copy-paste.
+   * **Domain Split**: Halaman transaksi kompleks dipecah per tanggung jawab (`schedule`, `pricing`, `payment`, `detail`, `payload`) agar ramping dan aman dari konflik Git.
+3. **Kontrak Parameter Eksplisit (*No Hidden Globals*) & Jaminan Preservasi Perilaku**:
+   * Setiap modul/komponen bersama wajib menerima selector, state, dan callback melalui props atau objek konfigurasi eksplisit (`opts.tableSelector`, `onSuccess`), **dilarang** meng-hardcode ID DOM tunggal di dalam helper bersama.
+   * Pemecahan file **dilarang mengubah perilaku event, format nilai, maupun tampilan UI yang sudah berjalan**. Verifikasi ukuran berkas melalui `node .agents/scripts/check-file-size.mjs --changed`.

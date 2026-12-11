@@ -176,6 +176,7 @@ Framework ini mengadopsi siklus **OODA (Observe -> Orient -> Decide -> Act)** de
 10. **Inversion & Anti-Fallacy Veto**: Persona Charlie Munger pada \`tech-critic\` memiliki hak veto untuk menolak kode yang memuat *premature optimization*, asumsi rapuh, atau bias konfirmasi.
 11. **Cognitive Mentor & Anti-Forgetfulness Protocol (Rule 02)**: Setiap penjelasan teknis, bugfix, keputusan arsitektur, atau sesi belajar lintas-bidang mengikuti penalaran 4-Pilar (Apa Masalahnya, Kenapa, Bagaimana + analogi nyata, Apa Solusinya) plus Inti Ingatan anti-lupa (terhubung ke vault global \`~/.gemini/config/learning-vault.md\`), verifikasi Internet-First, serta uji paritas jujur Antigravity vs Claude tanpa pernah menimpa aturan teknis lokal proyek (\`02-cognitive-mentor.md\`).
 12. **Commercial Core-Value & Money-Path Protocol (Rule 03)**: Setiap tahap Planning, Review Fitur/Menu Baru, dan Evaluasi wajib menyertakan 1 blok ringkas nilai jual & jalur uang (Arketipe Mesin Uang, Money Path, KPI, & Celah Gagal Cair) yang adaptif untuk Clip Content Reward/CPM Payout, SaaS, E-Commerce/POS, Revenue Protection B2B, atau Agency ROI secara 100% additive tanpa paywall murahan di layar operasional dan tanpa angka fiktif (\`03-commercial-value-lens.md\`).
+13. **Modular File Size Cap (<= 1.500 Baris), Rule of 2, Grandfather + Boy Scout & Zero Logic Drift**: Target ideal 200-800 baris, evaluasi pemecahan sejak > 1.000 baris, Hard Cap <= 1.500 baris untuk file kode sumber baru/refaktor lintas stack (cegah berkas raksasa >= 2.000 baris); file legacy > 1.500 baris tidak dibongkar mendadak tetapi fitur baru wajib diekstrak ke sub-modul terpisah tanpa mengubah hasil kalkulasi/API/UI (*Zero Logic Drift*). Audit via \`node .agents/scripts/check-file-size.mjs --changed\`.
 `;
 
 const uiReasoningSrc = path.join(repoRoot, 'rules', '30-ui-component-reasoning.md');
@@ -248,19 +249,24 @@ if (enableAntigravity && fs.existsSync(rootCatalogDir)) {
   console.log('✅ Synced knowledge/catalog/*.md to ~/.gemini/config/knowledge/catalog/');
 }
 
-// 5b. Sync scripts from root scripts/ to internal .agents/scripts/ and 05-spoke-template/scripts/
+// 5b. Sync scripts from root scripts/ to internal .agents/scripts/, 05-spoke-template/scripts/, & global scripts
 const rootScriptsDir = path.join(repoRoot, 'scripts');
 const agentScriptsDir = path.join(repoRoot, '.agents', 'scripts');
 const spokeScriptsDir = path.join(repoRoot, '05-spoke-template', 'scripts');
+const globalScriptsDir = path.join(userHome, '.gemini', 'config', 'scripts');
 
 if (!fs.existsSync(agentScriptsDir)) fs.mkdirSync(agentScriptsDir, { recursive: true });
 if (!fs.existsSync(spokeScriptsDir)) fs.mkdirSync(spokeScriptsDir, { recursive: true });
 
-['qa-kernel.php'].forEach(scriptFile => {
+['qa-kernel.php', 'check-file-size.mjs'].forEach(scriptFile => {
   const src = path.join(rootScriptsDir, scriptFile);
   if (fs.existsSync(src)) {
     fs.copyFileSync(src, path.join(agentScriptsDir, scriptFile));
     fs.copyFileSync(src, path.join(spokeScriptsDir, scriptFile));
+    if (enableAntigravity && scriptFile === 'check-file-size.mjs') {
+      fs.mkdirSync(globalScriptsDir, { recursive: true });
+      fs.copyFileSync(src, path.join(globalScriptsDir, scriptFile));
+    }
     console.log('✅ Synced script ' + scriptFile + ' to .agents/scripts/ and 05-spoke-template/scripts/');
   }
 });

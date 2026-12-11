@@ -132,3 +132,20 @@ Dalam siklus development yang melibatkan revisi bertahap (V1 -> V2 -> V3):
 1. **Pemeriksaan Wajib Sebelum Menyelesaikan Task**: Sebelum menyerahkan hasil pengerjaan, jalankan audit Git (`git blame` / `git diff` / `git log`) pada file yang disentuh untuk memastikan tidak ada logika, fungsi, atau rute milik rekan pengembang lain (seperti riwayat commit `"Hendris"` di `adminShuttleV3`) yang terhapus atau tertimpa.
 2. **Prosedur Konfirmasi Human-in-the-Loop**: Jika suatu task mengharuskan penyesuaian pada kode milik rekan tim, AI wajib berhenti dan memaparkan baris terdampak serta *impact analysis* kepada pengguna sebelum melanjutkan.
 
+---
+
+## 7. Standar Batas Baris File (`<= 1.500` Baris), *Rule of 2*, *Grandfather + Boy Scout* & *Zero Logic Drift*
+Untuk menjaga keterbacaan jangka panjang, menekan konflik Git tim, dan mencegah lahirnya berkas raksasa (`>= 2.000` baris) pada proyek lintas stack (PHP/Laravel, TypeScript/JavaScript/Next.js/Vue/Nuxt, Python, CSS):
+1. **Batas Ukuran Berkas Kode Sumber**:
+   * **Sweet Spot (Ideal)**: `200 - 800` baris per file (hindari memecah berlebihan menjadi file mini @30 baris / *premature abstraction*).
+   * **Zona Peringatan**: `1.001 - 1.500` baris -> wajib evaluasi rencana pemecahan saat tahap Review Task sebelum menambah fitur baru.
+   * **Hard Cap Mutlak**: **`<= 1.500` baris** untuk setiap berkas kode sumber baru maupun hasil refaktor. Dilarang membuat atau menumbuhkan file melewati `1.500` baris.
+2. **Protokol *Grandfather + Boy Scout* untuk File Legacy**:
+   * Berkas eksisting yang sudah terlanjur `> 1.500` baris (dapat dicatat di `.agents/file-size-baseline.json`) **tidak perlu dibongkar mendadak** guna mencegah risiko regresi.
+   * Namun setiap fitur atau penambahan baru pada domain tersebut **wajib diekstrak ke sub-service / helper / sub-modul terpisah**, sehingga jumlah baris berkas legacy tidak boleh bertambah lagi.
+3. **Protokol Modul Reusable (*Rule of 2* & *No Hidden Globals*)**:
+   * Logika, helper, formula, query lookup, atau komponen UI yang dipakai oleh **`>= 2` menu/halaman** wajib dipusatkan **1 kali** di lokasi bersama (`app/Support/`, `app/Repositories/Shared/`, `src/lib/`, `src/components/shared/`, `public/js/apps/shared/`) dengan parameter eksplisit tanpa ketergantungan global tersembunyi.
+4. **Jaminan Mutlak Preservasi Logic & Output (*Zero Logic Drift*)**:
+   * Pemecahan file atau ekstraksi modul **dilarang mengubah hasil kalkulasi, struktur payload JSON/API, status HTTP, urutan data, maupun tampilan UI**; perilaku sebelum dan sesudah wajib 100% identik.
+   * Jalankan verifikasi otomatis `node .agents/scripts/check-file-size.mjs --changed` (atau skrip lokal proyek jika tersedia) sebelum menyerahkan kode.
+

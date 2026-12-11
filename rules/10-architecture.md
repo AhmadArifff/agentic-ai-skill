@@ -160,3 +160,24 @@ class SettlementPackageRepository
 3. **Alur Tanggung Jawab (*Separation of Concerns*)**:
    * **Backend (`Repository -> Service -> Resource/Controller`)**: Kueri, kalkulasi metrik/status mentah, format data murni (`type`, `status`, `delay_minutes`, `booked_count`, `net_profit`, dll.).
    * **Frontend (`public/js/apps/...`)**: Rendering visual badge, warna, ikon, link detail, dan tombol aksi via `columns[].render` dengan sanitasi XSS (`escapeHtml()`), sesuai [`rules/30-ui-frontend.md`](./30-ui-frontend.md) Bagian 12.
+
+---
+
+## 6. Standar Modularitas Backend, Batas Baris File (`<= 1.500` Baris) & Jaminan Preservasi Logic
+
+Untuk mencegah lahirnya *God-Service* atau *God-Controller* (`>= 2.000` baris) lintas stack backend (Laravel/PHP, Node/TypeScript, Python/FastAPI):
+
+1. **Batas Ukuran Berkas Backend (`app/**`, `src/server/**`, `api/**`)**:
+   * **Sweet Spot (Ideal)**: `200 - 800` baris per file (hindari *premature abstraction* ke file @30 baris).
+   * **Zona Peringatan**: `1.001 - 1.500` baris -> evaluasi pemecahan di tahap Review Task sebelum menambah fitur baru.
+   * **Hard Cap Mutlak**: **`<= 1.500` baris** untuk setiap file baru maupun hasil refaktor.
+2. **Protokol *Grandfather + Boy Scout***:
+   * File legacy eksisting yang sudah `> 1.500` baris **tidak dibongkar mendadak** (0 risiko regresi), tetapi fitur baru pada domain tersebut **wajib diekstrak ke sub-service / helper baru** sehingga ukuran file lama tidak boleh bertambah.
+3. **Pola Pemecahan & Reusable (*Rule of 2*)**:
+   * Logika/kalkulasi/query yang dipakai **`>= 2` modul** wajib dipusatkan 1 kali:
+     * **Pure Helper / Formula / Formatter** (`app/Support/`, `src/lib/`): kalkulasi, normalisasi nomor/tanggal, result wrapper.
+     * **Shared Query / Master Lookup** (`app/Repositories/Shared/`, `src/repositories/shared/`): lookup master lintas-laporan.
+     * **Pola *Facade Orchestrator*** (`app/Services/<Domain>/` atau `src/services/<domain>/`): pertahankan service induk sebagai facade tipis (~150-250 baris) yang mendelegasikan ke sub-service kohesif (`*PricingService`, `*PaymentService`, `*ExportService`) sehingga Controller/Route tidak perlu berubah.
+4. **Jaminan Mutlak Preservasi Logic & Output (*Zero Logic Drift*)**:
+   * Pemecahan file dilarang mengubah hasil perhitungan, struktur payload JSON, status HTTP, urutan data, atau perilaku transaksi.
+   * Verifikasi batas ukuran berkas dengan `node .agents/scripts/check-file-size.mjs --changed` sebelum menyerahkan kode.

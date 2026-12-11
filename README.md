@@ -78,6 +78,9 @@ npm run session:export
 npm run case:list
 node 04-case-bank/case-bank-cli.js search redis
 
+# Audit batas baris file kode sumber multi-stack (Hard Cap <= 1.500 baris, cegah file >= 2.000 baris)
+node scripts/check-file-size.mjs --changed
+
 # Global Personal Learning Vault (Otak kedua anti-lupa di ~/.gemini/config/learning-vault.md)
 python -B skills/cognitive-mentor/scripts/learning_vault.py init
 python -B skills/cognitive-mentor/scripts/learning_vault.py review
@@ -104,7 +107,7 @@ python -B skills/commercial-value-strategist/scripts/value_calc.py score --featu
 | Lapisan Always-On | Masalah di Prompt AI Biasa | Solusi Otomatis di Framework Ini |
 | :--- | :--- | :--- |
 | **`00` Core Guardrails** ([`00-core-guardrails.md`](./rules/00-core-guardrails.md)) | AI sembarangan ubah DB, hardcode secret/timezone, atau menimpa commit rekan tim | Proteksi Zero-Direct-CRUD, larangan hardcoded secret, timezone dinamis, & Co-Developer Guard (`git diff`/`git blame`). |
-| **`01` Core Flow vs. Edge-Case** ([`01-workflow-discipline.md`](./rules/01-workflow-discipline.md)) | AI langsung koding tanpa review, lupa celah lapangan, atau melenceng dari target file | Review Gate sebelum koding, pemisahan tegas **`[CORE FLOW]`** vs **`[DI LUAR CORE FLOW / OPSIONAL]`**, tabel Simulasi Data (*read-only*), & Matriks Target Perubahan. |
+| **`01` Core Flow vs. Edge-Case & File Cap** ([`01-workflow-discipline.md`](./rules/01-workflow-discipline.md)) | AI langsung koding tanpa review, lupa celah lapangan, atau menumpuk file jadi `>= 2.000` baris | Review Gate sebelum koding, pemisahan **`[CORE FLOW]`** vs **`[DI LUAR CORE FLOW / OPSIONAL]`**, Simulasi Data, Matriks Target, & batas file `<= 1.500` baris (*Rule of 2*, *Grandfather + Boy Scout*, `check-file-size.mjs`). |
 | **`02` Personal Cognitive Mentor** ([`02-cognitive-mentor.md`](./rules/02-cognitive-mentor.md)) | AI cuma lempar kode jadi tanpa menjelaskan akar sebab sehingga developer mudah lupa | Wajib **4-Pilar Reasoning** (Apa Masalah -> Kenapa -> Bagaimana + Analogi -> Solusi + Inti Ingatan), Internet-First, uji paritas Antigravity vs Claude, & Global Learning Vault. |
 | **`03` Commercial Core-Value** ([`03-commercial-value-lens.md`](./rules/03-commercial-value-lens.md)) | Fitur rapi secara kode tetapi gagal menghasilkan uang atau tekor biaya API | Wajib **Money Path** lintas 5 arketipe (Clip Content Reward CPM, SaaS Margin, E-Commerce AOV, B2B Revenue Protection, Agency ROI) + kalkulator deterministik `value_calc.py`. |
 
@@ -140,7 +143,7 @@ Framework ini menerapkan **Standar Modular Zero-Loss** agar hemat token dan beba
 ├── workflows/                       # 10 SOP operasional (task-review, post-dev-qa, add-new-skill, dll.)
 ├── knowledge/                       # 16 blueprints + catalog/01..07-*.md (katalog modular 86 skill)
 ├── skills/                          # 86 skill terstruktur (SKILL.md + references/ + scripts/)
-├── scripts/                         # sync-global-and-spoke.js (--target), scaffold-spoke.js, qa-kernel.php
+├── scripts/                         # sync-global-and-spoke.js (--target), scaffold-spoke.js, check-file-size.mjs, qa-kernel.php
 └── .agents/                         # Mirror internal sinkronisasi hub (rules, workflows, knowledge, skills, stubs)
 ```
 
