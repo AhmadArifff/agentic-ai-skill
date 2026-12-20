@@ -49,6 +49,7 @@ Sebelum menyentuh kode aplikasi, AI menyajikan dokumen review kepada pengguna ya
   * Mandatory Delivery Gate 4-Blok (`antislop`: 0 em dash, kontras WCAG AA, zero mobile overflow, data riil, tanpa link mati) dan Co-Developer Non-Regression Guard (`git diff`).
   * Pengujian mendalam Tier 1/Tier 2 (Playwright / `qa-kernel.php` / `diorama` QA harness) mengikuti kebijakan [`workflows/post-dev-qa.md`](../workflows/post-dev-qa.md).
 * Hapus seluruh berkas sementara di `scratch/`.
+* **Penegasan Visual Pasca-Development (Wajib)**: Sebelum menyerahkan hasil akhir, sajikan blok **Before vs. After Diagram + Tabel Cakupan Data Nyata + Cek Paritas Detail Referensi** sesuai **Bagian `9`** di bawah (terapkan *Anti-Bloat Guard* untuk revisi mikro).
 
 ---
 
@@ -118,6 +119,11 @@ Setelah review disetujui dan AI mulai menulis kode, perhatikan etika penulisan k
     ```javascript
     // Sinkronisasi scroll horizontal header, body, dan footer
     ```
+4. **Standar Zero-Outflow & Anti-Nama Personal (Kode Sumber & Pesan Commit)**:
+   * Dilarang keras menuliskan nama personal rekan pengembang, nama proyek/sistem eksternal referensi, maupun rujukan tata kelola internal AI (`.agents`, `RULESCODE.md`, `Pilar X`) pada komentar kode sumber (PHP, JS/TS, Blade, Vue, React, CSS, SQL) maupun di dalam saran pesan `git commit`. Penyebutan kepemilikan/audit hanya boleh ada di dalam folder `.agents/`.
+5. **Standar Atomic Commit Per-Fitur / Per-Menu**:
+   * Jika working tree memuat perubahan dari `>= 2` fitur atau menu berbeda, **dilarang** hanya menyarankan 1 commit raksasa `git add .`. Pecah saran perintah menjadi `git add <file-spesifik>` + `git commit` terpisah per fitur/menu, dengan memastikan **100% berkas** pada `git status` terpetakan.
+   * Gunakan judul commit **1 baris ringkas (`<= 72` karakter)** dengan prefix konsisten (`Feat:`, `Fix:`, `Refactor:`, `Docs:`), dan masukkan berkas bersama (*shared file*) ke commit fitur pertama yang membutuhkannya agar setiap commit tetap utuh dan aman di-revert satuan.
 
 ---
 
@@ -148,4 +154,38 @@ Untuk menjaga keterbacaan jangka panjang, menekan konflik Git tim, dan mencegah 
 4. **Jaminan Mutlak Preservasi Logic & Output (*Zero Logic Drift*)**:
    * Pemecahan file atau ekstraksi modul **dilarang mengubah hasil kalkulasi, struktur payload JSON/API, status HTTP, urutan data, maupun tampilan UI**; perilaku sebelum dan sesudah wajib 100% identik.
    * Jalankan verifikasi otomatis `node .agents/scripts/check-file-size.mjs --changed` (atau skrip lokal proyek jika tersedia) sebelum menyerahkan kode.
+
+---
+
+## 8. Pre-Flight Flow-Code Atlas, *Zero-Bypass Hulu-ke-Hilir* & Continuous Flow Enrichment (Wajib Saat Uji Browser / E2E Lintas-Proyek)
+Untuk mempercepat pengujian E2E / Playwright visual, menekan konsumsi token, mencegah pola lambat (*buka browser -> mentok di modal/selector tak terduga -> tutup browser -> baca kode -> ulang dari awal*), dan memastikan **0 alur hulu terlewat** di seluruh proyek:
+1. **Pelihara & Baca Blueprint Alur E2E Lintas-Menu (*Pre-Flight Atlas First*)**: Setiap proyek dengan alur E2E lintas-menu wajib memiliki 1 dokumen panduan visual lintas-menu (misal `.agents/knowledge/e2e-testing-flow-blueprint.md`) berisi diagram alur hulu-ke-hilir, peta `Tombol Aksi -> Modal/Dialog -> Selector DOM -> Berkas Kode -> Endpoint -> Tabel DB`, dan katalog jebakan testing (*gotchas*). Sebelum membuka browser, AI wajib membaca blueprint ini agar eksekusi browser berjalan **single-pass tanpa tutup-buka ulang**.
+2. **Disiplin Mutlak *Zero-Bypass Hulu-ke-Hilir***: Setiap transisi status yang memiliki tombol/fitur nyata di antarmuka admin **wajib diuji nyata lewat UI dari hulu ke hilir** - dilarang memakai jalan pintas SQL untuk melompati langkah hulu (misal menembak status transit/delivery via SQL alih-alih menjalankan proses penjadwalan & cetak manifest di UI) karena hal itu menyembunyikan bug integrasi antar-menu. Bantuan SQL manual hanya sah untuk prasyarat eksternal/waktu/flag akun (seperti saldo uji, flag role/agen, simulasi kadaluarsa, atau event dari aplikasi luar).
+3. **Validasi Prasyarat Server & Data DB (`SELECT`-Only)**: Cek sebelum eksekusi bahwa dev server aktif, data master/jadwal/tarif/promo/voucher yang akan dipakai benar-benar aktif dan valid pada tanggal uji, serta status akun uji (role/flag/saldo) sesuai skenario.
+4. **Kunci Titik Pause & Kebijakan Retensi Data Uji**: Tetapkan sejak awal titik jeda (*pause*) untuk aksi manual/DB eksternal dan apakah data transaksi hasil uji akan langsung dibersihkan atau dipertahankan sementara untuk uji modul hilir (misal seluruh modul Laporan Keuangan).
+5. **Continuous Flow & Atlas Enrichment Pasca-Testing**: Setiap kali sesi testing (manual, Tier 1, maupun Playwright) menemukan atau menguji alur, modal, tombol/selector, jebakan (*gotcha*), atau pembaruan aturan bisnis yang belum tercatat atau masih usang di *Pre-Flight Atlas* maupun dokumentasi menu terkait, agen **WAJIB langsung memperbarui keduanya** dan menjalankan sinkronisasi/sanitasi dokumentasi sebelum menutup sesi testing.
+6. **Standar Visual Chrome 100% Fit Layar & Anti-Save Password**: Setiap uji visual Playwright wajib memakai jendela **100% maximized fit** (CDP `Browser.setWindowBounds({ windowState: 'maximized' })` lalu cocokkan `page.setViewportSize` ke `window.outerWidth` x `window.outerHeight - 110` di MCP, atau `--start-maximized` + `viewport: null` di standalone; dilarang hardcode `setViewportSize(1440, 900)` yang memotong layar laptop DPI) serta **dilarang pernah menekan `Save`** pada popup *"Save password?"* Chrome.
+7. **Zero-Overlap**: Detail kredensial, skrip teknis, dan daftar file spesifik proyek tetap disimpan di workflow/dokumentasi lokal proyek masing-masing (misal `.agents/workflows/playwright-testing.md`).
+
+---
+
+## 9. Penegasan Ulang Visual Pasca-Development: Diagram Before vs. After, Cakupan Data Nyata & Cek Paritas Detail Referensi
+Karena rencana (*planning*) sebelum coding sering dibaca sekilas oleh pengguna, setiap kali **development fitur baru, perubahan filter/query, atau perbaikan bug selesai dikerjakan**, agen **WAJIB menyajikan 3 blok penegasan ulang pasca-development** di respon akhir (bersifat *additive* tanpa mengulang atau tumpang tindih dengan Review Gate sebelum coding):
+1. **Diagram Visual Before vs. After (`mermaid` `flowchart LR` / `TD`)**: Gambarkan ringkas alur perilaku sistem **SEBELUM** perubahan vs **SESUDAH** perubahan agar pengguna langsung menangkap inti perubahan secara visual dalam 5 detik.
+2. **Tabel Perbandingan Before vs. After & Cakupan Data Nyata (*Scope & Filter Reality Check*)**:
+   - Wajib mencantumkan kolom: **`Aspek / Filter / Fitur | Sebelum (Before) | Sesudah (After) | Data yang Tampil vs. Sengaja Dikecualikan`**.
+   - Nyatakan secara gamblang batasan filter/channel/status aktual di kode (contoh: *"Semua channel `order_from` (Outlet, Online, Agent, OTA) & semua status (Unpaid/Pending/Paid/Cancel) tampil, bukan hanya Go Show/Outlet saja"*), sehingga tidak ada lagi salah paham akibat filter tersembunyi.
+3. **Tabel Cek Paritas Detail Sistem Referensi (*Reference Parity Check* - Wajib Bila Mengadopsi / Memperbaiki Fitur dari Sistem Lama atau Modul Serumpun)**:
+   - Wajib mencantumkan kolom: **`Detail / Field / Kolom Kunci | Sistem Referensi / Ekspektasi | Kondisi di Sistem Saat Ini | Status (Sudah Sinkron / Ditambahkan / Sengaja Beda)`**.
+   - Sorot detail granular yang rawan terlewat (contoh: pemecahan `order_via` Mobile menjadi `Android` / `iOS` via kolom `device_type`, kolom nominal/diskon, status default, atau tombol aksi di modul serumpun) agar tidak ada satu pun detail penting yang tertinggal diam-diam.
+4. **Anti-Bloat Guard**: Untuk revisi mikro (perbaikan typo 1 baris, warna, atau padding CSS kecil), lewati diagram Mermaid & tabel paritas dan cukup tampilkan tabel mini 2 baris (`Before | After`). **Wajib penuh (Diagram + Tabel Cakupan + Cek Paritas bila ada referensi)** untuk setiap fitur baru, perubahan query/filter/status, perubahan alur bisnis, maupun fix-bug multi-file.
+
+---
+
+## 10. Protokol Docs-First Retrieval, Sibling-Menu Reference-First & Blast-Radius Check
+Untuk menghemat token, menjaga konsistensi pola antar-modul, dan mencegah regresi komponen bersama pada proyek lintas stack:
+1. **Docs-First Retrieval (Anti Blind-Search)**: Sebelum melakukan `grep` liar ke seluruh repositori, baca dulu dokumentasi modul/menu terkait (`.agents/menu-docs/`, `README` modul, atau `graphify-out/` bila tersedia) sebagai peta target berkas.
+2. **Sibling-Menu Reference-First (*Delta-Only Mindset*)**: Saat membangun atau memperbaiki halaman/modul yang punya saudara terdekat di proyek yang sama (misal laporan baru, modul CRUD baru, atau halaman dashboard sejenis), baca lebih dulu pola terverifikasi dari modul saudara tersebut lalu kerjakan hanya penyesuaian (*delta*) spesifik modul target.
+3. **Shared Blast-Radius Check**: Bila perubahan menyentuh tabel, service, helper, modal, atau komponen bersama (`shared/`), periksa daftar seluruh pemakai (*consumers*) atau peta dependensi sebelum mengedit agar 0 regresi di halaman tetangga.
+4. **Self-Enrichment Pasca-Task**: Jika saat development atau QA ditemukan endpoint, file, modal, atau aturan bisnis baru yang belum tercatat pada dokumentasi modul/atlas proyek, langsung perbarui dokumentasi tersebut secara *additive* agar sesi berikutnya tetap akurat tanpa ulang baca dari nol.
 

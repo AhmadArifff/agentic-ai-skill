@@ -292,3 +292,24 @@ Aturan ini **komplementer** (tidak tumpang tindih) dengan **Bagian 13** (khusus 
 3. **Kontrak Parameter Eksplisit (*No Hidden Globals*) & Jaminan Preservasi Perilaku**:
    * Setiap modul/komponen bersama wajib menerima selector, state, dan callback melalui props atau objek konfigurasi eksplisit (`opts.tableSelector`, `onSuccess`), **dilarang** meng-hardcode ID DOM tunggal di dalam helper bersama.
    * Pemecahan file **dilarang mengubah perilaku event, format nilai, maupun tampilan UI yang sudah berjalan**. Verifikasi ukuran berkas melalui `node .agents/scripts/check-file-size.mjs --changed`.
+
+---
+
+## 17. Standar Relative-Path Endpoint AJAX/JSON & Anti Mixed-Content HTTPS
+
+Di lingkungan staging/production yang berjalan di belakang reverse proxy HTTPS (Nginx, Cloudflare, Vercel, Load Balancer), URL absolut `http://...` (misal hasil `url(...)` / `route(...)` tanpa `, false` atau hardcode `http://localhost:...`) langsung diblokir browser modern sebagai **Mixed Content** sekaligus menyebabkan cookie sesi gagal terkirim (`credentials: "omit"`), padahal terlihat normal di lokal.
+
+1. **Wajib Relative Path untuk Endpoint Internal**:
+   * Seluruh endpoint `fetch`/AJAX, DataTables, konfigurasi JS (`window.*_CONFIG.endpoints`), atribut `data-*-url`, `<form action>` berbasis AJAX, serta URL internal pada payload JSON backend (`invoice_url`, `redirect_url`, `print_url`, `export_url`) **WAJIB** menggunakan relative path (`'/api/...'`, `route('...', [...], false)`, atau `window.location.origin`).
+2. **Audit Wajib Setiap Siklus**:
+   * Periksa pada tahap **Planning, Review, Development, Fix-Bug, dan Evaluasi** agar tidak ada URL internal absolut `http://` yang lolos ke produksi HTTPS.
+
+---
+
+## 18. Standar Pewarisan Elemen Tema Global (*Theme Element Consistency*) & Opt-In Input Guard
+
+1. **Pewarisan Komponen & Token Tema Global**:
+   * Halaman baru atau halaman serumpun **WAJIB** menggunakan kelas/komponen bawaan tema global proyek (label form, input, select, border, warna tombol utama) tanpa menimpa `color`, `font-weight`, atau `border-color` bawaan tema dengan hex hardcode lokal yang membuat tampilan antar-menu belang.
+   * Style lokal per halaman hanya digunakan untuk penyesuaian tata letak spesifik halaman (*spacing*, lebar kolom, atau komponen unik halaman).
+2. **Pola Reusable *Opt-In* Frontend Input Guard**:
+   * Untuk sanitasi input real-time lintas halaman (misal atribut `data-person-name` untuk membersihkan angka/simbol pada field Nama Orang sambil menjaga posisi kursor, dan merapikan spasi saat `blur`), muat 1 modul delegasi event *opt-in* di shared frontend tanpa menyalin regex lokal ke tiap halaman, dan **jangan pernah** menempelkannya ke field `username`, kode, alamat, atau catatan.

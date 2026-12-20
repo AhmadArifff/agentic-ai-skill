@@ -181,3 +181,14 @@ Untuk mencegah lahirnya *God-Service* atau *God-Controller* (`>= 2.000` baris) l
 4. **Jaminan Mutlak Preservasi Logic & Output (*Zero Logic Drift*)**:
    * Pemecahan file dilarang mengubah hasil perhitungan, struktur payload JSON, status HTTP, urutan data, atau perilaku transaksi.
    * Verifikasi batas ukuran berkas dengan `node .agents/scripts/check-file-size.mjs --changed` sebelum menyerahkan kode.
+
+---
+
+## 7. Integritas Kalkulasi Finansial (*Zero Hardcoded Fallback*) & Pola Reusable *Opt-In* Input Normalizer
+
+1. **Zero Hardcoded Business/Financial Fallback**:
+   * Semua kalkulasi tarif, harga, komisi, diskon, pajak, ongkir, refund, insentif, dan payout CPM wajib membaca 100% data real dari database/master/konfigurasi resmi.
+   * Dilarang keras memakai fallback angka buatan saat nilai master `0` atau `NULL` (misal `$commission > 0 ? $commission : 30.0`); kembalikan validasi terstruktur (`HTTP 422`) beserta pesan ramah pengguna yang meminta kelengkapan data master.
+2. **Pola Reusable *Opt-In* Input Normalizer & Validator**:
+   * Untuk jenis input berulang lintas form (contoh: Nama Orang yang harus bersih dari angka/simbol acak seperti `DADANG****` serta menormalisasi apostrof/tanda hubung menjadi spasi aman, atau Nomor HP/Telepon), pusatkan logika sanitasi dan aturan validasinya ke 1 helper + 1 rule reusable (`Support/PersonNameNormalizer`, `lib/validators/person-name.ts`) alih-alih copy-paste regex di tiap form.
+   * **Scope Guard Wajib (*Opt-In*)**: Terapkan hanya pada field yang relevan (misal Nama Pemesan/Penumpang/Pengirim/Pelanggan); **dilarang** menerapkan filter huruf-only pada field bisnis yang sah mengandung angka atau simbol (seperti `username`, kode voucher/promo, nomor plat, atau alamat).

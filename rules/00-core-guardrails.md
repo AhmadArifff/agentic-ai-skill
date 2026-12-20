@@ -213,6 +213,16 @@ Dokumen ini memuat **invarian mutlak** yang wajib dipatuhi oleh setiap AI Agent 
 
 ---
 
+## 19. Larangan Hardcode Nilai Fallback Perhitungan Bisnis & Finansial (*Zero Hardcoded Calculation*)
+1. **Wajib 100% Data Real dari Database / Master Pengaturan / Env**:
+   * Seluruh kalkulasi bisnis dan finansial (harga, tarif, komisi, diskon, biaya layanan, pajak, margin, denda, refund, insentif, maupun rate CPM/payout) **WAJIB** bersumber 100% dari data real pada database, master pengaturan, atau konfigurasi resmi.
+   * **DILARANG KERAS** menyematkan angka fallback hardcode secara diam-diam ketika kolom bernilai `0` atau `NULL` (contoh terlarang: `$commission > 0 ? $commission : 30.0`, default tarif fiktif, atau asumsi persentase buatan).
+2. **Transparansi & Guard Ketika Data Master Belum Diatur**:
+   * Jika parameter wajib bernilai `0` atau kosong: (a) tampilkan nilai real apa adanya (`0%` / `0`), (b) tampilkan peringatan visual yang ramah pengguna agar melengkapi data di menu Master terkait, dan (c) blokir eksekusi aksi finansial sensitif di backend (`HTTP 422`) agar tidak melahirkan transaksi keliru atau selisih antar-layanan.
+3. **Lifecycle Mandat**: Wajib diaudit pada tahap **Planning, Review, Development, Fix-Bug, dan Evaluasi** lintas stack (SSOT backend: [`rules/10-architecture.md`](./10-architecture.md) Bagian `7`).
+
+---
+
 ### Ringkasan Cepat: Do's and Don'ts
 
 | Area | ✅ WAJIB DILAKUKAN | ❌ DILARANG KERAS |
@@ -239,4 +249,6 @@ Dokumen ini memuat **invarian mutlak** yang wajib dipatuhi oleh setiap AI Agent 
 | **Klasifikasi Celah & Impact** | Fokus solusi ke `[CORE FLOW]`; pisahkan pelengkap `[DI LUAR CORE FLOW / OPSIONAL PELENGKAP]` + simulasi testing impact berbasis data nyata | Mencampur perbaikan opsional di luar core flow tanpa penjelasan dampak & ilustrasi uji data |
 | **Endpoint GET / DataTables** | Kembalikan data JSON murni bebas HTML; render badge/aksi di `columns[].render` JS dengan `escapeHtml()` (`10-architecture.md` Bag. 5 & `30-ui-frontend.md` Bag. 12) | Mengirim `<span class="badge">`, `<a>`, atau HTML mentah di payload JSON Service / JsonResource |
 | **Konsumsi Database View** | Baca definisi `CREATE VIEW` di dump SQL terbaru; gunakan `vm.*` tanpa join master ganda; hapus filter `>` prematur | Join ulang ke tabel master yang sudah ada di view (2x proses); filter kaku `vehicle_list_id > 0` yang menyembunyikan jadwal baru |
+| **Kalkulasi Bisnis & Finansial** | Baca 100% data real dari DB/master; jika `0`/kosong tampilkan jujur + warning UI + blokir aksi sensitif (`422`) | Menyisipkan angka fallback hardcode diam-diam (`$commission ?: 30.0`, tarif/diskon tebakan) |
+| **Endpoint Internal & HTTPS** | Pakai relative path (`'/api/...'`, `route(..., false)`) untuk AJAX/fetch, `data-*-url`, dan URL internal di payload JSON | Menulis URL absolut `http://...` / `url(...)` yang diblokir sebagai Mixed Content di server staging/prod HTTPS |
 | **Knowledge** | Catat setiap bug dan solusinya ke `knowledge/` | Mengabaikan dokumentasi problem-solving |
