@@ -160,6 +160,17 @@ const checks = [
         throw new Error(`AGENTS.md is ${agentsBytes} bytes (>= 24,000 byte Antigravity cap). Keep details in knowledge/catalog/*.md`);
       }
 
+      // Guard every rules/*.md against Antigravity's 24,000-byte per-file truncation cap
+      const rulesDir = path.join(__dirname, 'rules');
+      const oversizedRules = [];
+      for (const rf of fs.readdirSync(rulesDir).filter(f => f.endsWith('.md'))) {
+        const sz = fs.statSync(path.join(rulesDir, rf)).size;
+        if (sz >= 24000) oversizedRules.push(`${rf}(${sz}B)`);
+      }
+      if (oversizedRules.length) {
+        throw new Error(`Rule file(s) exceed 24,000-byte Antigravity truncation cap: ${oversizedRules.join(', ')}`);
+      }
+
       const catalogDir = path.join(__dirname, 'knowledge', 'catalog');
       if (!fs.existsSync(catalogDir)) {
         throw new Error('Missing knowledge/catalog/ modular cluster directory');

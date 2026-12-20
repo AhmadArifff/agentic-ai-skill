@@ -106,8 +106,8 @@ python -B skills/commercial-value-strategist/scripts/value_calc.py score --featu
 
 | Lapisan Always-On | Masalah di Prompt AI Biasa | Solusi Otomatis di Framework Ini |
 | :--- | :--- | :--- |
-| **`00` Core Guardrails** ([`00-core-guardrails.md`](./rules/00-core-guardrails.md)) | AI sembarangan ubah DB, hardcode secret/timezone, atau menimpa commit rekan tim | Proteksi Zero-Direct-CRUD, larangan hardcoded secret, timezone dinamis, & Co-Developer Guard (`git diff`/`git blame`). |
-| **`01` Core Flow vs. Edge-Case & File Cap** ([`01-workflow-discipline.md`](./rules/01-workflow-discipline.md)) | AI langsung koding tanpa review, lupa celah lapangan, atau menumpuk file jadi `>= 2.000` baris | Review Gate sebelum koding, pemisahan **`[CORE FLOW]`** vs **`[DI LUAR CORE FLOW / OPSIONAL]`**, Simulasi Data, Matriks Target, & batas file `<= 1.500` baris (*Rule of 2*, *Grandfather + Boy Scout*, `check-file-size.mjs`). |
+| **`00` Core Guardrails & Production Hardening** ([`00-core-guardrails.md`](./rules/00-core-guardrails.md)) | AI sembarangan ubah DB, hardcode fallback angka finansial, atau URL absolut `http://` yang mati di HTTPS | Proteksi Zero-Direct-CRUD, **Zero Hardcoded Calculation (`HTTP 422`)**, **Relative-Path Anti Mixed-Content HTTPS**, timezone dinamis, & Co-Developer Guard. |
+| **`01` Core Flow, File Cap & Post-Dev Recap** ([`01-workflow-discipline.md`](./rules/01-workflow-discipline.md)) | AI langsung koding, menumpuk file `>= 2.000` baris, commit campur aduk, atau hasil akhir sulit diverifikasi | Review Gate **`[CORE FLOW]`** vs **`[OPSIONAL]`**, batas `<= 1.500` baris (`check-file-size.mjs`), **Atomic Commit + Zero-Outflow**, **Docs-First / Sibling-Ref**, **Post-Dev Mermaid Recap + Scope/Parity Check**, & **Pre-Flight E2E Atlas**. |
 | **`02` Personal Cognitive Mentor** ([`02-cognitive-mentor.md`](./rules/02-cognitive-mentor.md)) | AI cuma lempar kode jadi tanpa menjelaskan akar sebab sehingga developer mudah lupa | Wajib **4-Pilar Reasoning** (Apa Masalah -> Kenapa -> Bagaimana + Analogi -> Solusi + Inti Ingatan), Internet-First, uji paritas Antigravity vs Claude, & Global Learning Vault. |
 | **`03` Commercial Core-Value** ([`03-commercial-value-lens.md`](./rules/03-commercial-value-lens.md)) | Fitur rapi secara kode tetapi gagal menghasilkan uang atau tekor biaya API | Wajib **Money Path** lintas 5 arketipe (Clip Content Reward CPM, SaaS Margin, E-Commerce AOV, B2B Revenue Protection, Agency ROI) + kalkulator deterministik `value_calc.py`. |
 
@@ -116,10 +116,10 @@ python -B skills/commercial-value-strategist/scripts/value_calc.py score --featu
 ## 2. Arsitektur Zero-Truncation & Struktur Direktori
 
 Framework ini menerapkan **Standar Modular Zero-Loss** agar hemat token dan bebas pemotongan konteks di semua platform:
-- **`AGENTS.md` Core Router (< 20 KB, cap 24 KB)**: Menjaga **0 byte terpotong** saat dimuat otomatis oleh Antigravity/Codex/Cursor.
+- **`AGENTS.md` Core Router (< 18 KB) & Semua `rules/*.md` (< 24 KB)**: Menjaga **0 byte terpotong** saat dimuat otomatis oleh Antigravity/Codex/Cursor serta bebas duplikasi di `~/.gemini/config/rules/`.
 - **7 Katalog Klaster (`knowledge/catalog/01..07-*.md`)**: Memecah rincian 86 skill + Matriks Keputusan per domain.
 - **Trigger-Only Frontmatter `SKILL.md` (`<= 320 char`)**: Memangkas beban token awal ~61% sambil mempertahankan **100% instruksi rinci utuh** di body `SKILL.md` dan `references/`.
-- **Auto-Threshold Scaling Alarm (`test-system.js` Check #8)**: Memantau otomatis kapasitas (`AGENTS.md >= 18 KB`, klaster `> 30 skill`, Zona Kuning `>= 28K char`, Zona Merah `>= 38K char`) agar pemecahan lanjutan terukur.
+- **Auto-Threshold Scaling Alarm (`test-system.js` Check #8)**: Memantau otomatis kapasitas (`AGENTS.md >= 18 KB`, setiap `rules/*.md < 24 KB`, klaster `> 30 skill`, Zona Kuning `>= 28K char`, Zona Merah `>= 38K char`) agar pemecahan lanjutan terukur.
 
 ```text
 .
