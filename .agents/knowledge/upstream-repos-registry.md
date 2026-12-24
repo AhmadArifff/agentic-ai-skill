@@ -1,11 +1,11 @@
 # Upstream GitHub & Open-Source Skills Registry
 
-Dokumen ini adalah **daftar induk permanen** seluruh **42 skill eksternal (dari 86 total skill)** di Master Hub `agentic AI`. Tujuannya agar alamat repositori GitHub resmi, lisensi, mode penyimpanan lokal, dan perintah `git clone` / instalasi penuhnya **tidak pernah hilang** meskipun folder clone sementara di `scratch/` dibersihkan demi menjaga repositori hub tetap ramping.
+Dokumen ini adalah **daftar induk permanen** seluruh **43 skill eksternal (dari 87 total skill)** di Master Hub `agentic AI`. Tujuannya agar alamat repositori GitHub resmi, lisensi, mode penyimpanan lokal, dan perintah `git clone` / instalasi penuhnya **tidak pernah hilang** meskipun folder clone sementara di `scratch/` dibersihkan demi menjaga repositori hub tetap ramping.
 
-> **Ringkasan Komposisi 86 Skill Hub**:
+> **Ringkasan Komposisi 87 Skill Hub**:
 > - **8 skill Hybrid (`~/`)**: Clone git aktif (penuh atau sparse) sudah tersimpan di `C:\Users\ASUS\` (`~/`) + paket ringan di `skills/<nama>/`.
 > - **26 skill Full Embedded (`skills/`)**: Skrip, modul, dan template inti sudah disalin utuh ke `skills/<nama>/` (tetap bisa di-clone penuh dari GitHub jika butuh contoh/runtime tambahan di proyek tertentu).
-> - **8 skill On-Demand (`skills/` ringan)**: Hanya menyimpan `SKILL.md`, referensi, dan helper CLI di `skills/<nama>/`; clone/install engine penuh dilakukan langsung pada proyek target yang membutuhkannya.
+> - **9 skill On-Demand (`skills/` ringan)**: Hanya menyimpan `SKILL.md`, referensi, dan helper CLI di `skills/<nama>/`; clone/install engine penuh dilakukan langsung pada proyek target yang membutuhkannya.
 > - **44 skill Bawaan & Katalog Library Hub**: Bukan repo `git clone` terpisah (10 `threejs-*`, 9 UI/motion library guides, 6 `antislop*`, 4 `_jutsu`/`paint`/`cast`/`design-dna`, 15 core engineering/governance/QA/ML/3D/cognitive-mentor/commercial-value-strategist).
 
 ---
@@ -62,7 +62,7 @@ Skrip dan modul intinya sudah tersedia lengkap di dalam `skills/<nama>/`. Gunaka
 
 ---
 
-## 3. Lightweight / On-Demand Skills (8 Skill)
+## 3. Lightweight / On-Demand Skills (9 Skill)
 
 Engine atau model AI berukuran besar (GB-an) maupun toolkit CLI/MCP yang sengaja tidak di-clone permanen ke hub agar penyimpanan lokal tetap bersih. Jalankan perintah clone/install langsung di mesin/proyek target saat dibutuhkan:
 
@@ -76,6 +76,7 @@ Engine atau model AI berukuran besar (GB-an) maupun toolkit CLI/MCP yang sengaja
 | 40 | `mocha` | `https://github.com/Orange-3DV-Team/MoCha` | Upstream Research License | `skills/mocha/` | `git clone https://github.com/Orange-3DV-Team/MoCha.git` |
 | 41 | `supabase` | `https://github.com/supabase/agent-skills` | MIT | `skills/supabase/` | `git clone https://github.com/supabase/agent-skills.git` / `npx supabase` |
 | 42 | `voxcpm` | `https://github.com/OpenBMB/VoxCPM` | Apache-2.0 | `skills/voxcpm/` | `git clone https://github.com/OpenBMB/VoxCPM.git` / `pip install voxcpm` |
+| 43 | `unlimited-svg` | `https://github.com/baidu/Unlimited-SVG` | MIT (code); verify HF model card for weight redistribution | `skills/unlimited-svg/` | `git clone https://github.com/baidu/Unlimited-SVG.git` / HF `baidu/Unlimited-SVG` |
 
 ---
 

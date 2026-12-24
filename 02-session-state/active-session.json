@@ -2,8 +2,8 @@
   "$schema": "./schema.yaml",
   "session_id": "sess-agentic-ai-master-dev",
   "project_name": "agentic-ai-skill",
-  "exported_at": "2026-12-06T11:15:00Z",
-  "primary_goal": "Pengembangan Ekosistem Multi-Agent Orchestration (86 Skills, 24 Roles, 35 Verified Cases) + Cognitive Mentor & Commercial Core-Value Always-On Layers + Modernisasi Skill Berprotokol Internet Research-First (Wave 1 Database + Supabase selesai; Wave 2-5 dalam tracking)",
+  "exported_at": "2026-12-25T06:35:00Z",
+  "primary_goal": "Pengembangan Ekosistem Multi-Agent Orchestration (87 Skills, 24 Roles, 35 Verified Cases) + Cognitive Mentor & Commercial Core-Value Always-On Layers + Production Hardening Suite + Modernisasi Skill Berprotokol Internet Research-First (Wave 1 Database + Supabase selesai; Wave 2-5 dalam tracking)",
   "current_stage": "building",
   "locked_constraints": [
     "Wajib menggunakan relative path di seluruh dokumentasi dan skill links",
@@ -108,6 +108,13 @@
       "id": "task-014",
       "title": "Commercial Core-Value & Money-Path Layer: rules/03-commercial-value-lens.md + Skill #86 (commercial-value-strategist) + value_calc.py CLI + Global Core-Flow/Edge-Case Promotion",
       "owner_role": "business-sales-manager",
+      "status": "done",
+      "rework_iteration_count": 0
+    },
+    {
+      "id": "task-015",
+      "title": "Add Skill #87 (unlimited-svg / baidu/Unlimited-SVG) Lightweight On-Demand Package + CPU-safe svg_helper.py + 3-Way Sync",
+      "owner_role": "ml-vision-engineer",
       "status": "done",
       "rework_iteration_count": 0
     }

@@ -1,13 +1,13 @@
 # Agentic AI: Universal Multi-Agent Orchestration & Governance Hub
 
-![Skills](https://img.shields.io/badge/Skills-86_Modular-2563EB?style=flat-square)
+![Skills](https://img.shields.io/badge/Skills-87_Modular-2563EB?style=flat-square)
 ![Roles](https://img.shields.io/badge/Roles-24_Across_4_Tiers-0F766E?style=flat-square)
 ![Personas](https://img.shields.io/badge/Expert_Personas-16_Mental_Models-7C3AED?style=flat-square)
 ![Case-Bank](https://img.shields.io/badge/Verified_Cases-35_Dual_Approved-059669?style=flat-square)
 ![Compatibility](https://img.shields.io/badge/Agents-Antigravity_%7C_Claude_Code_%7C_Codex_%7C_Cursor_%7C_Windsurf_%7C_Copilot_%7C_Gemini_CLI-111827?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-D97706?style=flat-square)
 
-**Universal Master Hub** untuk mengubah AI coding agent Anda menjadi tim engineering, desain, QA, video/3D studio, sekaligus mentor dan strategis komersial yang disiplin. Dibangun di atas siklus **OODA (Observe -> Orient -> Decide -> Act)**, pemisahan tegas **Builder vs. Reviewer (*No Self-Review*)**, **4 Pilar Always-On (`00`-`03`)**, **16 Expert Personas DNA**, **24 Peran Spesialis**, dan **86 Skill Modular** yang siap dipasang di **semua platform AI coding modern**.
+**Universal Master Hub** untuk mengubah AI coding agent Anda menjadi tim engineering, desain, QA, video/3D studio, sekaligus mentor dan strategis komersial yang disiplin. Dibangun di atas siklus **OODA (Observe -> Orient -> Decide -> Act)**, pemisahan tegas **Builder vs. Reviewer (*No Self-Review*)**, **4 Pilar Always-On (`00`-`03`)**, **16 Expert Personas DNA**, **24 Peran Spesialis**, dan **87 Skill Modular** yang siap dipasang di **semua platform AI coding modern**.
 
 ---
 
@@ -15,13 +15,13 @@
 
 | Komponen | Kapasitas Saat Ini | Single Source of Truth |
 | :--- | :---: | :--- |
-| **Skill Modular** | **86 Skills** | 42 repo GitHub/open-source ([upstream-repos-registry.md](./knowledge/upstream-repos-registry.md)) + 44 bawaan hub; terbagi rapi ke **7 klaster modular** ([knowledge/catalog/](./knowledge/catalog/)) |
+| **Skill Modular** | **87 Skills** | 43 repo GitHub/open-source ([upstream-repos-registry.md](./knowledge/upstream-repos-registry.md)) + 44 bawaan hub; terbagi rapi ke **7 klaster modular** ([knowledge/catalog/](./knowledge/catalog/)) |
 | **Hirarki Peran** | **24 Roles** | 4 tier (`5 Orchestration`, `9 Builders`, `7 Reviewers`, `3 Governance`) di [`01-roles/`](./01-roles/) |
 | **Expert Personas DNA** | **16 Personas** | Model mental kelas dunia untuk mengeliminasi AI slop di [`01-roles/EXPERT_PERSONAS_DNA.md`](./01-roles/EXPERT_PERSONAS_DNA.md) |
 | **Aturan Always-On & Domain** | **14 Rules** | 4 pilar inti always-on (`00` Guardrails, `01` Core Flow/Edge-Case, `02` Cognitive Mentor, `03` Commercial Core-Value) + 10 aturan domain (`10`..`50`) |
 | **SOP & Blueprint** | **10 Workflows + 16 Knowledge** | Review Gate, Post-Dev QA, Add-New-Skill + Auto-Threshold Scaling Alarm, & playbook enterprise |
 | **Memori Organisasi** | **35 Verified Cases** | Pola produksi dual-approval (`qa-engineer` + `tech-critic`) di [`04-case-bank/`](./04-case-bank/) + 46 studi kasus bug di [`knowledge/bug-cases.md`](./knowledge/bug-cases.md) |
-| **Child Spoke Scaffolder** | **10 Presets** | Generator `.agents/` untuk proyek baru (`npm run spoke:scaffold`, 176 referensi skill tervalidasi) |
+| **Child Spoke Scaffolder** | **10 Presets** | Generator `.agents/` untuk proyek baru (`npm run spoke:scaffold`, 180 referensi skill tervalidasi) |
 | **Konteks & Kesehatan** | **0 Byte Terpotong** | `AGENTS.md` Core Router (< 24 KB cap) + frontmatter `SKILL.md <= 320 char` + `npm run test:system` **8/8 PASS** |
 
 ### Cocok Untuk Siapa?
@@ -56,9 +56,9 @@ npm run case:validate
 
 | Platform AI Agent | File Entry Auto-Load | Cara Install Global / Per Proyek |
 | :--- | :--- | :--- |
-| **Google Antigravity** | `AGENTS.md` + `~/.gemini/config/` | Jalankan `node scripts/sync-global-and-spoke.js` (otomatis sync `AGENTS.md`, rules `00`-`03`, 7 katalog, & 86 skill ke `~/.gemini/config/`). |
-| **Claude Code** | `CLAUDE.md` + `~/.claude/skills/` | Jalankan `node scripts/sync-global-and-spoke.js --target claude` (otomatis sync rules, katalog, & 86 skill ke `~/.claude/` tanpa menimpa `CLAUDE.md` lama Anda). |
-| **OpenAI Codex CLI** | `AGENTS.md` + `~/.codex/skills/` | Jalankan `node scripts/sync-global-and-spoke.js --target codex` (otomatis sync rules, katalog, & 86 skill ke `~/.codex/`). |
+| **Google Antigravity** | `AGENTS.md` + `~/.gemini/config/` | Jalankan `node scripts/sync-global-and-spoke.js` (otomatis sync `AGENTS.md`, rules `00`-`03`, 7 katalog, & 87 skill ke `~/.gemini/config/`). |
+| **Claude Code** | `CLAUDE.md` + `~/.claude/skills/` | Jalankan `node scripts/sync-global-and-spoke.js --target claude` (otomatis sync rules, katalog, & 87 skill ke `~/.claude/` tanpa menimpa `CLAUDE.md` lama Anda). |
+| **OpenAI Codex CLI** | `AGENTS.md` + `~/.codex/skills/` | Jalankan `node scripts/sync-global-and-spoke.js --target codex` (otomatis sync rules, katalog, & 87 skill ke `~/.codex/`). |
 | **Sync Semua Sekaligus** | Antigravity + Claude + Codex | Jalankan `node scripts/sync-global-and-spoke.js --target all`. |
 | **Cursor IDE** | `AGENTS.md` / `.cursor/rules/` | Buka folder repo langsung (Cursor otomatis membaca `AGENTS.md`), atau salin `AGENTS.md` & `rules/00..03-*.md` ke `.cursor/rules/` proyek Anda. |
 | **Windsurf / Cascade** | `AGENTS.md` / `.windsurfrules` | Arahkan `.windsurfrules` ke `AGENTS.md` atau jalankan `npm run spoke:scaffold -- --target /path/proyek` untuk memasang `.agents/` di proyek target. |
@@ -117,7 +117,7 @@ python -B skills/commercial-value-strategist/scripts/value_calc.py score --featu
 
 Framework ini menerapkan **Standar Modular Zero-Loss** agar hemat token dan bebas pemotongan konteks di semua platform:
 - **`AGENTS.md` Core Router (< 18 KB) & Semua `rules/*.md` (< 24 KB)**: Menjaga **0 byte terpotong** saat dimuat otomatis oleh Antigravity/Codex/Cursor serta bebas duplikasi di `~/.gemini/config/rules/`.
-- **7 Katalog Klaster (`knowledge/catalog/01..07-*.md`)**: Memecah rincian 86 skill + Matriks Keputusan per domain.
+- **7 Katalog Klaster (`knowledge/catalog/01..07-*.md`)**: Memecah rincian 87 skill + Matriks Keputusan per domain.
 - **Trigger-Only Frontmatter `SKILL.md` (`<= 320 char`)**: Memangkas beban token awal ~61% sambil mempertahankan **100% instruksi rinci utuh** di body `SKILL.md` dan `references/`.
 - **Auto-Threshold Scaling Alarm (`test-system.js` Check #8)**: Memantau otomatis kapasitas (`AGENTS.md >= 18 KB`, setiap `rules/*.md < 24 KB`, klaster `> 30 skill`, Zona Kuning `>= 28K char`, Zona Merah `>= 38K char`) agar pemecahan lanjutan terukur.
 
@@ -141,8 +141,8 @@ Framework ini menerapkan **Standar Modular Zero-Loss** agar hemat token dan beba
 ├── 05-spoke-template/               # Starter pack .agents/ untuk proyek anak
 ├── rules/                           # 14 aturan modular (00..03 always-on + 10..50 domain)
 ├── workflows/                       # 10 SOP operasional (task-review, post-dev-qa, add-new-skill, dll.)
-├── knowledge/                       # 16 blueprints + catalog/01..07-*.md (katalog modular 86 skill)
-├── skills/                          # 86 skill terstruktur (SKILL.md + references/ + scripts/)
+├── knowledge/                       # 16 blueprints + catalog/01..07-*.md (katalog modular 87 skill)
+├── skills/                          # 87 skill terstruktur (SKILL.md + references/ + scripts/)
 ├── scripts/                         # sync-global-and-spoke.js (--target), scaffold-spoke.js, check-file-size.mjs, qa-kernel.php
 └── .agents/                         # Mirror internal sinkronisasi hub (rules, workflows, knowledge, skills, stubs)
 ```
@@ -244,9 +244,9 @@ Untuk mengeliminasi respon generik (*AI slop*) dan menjamin ketajaman penalaran 
 
 ---
 
-## 5. Ekosistem 86 Skill Terdaftar (7 Klaster Modular)
+## 5. Ekosistem 87 Skill Terdaftar (7 Klaster Modular)
 
-Seluruh **86 skill** menggunakan *progressive disclosure* (frontmatter trigger `<= 320 char` + instruksi penuh di body & `references/`) dan dikelompokkan ke dalam **7 berkas katalog modular** lengkap dengan **Matriks Keputusan (*Zero-Overlap Routing*)**:
+Seluruh **87 skill** menggunakan *progressive disclosure* (frontmatter trigger `<= 320 char` + instruksi penuh di body & `references/`) dan dikelompokkan ke dalam **7 berkas katalog modular** lengkap dengan **Matriks Keputusan (*Zero-Overlap Routing*)**:
 
 | Klaster | Jml | Skill Kunci di Dalam Klaster | Katalog Lengkap & Matriks Keputusan |
 | :--- | :-: | :--- | :--- |
@@ -254,7 +254,7 @@ Seluruh **86 skill** menggunakan *progressive disclosure* (frontmatter trigger `
 | **02. 3D WebGL, Three.js, Diorama & Game** | 15 | `3d-configurator-simulator`, `diorama`, `teardown`, `ohmygame-studio`, `pixelfx`, + 10 modul `threejs-*` (`fundamentals`, `geometry`, `materials`, `lighting`, `textures`, `animation`, `loaders`, `shaders`, `postprocessing`, `interaction`) | [`knowledge/catalog/02-3d-webgl-game.md`](./knowledge/catalog/02-3d-webgl-game.md) |
 | **03. UI Systems, Animasi Web & Brand** | 14 | `shadcn-ui`, `untitled-ui`, `magic-ui`, `21st-dev`, `react-bits`, `animate-ui`, `motion`, `animejs`, `logo-design`, `design-dna`, `paint`, `cast`, `posewear`, `_jutsu` | [`knowledge/catalog/03-ui-animation-brand.md`](./knowledge/catalog/03-ui-animation-brand.md) |
 | **04. Core Fullstack, DB, Security & QA** | 11 | `backend`, `frontend`, `database-architect`, `supabase`, `defensive-security-review`, `pm`, `qa`, `playwright`, `playwright-skill`, `excel-export`, `webbrain` | [`knowledge/catalog/04-core-fullstack-db-qa.md`](./knowledge/catalog/04-core-fullstack-db-qa.md) |
-| **05. AI Media/LLM, Diagram & Observability** | 8 | `archify`, `stack-diagram`, `graphify`, `ml-vision`, `comfyui`, `edge0`, `clipy`, `habblaud` | [`knowledge/catalog/05-ai-diagrams-observability.md`](./knowledge/catalog/05-ai-diagrams-observability.md) |
+| **05. AI Media/LLM, Diagram & Observability** | 9 | `archify`, `stack-diagram`, `graphify`, `ml-vision`, `comfyui`, `edge0`, `unlimited-svg`, `clipy`, `habblaud` | [`knowledge/catalog/05-ai-diagrams-observability.md`](./knowledge/catalog/05-ai-diagrams-observability.md) |
 | **06. Anti-Slop Quality & UI Makeover** | 7 | `antislop`, `antislop-ui`, `antislop-copywriting`, `antislop-human`, `antislop-layoutmobile`, `antislop-code`, `unslop` | [`knowledge/catalog/06-antislop-quality.md`](./knowledge/catalog/06-antislop-quality.md) |
 | **07. Governance, Mentor & Commercial** | 5 | `agentic-ai`, `goal-tracker`, `tech-critic`, `cognitive-mentor`, `commercial-value-strategist` | [`knowledge/catalog/07-governance-mentor-commercial.md`](./knowledge/catalog/07-governance-mentor-commercial.md) |
 
@@ -264,13 +264,13 @@ Seluruh **86 skill** menggunakan *progressive disclosure* (frontmatter trigger `
 - **Enterprise B2B / ERP / Laravel + MySQL**: `backend` + `database-architect` + `excel-export` + `defensive-security-review` + `qa` + `playwright` + `cognitive-mentor`.
 - **3D Interactive / Diorama / Game Studio**: `diorama` / `teardown` / `3d-configurator-simulator` + `threejs-*` + `earshot` + `pixelfx` + `ohmygame-studio`.
 
-> **Daftar Induk 42 Repo Upstream**: Seluruh alamat GitHub resmi, lisensi, mode penyimpanan Hybrid (`~/`) vs Embedded vs On-Demand, dan perintah instalasi penuh tercatat di [`knowledge/upstream-repos-registry.md`](./knowledge/upstream-repos-registry.md).
+> **Daftar Induk 43 Repo Upstream**: Seluruh alamat GitHub resmi, lisensi, mode penyimpanan Hybrid (`~/`) vs Embedded vs On-Demand, dan perintah instalasi penuh tercatat di [`knowledge/upstream-repos-registry.md`](./knowledge/upstream-repos-registry.md).
 
 ---
 
 ## 6. Hub-and-Spoke Child Project Scaffolding (`npm run spoke:scaffold`)
 
-Ingin menerapkan framework ini ke proyek baru atau proyek eksisting tanpa menyalin 86 folder skill secara manual? Gunakan scaffolder otonom:
+Ingin menerapkan framework ini ke proyek baru atau proyek eksisting tanpa menyalin 87 folder skill secara manual? Gunakan scaffolder otonom:
 
 ```bash
 # Mode interaktif (memilih tipe proyek, database, arsitektur, & alur Git)
@@ -320,7 +320,7 @@ Jalankan `npm run case:list` atau buka [`04-case-bank/index.json`](./04-case-ban
 2. **Standard Operating Workflows ([`workflows/`](./workflows/))**:
    - `task-review-protocol.md` (7 Pilar + `3A` Matriks Target + `3B` Core Flow/Edge-Case), `post-dev-qa.md`, `new-module.md`, `new-prd-feature.md`, `new-report.md`, `add-db-column.md`, `fix-403.md`, `multi-device-collaboration.md`, `playwright-testing.md`, `add-new-skill.md` (SOP tambah skill + Auto-Threshold Scaling Alarm).
 3. **Knowledge Blueprints ([`knowledge/`](./knowledge/))**:
-   - `catalog/01..07-*.md` (7 klaster modular 86 skill), `upstream-repos-registry.md`, `commercial-value-playbooks.md`, `personal-learning-vault-template.md`, `saas-agentic-office-blueprint.md`, `skill-modernization-tracker.md`, `hub-and-spoke-sync.md`, `spoke-adoption-guide.md`, `team-alignment-framework.md`, `stored-procedures-and-views.md`, `financial-ledger-transactions.md`, `web3-client-architecture.md`, `video-retention-engineering.md`, `production-db-sync.md`, `payment-logistics-integrations.md`, `bug-cases.md`, & `README.md`.
+   - `catalog/01..07-*.md` (7 klaster modular 87 skill), `upstream-repos-registry.md`, `commercial-value-playbooks.md`, `personal-learning-vault-template.md`, `saas-agentic-office-blueprint.md`, `skill-modernization-tracker.md`, `hub-and-spoke-sync.md`, `spoke-adoption-guide.md`, `team-alignment-framework.md`, `stored-procedures-and-views.md`, `financial-ledger-transactions.md`, `web3-client-architecture.md`, `video-retention-engineering.md`, `production-db-sync.md`, `payment-logistics-integrations.md`, `bug-cases.md`, & `README.md`.
 4. **Scaffolding Stubs & Navigasi Lokal**:
    - [`.agents/stubs/`](./.agents/stubs/) (`controller.stub`, `service.stub`, `repository.stub`) dan [`.agents/README.md`](./.agents/README.md).
 

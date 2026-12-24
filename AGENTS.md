@@ -1,6 +1,6 @@
 # AGENTS.md: Multi-Agent Orchestration & Governance System (Agentic AI)
 
-> **Universal Agentic Entry File (< 24 KB Zero-Truncation Core Router)**: File ini dibaca otomatis pada setiap sesi baru di Antigravity, Claude Code, Codex, dan Cursor. Seluruh 4-tier peran, 13 aturan inti always-on, Mandatory Delivery Gate, dan peta **86 katalog skill** terhubung ke katalog klaster modular di [`knowledge/catalog/`](./knowledge/catalog/) agar **0 byte terpotong** oleh batas baca 24 KB.
+> **Universal Agentic Entry File (< 24 KB Zero-Truncation Core Router)**: File ini dibaca otomatis pada setiap sesi baru di Antigravity, Claude Code, Codex, dan Cursor. Seluruh 4-tier peran, 13 aturan inti always-on, Mandatory Delivery Gate, dan peta **87 katalog skill** terhubung ke katalog klaster modular di [`knowledge/catalog/`](./knowledge/catalog/) agar **0 byte terpotong** oleh batas baca 24 KB.
 
 ---
 
@@ -41,9 +41,9 @@ Framework ini mengadopsi siklus **OODA (Observe -> Orient -> Decide -> Act)** de
 
 ---
 
-## 4. Katalog 86 Skill Terdaftar (Peta 7 Klaster Modular)
+## 4. Katalog 87 Skill Terdaftar (Peta 7 Klaster Modular)
 
-Seluruh agen dapat memanfaatkan 86 skill terdaftar di `skills/` dan `~/.gemini/config/skills/` secara *on-demand (progressive disclosure)*. Baca berkas klaster terkait di [`knowledge/catalog/`](./knowledge/catalog/) untuk rincian lengkap & Matriks Keputusan (*Zero-Overlap Routing*):
+Seluruh agen dapat memanfaatkan 87 skill terdaftar di `skills/` dan `~/.gemini/config/skills/` secara *on-demand (progressive disclosure)*. Baca berkas klaster terkait di [`knowledge/catalog/`](./knowledge/catalog/) untuk rincian lengkap & Matriks Keputusan (*Zero-Overlap Routing*):
 
 | Klaster | Jml | Cakupan Utama & Skill Kunci | Berkas Katalog Lengkap |
 | :--- | :-: | :--- | :--- |
@@ -51,7 +51,7 @@ Seluruh agen dapat memanfaatkan 86 skill terdaftar di `skills/` dan `~/.gemini/c
 | **02. 3D WebGL, Three.js, Diorama & Game** | 15 | `3d-configurator-simulator`, `diorama`, `teardown`, `ohmygame-studio`, `pixelfx`, + 10 modul `threejs-*` (`fundamentals`, `geometry`, `materials`, `lighting`, `textures`, `animation`, `loaders`, `shaders`, `postprocessing`, `interaction`) | [`02-3d-webgl-game.md`](./knowledge/catalog/02-3d-webgl-game.md) |
 | **03. UI Systems, Animasi Web & Brand** | 14 | `shadcn-ui`, `untitled-ui`, `magic-ui`, `21st-dev`, `react-bits`, `animate-ui`, `motion`, `animejs`, `logo-design`, `design-dna`, `paint`, `cast`, `posewear`, `_jutsu` | [`03-ui-animation-brand.md`](./knowledge/catalog/03-ui-animation-brand.md) |
 | **04. Core Fullstack, DB, Security & QA** | 11 | `backend`, `frontend`, `database-architect`, `supabase`, `defensive-security-review`, `pm`, `qa`, `playwright`, `playwright-skill`, `excel-export`, `webbrain` | [`04-core-fullstack-db-qa.md`](./knowledge/catalog/04-core-fullstack-db-qa.md) |
-| **05. AI Media/LLM, Diagram & Observability** | 8 | `archify`, `stack-diagram`, `graphify`, `ml-vision`, `comfyui`, `edge0`, `clipy`, `habblaud` | [`05-ai-diagrams-observability.md`](./knowledge/catalog/05-ai-diagrams-observability.md) |
+| **05. AI Media/LLM, Diagram & Observability** | 9 | `archify`, `stack-diagram`, `graphify`, `ml-vision`, `comfyui`, `edge0`, `unlimited-svg`, `clipy`, `habblaud` | [`05-ai-diagrams-observability.md`](./knowledge/catalog/05-ai-diagrams-observability.md) |
 | **06. Anti-Slop Quality & UI Makeover** | 7 | `antislop`, `antislop-ui`, `antislop-copywriting`, `antislop-human`, `antislop-layoutmobile`, `antislop-code`, `unslop` | [`06-antislop-quality.md`](./knowledge/catalog/06-antislop-quality.md) |
 | **07. Governance, Mentor & Commercial** | 5 | `agentic-ai`, `goal-tracker`, `tech-critic`, `cognitive-mentor`, `commercial-value-strategist` | [`07-governance-mentor-commercial.md`](./knowledge/catalog/07-governance-mentor-commercial.md) |
 
@@ -77,6 +77,6 @@ Sebelum deliverable diserahkan, agen wajib memvalidasi 4 blok:
 3. **Enterprise Case-Bank**:
    - **35 Kasus Produksi Terverifikasi** (`04-case-bank/`, Dual-Approval `qa-engineer` + `tech-critic`) & 46 Kasus Bug Tervalidasi (`knowledge/bug-cases.md`).
 4. **Knowledge Blueprints (`knowledge/` & `.agents/knowledge/`)**:
-   - `catalog/01..07-*.md` (Katalog modular 86 skill), `upstream-repos-registry.md` (42 repo upstream permanen), `commercial-value-playbooks.md` (5 arketipe mesin uang), `personal-learning-vault-template.md`, `saas-agentic-office-blueprint.md`, `skill-modernization-tracker.md`, `hub-and-spoke-sync.md`, `spoke-adoption-guide.md`, `team-alignment-framework.md`, `stored-procedures-and-views.md`, `financial-ledger-transactions.md`, `web3-client-architecture.md`, `video-retention-engineering.md`, `production-db-sync.md`, `payment-logistics-integrations.md`.
+   - `catalog/01..07-*.md` (Katalog modular 87 skill), `upstream-repos-registry.md` (43 repo upstream permanen), `commercial-value-playbooks.md` (5 arketipe mesin uang), `personal-learning-vault-template.md`, `saas-agentic-office-blueprint.md`, `skill-modernization-tracker.md`, `hub-and-spoke-sync.md`, `spoke-adoption-guide.md`, `team-alignment-framework.md`, `stored-procedures-and-views.md`, `financial-ledger-transactions.md`, `web3-client-architecture.md`, `video-retention-engineering.md`, `production-db-sync.md`, `payment-logistics-integrations.md`.
 5. **Scaffolding & Navigasi**:
    - `05-spoke-template/`, `scripts/scaffold-spoke.js` (`npm run spoke:scaffold`), `scripts/sync-global-and-spoke.js`, `.agents/stubs/`, dan `.agents/README.md`.

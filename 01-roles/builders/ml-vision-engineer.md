@@ -10,6 +10,7 @@
   - [`skills/edge0/SKILL.md`](../../skills/edge0/SKILL.md) (Framework inferensi streaming MoE `edge0-infer` + `edge0-strata` untuk `Edge0-145B`/`120B`/`35B`, SSD expert offload, VRAM/RAM residency budgeting, dan helper CLI `edge0_client_check.py`)
   - [`skills/audio8-tts/SKILL.md`](../../skills/audio8-tts/SKILL.md) (TTS & zero-shot voice cloning `Edge0-AI/Audio8_TTS`: 0.6B Realistic Air 23 bahasa incl. Indonesia/Melayu via CUDA/SGLang Omni/llama.cpp GGUF & 0.1B CPU ONNX INT8, plus helper CLI `audio8_helper.py`)
   - [`skills/mocha/SKILL.md`](../../skills/mocha/SKILL.md) (Wan2.1-T2V-14B video character replacement: pembuatan mask frame-0, validasi dataset CSV `prepare_mocha_job.py`, dan deployment Cloud GPU / ComfyUI `WanVideoWrapper`)
+  - [`skills/unlimited-svg/SKILL.md`](../../skills/unlimited-svg/SKILL.md) (Vektorisasi neural Image-to-SVG `baidu/Unlimited-SVG`: DeepSeek-OCR DeepEncoder `2048x2048` + ~0.5B aktif MoE via Transformers/vLLM `:10000/v1`, HF ZeroGPU Space, & helper CLI CPU-safe `svg_helper.py`)
 
 ---
 

@@ -8,6 +8,7 @@
   - [`skills/clipy/SKILL.md`](../../skills/clipy/SKILL.md) (Konteks video/layar untuk agen via format terbuka AREC v1.4: tonton YouTube/Loom/video lokal & rekam layar ke Markdown bertimestamp + screenshot lewat `@clipy/cli` & `arec_inspect.py`)
   - [`skills/edge0/SKILL.md`](../../skills/edge0/SKILL.md) (Framework inferensi streaming MoE lokal `Edge0-145B`/`120B`/`35B` via `edge0-infer` + `edge0-strata`, OpenAI/Anthropic local HTTP server, SSD expert offload, dan helper CLI `edge0_client_check.py`)
   - [`skills/habblaud/SKILL.md`](../../skills/habblaud/SKILL.md) (Kantor virtual pixel-art lokal untuk pemantauan sesi Claude Code & Codex secara real-time, subagen, kuota 5h/mingguan, Day Timelapse, My Day analytics, dan plugin izin/pesan lokal)
+  - [`skills/unlimited-svg/SKILL.md`](../../skills/unlimited-svg/SKILL.md) (Vektorisasi neural Image-to-SVG `baidu/Unlimited-SVG` via Transformers/vLLM OpenAI-compatible `:10000/v1`, HF ZeroGPU, & helper CLI `svg_helper.py`)
 
 ---
 
